@@ -135,6 +135,13 @@ export const advertised = {
     source: "https://docs.archil.com/api-reference/sandboxes/create-sandbox.md",
     note: "Archil's default sandbox is 1 vCPU and 2048 MiB on its node:24-bookworm image; the 4 vCPU, 8 GiB size is asked for as 4 vCPU and 8192 MiB. Archil has no disk setting: the root disk is about 1 TB and fixed.",
   },
+  agent37: {
+    vcpu: 2,
+    memoryGiB: 4,
+    diskGiB: 4,
+    source: "https://www.agent37.com/docs/agents-api/billing",
+    note: "Agent 37's default is its 2x4 size: 2 vCPU, 4 GB of RAM (4 GiB inside) and a 4 GB disk; inside, its root file system, a 9p mount, reports 10 GiB. On the same-machine track it ran its 4x8 size, 4 vCPU and 8 GB with a 6 GB disk.",
+  },
   // Beam's CPU tiers ran on Same machine only, where every size is asked for; the default size is Beam's.
   "beam-shared": {
     vcpu: 1,

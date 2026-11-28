@@ -316,6 +316,12 @@ export const billingBases: Record<ProviderId, BillingBasis> = {
     evidence:
       "docs.archil.com/administration/billing.md (checked Nov 21, 2026): compute bills the vCPUs and memory a running sandbox is allocated, sampled each minute, at $0.055 per vCPU-hour and $0.020 per GiB-hour; paused and stopped sandboxes accrue no compute. Its per-sandbox usage API reports those hours. Data on the root disk is billed as storage ($0.20 per GiB-month active) and egress at $0.07 per GB; neither is priced here. No per-start fee is stated. Plan minimums and credits are left out.",
   },
+  agent37: {
+    kind: "machine",
+    label: "bills the whole machine while it runs, and its disk alone while it sleeps or is stopped",
+    evidence:
+      "agent37.com/docs/agents-api/billing (checked Nov 28, 2026): $0.80 per vCPU-month, $0.70 per GB-month of memory and $0.09 per GB-month of disk (730 hours a month), metered per minute while an instance runs or is starting, stopping, restarting or updating; a sleeping or stopped instance, and a snapshot, which is a stopped copy, bills its disk alone until deleted. Its usage API (GET /v1/usage) reports spend per instance and UTC day, settled hourly. The runs used its default instance type, on shared CPU.",
+  },
   maritime: {
     kind: "machine",
     label: "bills the whole machine while it runs, not while it is paused, when only its disk is billed",

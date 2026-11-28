@@ -39,6 +39,20 @@ export interface Update {
 
 export const updates = [
   {
+    slug: "agent37-added",
+    date: "2026-11-28",
+    title: "Agent 37 added",
+    text: "Agent 37 on the default machine, with pause and resume, snapshots, bursts and costs metered from its own usage records. All 1,076 of its attempts succeeded and its quick task cost $0.11 per 1,000, but it was among the slowest at commands and 100 tool calls.",
+    body: [
+      "Agent 37 joined from its own runs on Nov 28 (UTC), on SDK commit 82affc0: pause and resume, snapshots, bursts and the quick-task cost included. It ran its default 2x4 size, 2 vCPU, 4 GB and a 4 GB disk, on its default instance type, which runs on shared CPU. Each sandbox is a gVisor container. Of the 265 sandboxes fingerprinted, 179 ran on Intel hosts and 86 on AMD hosts, and their traffic left from OVH in Hillsboro, Oregon (193) and Warrenton, Virginia (72).",
+      "It started in 1.98 s (100 of 100), 16th of 19, ran a command in 0.43 s, 18th of 19, and 100 tool calls in 50 s, 18th of 19. Ten at once were all ready in 2.43 s, 16th of 19, and 25 at once in 3.94 s, 12th of 18. Pause and resume took 3.13 s, 8th of 11. A snapshot took 24.1 s, 14th of 15, and a sandbox from one 24.6 s, the slowest of 15: our adapter's snapshot is an Agent 37 fork, and each fork took about 24 s. All 1,076 of its attempts succeeded.",
+      "Costs come from Agent 37's own per-instance usage records at $0.80 per vCPU-month, $0.70 per GB-month of memory and $0.09 per GB-month of disk, metered per minute. Agent 37 bills whole minutes, so each quick task, under a minute long, cost one minute of a 2x4 instance: $0.11 per 1,000 quick tasks, the second lowest of 18 after boxd's $0.10. The figure is unsettled, because we read the usage records within the hour Agent 37 takes to settle them, so it is shown on the chart but never picked as Cheapest.",
+      "Its real tasks, Real tasks 5 at once, the held-open test, stress and expanded tests, calls from Frankfurt, the like-for-like checks and the 15-minute sustained CPU test have not run, so those charts leave it out and its Real tasks, Reliability and Cost columns are blank.",
+    ],
+    charts: { kind: "provider", provider: "agent37" },
+    home: { section: "cost", tab: "task", label: "Cost" },
+  },
+  {
     slug: "sandboxer-removed",
     date: "2026-11-28",
     title: "Sandboxer removed",

@@ -61,7 +61,7 @@ export type SitePath = "/" | typeof providersPath | typeof forProvidersPath | Pr
 const contentDates = {
   "/": "2026-11-28",
   "/providers/e2b/": "2026-11-20",
-  "/providers/": "2026-11-26",
+  "/providers/": "2026-11-28",
   "/providers/daytona/": "2026-11-20",
   "/providers/superserve/": "2026-11-20",
   "/providers/upstash/": "2026-11-20",
@@ -77,6 +77,7 @@ const contentDates = {
   "/providers/buddy/": "2026-11-25",
   "/providers/microsandbox/": "2026-11-25",
   "/providers/archil/": "2026-11-26",
+  "/providers/agent37/": "2026-11-28",
   "/compare/e2b-vs-daytona/": "2026-11-18",
   "/compare/upstash-box-vs-e2b/": "2026-11-18",
   "/compare/upstash-box-vs-daytona/": "2026-11-18",
@@ -95,6 +96,7 @@ const contentDates = {
   "/updates/microsandbox-added/": "2026-11-25",
   "/updates/archil-added/": "2026-11-26",
   "/updates/sandboxer-removed/": "2026-11-28",
+  "/updates/agent37-added/": "2026-11-28",
 } as const satisfies Record<SitePath, string>;
 
 /** When the published results last changed: the end of the newest run window across both tracks. */
