@@ -110,6 +110,7 @@ const cpuCaveats: Partial<Record<ProviderId, CpuCaveat>> = {
   "beam-shared": { cpu: "shared", short: "Shared vCPU", detail: "Shared vCPUs, not preemptible" },
   "beam-spot": { cpu: "spot", short: "Spot · preemptible", detail: "Spare capacity, can be stopped with 30 seconds' notice" },
   "microsandbox-shared": { cpu: "shared", short: "Shared vCPU", detail: "Shared vCPUs with dedicated memory and disk" },
+  agent37: { cpu: "shared", short: "Shared vCPU", detail: "Default instances share hardware, so sustained heavy CPU can be limited" },
 };
 
 /** The row's CPU caveat, or null when its CPU has none to state. */

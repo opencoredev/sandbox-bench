@@ -7,6 +7,7 @@ import { costPick, wholeMachine, wholeMachineText } from "@/lib/cost";
 import { tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
 import { ordinal } from "@/lib/format";
+import { cpuCaveat } from "@/lib/providers";
 import { hardware, locationLabel } from "@/lib/hardware";
 import { providerFaqs, providerResults, realTaskTime, scorecard } from "@/lib/seo/provider";
 import { successRate } from "@/lib/status";
@@ -122,6 +123,11 @@ describe("Agent 37's update", () => {
     }
     const line = "All 1,076 of its attempts on each machine succeeded";
     assert.ok(post().text.includes(line) && post().body.includes(line));
+  });
+
+  test("its rows carry the shared CPU label its post states", () => {
+    assert.equal(cpuCaveat("agent37")?.cpu, "shared");
+    assert.ok(post().body.includes("which runs on shared CPU"));
   });
 });
 
