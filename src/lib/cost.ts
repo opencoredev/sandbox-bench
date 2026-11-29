@@ -414,17 +414,41 @@ export const wholeMachineLabel = "Whole machine at list price";
 export const perTaskLifetimeNote =
   "Shown per hour for the allocation: a per-task figure needs each task's sandbox lifetime, which the harness doesn't export yet.";
 
+/**
+ * Providers outside the CPU tiers table that bill a running sandbox's disk, at a fixed disk per size. Agent 37
+ * (agent37.com/docs/agents-api/billing): $0.09 per GB-month of disk over 730 hours, a 4 GB disk on its 2x4 size
+ * and 6 GB on 4x8; its GB read as GiB inside (a 2x4 instance shows exactly 4 GiB of memory).
+ */
+const sizedDisks: Partial<Record<ProviderId, { rateGiBHour: number; sizes: readonly { cpu: number; memoryGiB: number; diskGiB: number }[] }>> = {
+  agent37: {
+    rateGiBHour: 0.09 / 730,
+    sizes: [
+      { cpu: 2, memoryGiB: 4, diskGiB: 4 },
+      { cpu: 4, memoryGiB: 8, diskGiB: 6 },
+    ],
+  },
+};
+
+/** The disk a machine's list price must add, its size and rate, or null where the harness's compute price is the whole of it. */
+function billedDisk(p: Provider, allocation: { cpu: number; memoryGiB: number }): { diskGiB: number; rateGiBHour: number } | null {
+  // A tier that bills its root disk adds the disk the run asked for.
+  const tierRate = tierOf(p.id)?.rates.diskGiBHour;
+  const size = p.requestedAllocation.size;
+  if (tierRate !== undefined && typeof size === "object" && size !== null && size.diskGb !== undefined) return { diskGiB: size.diskGb, rateGiBHour: tierRate };
+  const sized = sizedDisks[p.id];
+  const match = sized?.sizes.find((s) => s.cpu === allocation.cpu && s.memoryGiB === allocation.memoryGiB);
+  return sized && match ? { diskGiB: match.diskGiB, rateGiBHour: sized.rateGiBHour } : null;
+}
+
 export function wholeMachine(p: Provider): WholeMachine {
   const price = usdPrice(p, "hourly");
   if (price === null || p.pricingAllocation === null) return { kind: "none", why: "no list price for the machine it ran" };
-  // The harness prices compute only; a tier that bills its root disk adds the disk the run asked for.
-  const diskRate = tierOf(p.id)?.rates.diskGiBHour;
-  const size = p.requestedAllocation.size;
-  const diskGiB = diskRate !== undefined && typeof size === "object" && size !== null && size.diskGb !== undefined ? size.diskGb : null;
+  // The harness prices compute only; a provider that bills its disk while the sandbox runs adds that disk.
+  const disk = billedDisk(p, p.pricingAllocation);
   return {
     kind: "hourly",
-    usdPerHour: price.usd + (diskGiB === null || diskRate === undefined ? 0 : diskRate * diskGiB),
-    diskGiB,
+    usdPerHour: price.usd + (disk === null ? 0 : disk.rateGiBHour * disk.diskGiB),
+    diskGiB: disk?.diskGiB ?? null,
     converted: price.converted,
     cpu: p.pricingAllocation.cpu,
     memory: pricedMemory(p.id, p.pricingAllocation.memoryGiB),

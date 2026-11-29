@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 
 import { agentData } from "@/lib/agent-data";
-import { costPick } from "@/lib/cost";
+import { costPick, wholeMachine, wholeMachineText } from "@/lib/cost";
 import { tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
 import { ordinal } from "@/lib/format";
@@ -95,6 +95,19 @@ describe("Agent 37's update", () => {
     const { body } = post();
     assert.ok(body.includes("all 10 quick tasks on the default machine metered one minute of their instance, and 9 of the 10 on 4 vCPU did, the tenth, up for 69 s, metering two. Each figure is the median of its 10 tasks"));
     assert.ok(!body.includes("under a minute long"));
+  });
+
+  test("its whole machine at list price includes the disk each size bills", () => {
+    // $0.80 per vCPU-month, $0.70 per GB-month of memory and $0.09 per GB-month of disk, over 730 hours.
+    for (const [track, cpu, gib, disk] of [["default", 2, 4, 4], ["same-spec", 4, 8, 6]] as const) {
+      const p = tracks[track].providers.find((x) => x.id === "agent37");
+      assert.ok(p, track);
+      const w = wholeMachine(p);
+      assert.ok(w.kind === "hourly", track);
+      assert.equal(w.diskGiB, disk, track);
+      assert.ok(Math.abs(w.usdPerHour - (0.8 * cpu + 0.7 * gib + 0.09 * disk) / 730) < 1e-9, track);
+      assert.ok(wholeMachineText(w).includes(`and its ${disk} GiB disk`), track);
+    }
   });
 
   test("all of its attempts succeeded on each machine, counted as the provider page counts them", () => {

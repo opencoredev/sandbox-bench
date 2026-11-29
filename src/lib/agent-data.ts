@@ -1210,7 +1210,7 @@ export function agentMarkdown() {
     "",
     howToReadText(),
     "",
-    "The quick task is: create a sandbox, run the 100-call tool replay, delete it, priced from a separate cost run. Prices cover compute only; disk, transfer, subscriptions and credits are excluded. boxd bills in euros, converted at the ECB rate.",
+    "The quick task is: create a sandbox, run the 100-call tool replay, delete it, priced from a separate cost run. Prices cover compute only; disk, transfer, subscriptions and credits are excluded, except that Agent 37's and Microsandbox's usage meters include their disk. boxd bills in euros, converted at the ECB rate.",
     "",
     ...runProvenanceMarkdown(),
     ...trackIds.flatMap(trackMarkdown),
@@ -1319,7 +1319,7 @@ Any snapshot or burst a chart marks as coming. Every result, cold start, SDK set
 
 ${howToReadText()}
 
-Cheapest requires a provider bill or usage meter: list-price estimates are shown on the chart but not picked. Prices cover compute only at list rates; disk, transfer, subscriptions and credits are excluded. Every call starts in Florida, so a provider hosted in Europe (Boat, in France) pays a transatlantic round trip per call. In the same-machine track, usable memory measured inside sits a little under 8 GiB; equalSpec allows 7.6 to 8.4 GiB. Amounts are US dollars unless marked EUR.
+Cheapest requires a provider bill or usage meter: list-price estimates are shown on the chart but not picked. Prices cover compute only at list rates; disk, transfer, subscriptions and credits are excluded, except that Agent 37's and Microsandbox's usage meters include their disk. Every call starts in Florida, so a provider hosted in Europe (Boat, in France) pays a transatlantic round trip per call. In the same-machine track, usable memory measured inside sits a little under 8 GiB; equalSpec allows 7.6 to 8.4 GiB. Amounts are US dollars unless marked EUR.
 
 ## Metrics
 
