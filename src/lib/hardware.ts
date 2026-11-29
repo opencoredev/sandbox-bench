@@ -62,6 +62,7 @@ export const fromFingerprints = [
   { providers: ["buddy"], date: "Nov 25, 2026" },
   { providers: ["microsandbox"], date: "Nov 25, 2026" },
   { providers: ["archil"], date: "Nov 23, 2026" },
+  { providers: ["agent37"], date: "Nov 28, 2026" },
 ] as const satisfies readonly { providers: readonly ProviderId[]; date: string }[];
 
 /** When a provider's hardware entry was read from its runs' fingerprints, or null when it comes from the probe. */
@@ -76,7 +77,7 @@ export const chipBasisLabel = {
 } as const satisfies Record<ChipBasis, string>;
 
 /**
- * Only providers with hardware evidence. Vercel Sandbox, Modal, Baseten, Instabox, Beam, Maritime, Buddy and Archil
+ * Only providers with hardware evidence. Vercel Sandbox, Modal, Baseten, Instabox, Beam, Maritime, Buddy, Microsandbox, Archil and Agent 37
  * come from the benchmark's own fingerprints (every sample of their runs: CPU
  * model and features, cgroup limits, disks, kernel, outbound IP), not the
  * Oct 22 probe; `fromFingerprints` lists them with their run dates. A provider without an entry
@@ -434,6 +435,26 @@ export const hardware: Partial<Record<ProviderId, HardwareDetail>> = {
       "No DMI, so the memory type is inferred from the chip. It runs as root, with no sudo.",
     ],
     sameSpec: "The 4 vCPU, 8 GiB size ran on the same CPU type with the same disk and outbound region, with about 7.8 GiB of memory visible.",
+  },
+  agent37: {
+    chip: "Intel and AMD, models hidden",
+    family: "The CPU reports no model name. Of 530 sandboxes fingerprinted on both machines, 271 showed Intel features with AVX-512 (VBMI2, VNNI and BITALG) on two host board types, and 259 showed AMD features without AVX-512",
+    chipBasis: "conflicting",
+    memory: { kind: "unknown", why: "no memory data inside the sandbox, and its hosts differ" },
+    cloud: "Not disclosed; outbound IPs are OVH's (AS16276)",
+    region: "Outbound IPs are OVH's (AS16276) in Hillsboro, Oregon for 417 of the 530 sandboxes fingerprinted on both machines and Warrenton, Virginia for 113; that is where traffic leaves, not proof of where the sandbox runs",
+    regionShort: null,
+    egressRegionShort: "US",
+    runsAs: "gVisor container",
+    runsAsDetail: "the kernel reports itself as 4.19.0-gvisor, gVisor's user-space kernel, with no hypervisor flag",
+    storage: "4 GB disk asked for on the default size and 6 GB on 4x8; inside, the root file system is a 9p mount that reports 10 GiB on both",
+    kernel: "gVisor (reports Linux 4.19.0), Debian 12 (agent37-base, Agent 37's default image)",
+    hidden: [
+      "The CPU names no model on any sandbox. Its hosts differ: 186 sandboxes reported an ASRock Rack E3C252D4U-2T board and 85 a Gigabyte MX33-BS1-V1, both with the same Intel AVX-512 feature set, and 259 an unnamed board with AMD features and no AVX-512.",
+      "gVisor reports the same kernel version, 4.19.0, whatever runs underneath, and the root file system is a 9p mount of 10 GiB on both sizes, not the 4 GB or 6 GB disk asked for.",
+      "Our commands run as root (uid 0), with no sudo; the image's own user is node.",
+    ],
+    sameSpec: "The 4 vCPU, 8 GiB machine (Agent 37's 4x8 size) showed 4 vCPU and exactly 8 GiB inside, with the same gVisor kernel and 10 GiB 9p root file system. More of its sandboxes landed on AMD hosts: 173 of 265, against 86 of 265 on the default machine.",
   },
 };
 

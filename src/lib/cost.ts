@@ -316,6 +316,12 @@ export const billingBases: Record<ProviderId, BillingBasis> = {
     evidence:
       "docs.archil.com/administration/billing.md (checked Nov 21, 2026): compute bills the vCPUs and memory a running sandbox is allocated, sampled each minute, at $0.055 per vCPU-hour and $0.020 per GiB-hour; paused and stopped sandboxes accrue no compute. Its per-sandbox usage API reports those hours. Data on the root disk is billed as storage ($0.20 per GiB-month active) and egress at $0.07 per GB; neither is priced here. No per-start fee is stated. Plan minimums and credits are left out.",
   },
+  agent37: {
+    kind: "machine",
+    label: "bills the whole machine while it runs, and its disk alone while it sleeps or is stopped",
+    evidence:
+      "agent37.com/docs/agents-api/billing (checked Nov 28, 2026): $0.80 per vCPU-month, $0.70 per GB-month of memory and $0.09 per GB-month of disk (730 hours a month), metered per minute while an instance runs or is starting, stopping, restarting or updating; a sleeping or stopped instance, and a snapshot, which is a stopped copy, bills its disk alone until deleted. Its usage API (GET /v1/usage) reports spend per instance and UTC day, settled hourly. The runs used its default instance type, on shared CPU.",
+  },
   maritime: {
     kind: "machine",
     label: "bills the whole machine while it runs, not while it is paused, when only its disk is billed",
@@ -408,17 +414,41 @@ export const wholeMachineLabel = "Whole machine at list price";
 export const perTaskLifetimeNote =
   "Shown per hour for the allocation: a per-task figure needs each task's sandbox lifetime, which the harness doesn't export yet.";
 
+/**
+ * Providers outside the CPU tiers table that bill a running sandbox's disk, at a fixed disk per size. Agent 37
+ * (agent37.com/docs/agents-api/billing): $0.09 per GB-month of disk over 730 hours, a 4 GB disk on its 2x4 size
+ * and 6 GB on 4x8; its GB read as GiB inside (a 2x4 instance shows exactly 4 GiB of memory).
+ */
+const sizedDisks: Partial<Record<ProviderId, { rateGiBHour: number; sizes: readonly { cpu: number; memoryGiB: number; diskGiB: number }[] }>> = {
+  agent37: {
+    rateGiBHour: 0.09 / 730,
+    sizes: [
+      { cpu: 2, memoryGiB: 4, diskGiB: 4 },
+      { cpu: 4, memoryGiB: 8, diskGiB: 6 },
+    ],
+  },
+};
+
+/** The disk a machine's list price must add, its size and rate, or null where the harness's compute price is the whole of it. */
+function billedDisk(p: Provider, allocation: { cpu: number; memoryGiB: number }): { diskGiB: number; rateGiBHour: number } | null {
+  // A tier that bills its root disk adds the disk the run asked for.
+  const tierRate = tierOf(p.id)?.rates.diskGiBHour;
+  const size = p.requestedAllocation.size;
+  if (tierRate !== undefined && typeof size === "object" && size !== null && size.diskGb !== undefined) return { diskGiB: size.diskGb, rateGiBHour: tierRate };
+  const sized = sizedDisks[p.id];
+  const match = sized?.sizes.find((s) => s.cpu === allocation.cpu && s.memoryGiB === allocation.memoryGiB);
+  return sized && match ? { diskGiB: match.diskGiB, rateGiBHour: sized.rateGiBHour } : null;
+}
+
 export function wholeMachine(p: Provider): WholeMachine {
   const price = usdPrice(p, "hourly");
   if (price === null || p.pricingAllocation === null) return { kind: "none", why: "no list price for the machine it ran" };
-  // The harness prices compute only; a tier that bills its root disk adds the disk the run asked for.
-  const diskRate = tierOf(p.id)?.rates.diskGiBHour;
-  const size = p.requestedAllocation.size;
-  const diskGiB = diskRate !== undefined && typeof size === "object" && size !== null && size.diskGb !== undefined ? size.diskGb : null;
+  // The harness prices compute only; a provider that bills its disk while the sandbox runs adds that disk.
+  const disk = billedDisk(p, p.pricingAllocation);
   return {
     kind: "hourly",
-    usdPerHour: price.usd + (diskGiB === null || diskRate === undefined ? 0 : diskRate * diskGiB),
-    diskGiB,
+    usdPerHour: price.usd + (disk === null ? 0 : disk.rateGiBHour * disk.diskGiB),
+    diskGiB: disk?.diskGiB ?? null,
     converted: price.converted,
     cpu: p.pricingAllocation.cpu,
     memory: pricedMemory(p.id, p.pricingAllocation.memoryGiB),

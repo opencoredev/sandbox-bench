@@ -15,7 +15,9 @@
  * left keeps ΔE ≥ 5.5 from it under colour-blind simulation; this one is 15.9 from its nearest in normal vision and 5.6
  * from Beam's coral under protanopia, the lowest pair on the page), and Archil's violet (its mark is black and white, as
  * Instabox's is, and no in-gamut colour at 6:1 keeps ΔE ≥ 6.7 from every other, so it takes a deeper violet
- * than Freestyle's, ΔE ≥ 7.8 from every other, at 5.7:1), with lightness spread so every pair stays apart under
+ * than Freestyle's, ΔE ≥ 7.8 from every other, at 5.7:1), and Agent 37's sage (its mark is one-colour line art, so it
+ * takes the widest gap left: 9.4 from Luxor's gold in normal vision, 5.8 from Luxor under protanopia and from Upstash
+ * under deuteranopia, at 7.7:1), with lightness spread so every pair stays apart under
  * protanopia and deuteranopia (OKLab ΔE ≥ 5.5; names and logos sit beside
  * every colour) and as 12px text on the card surface (WCAG contrast on Neutral 2, #202020: ≥ 6:1 for most,
  * boxd 5.3, Upstash Ephemeral Box 5.5 and Archil 5.7). E2B stays on
@@ -46,6 +48,7 @@ export const providerInfo = {
   "beam-spot": { name: "Beam Spot", color: "oklch(0.73 0.12 42)", short: "Beam", tag: "Spot", brand: "beam" },
   "microsandbox-shared": { name: "Microsandbox Shared", color: "oklch(0.7 0.23 142)", short: "Microsandbox", tag: "Shared", brand: "microsandbox" },
   archil: { name: "Archil", color: "oklch(0.7 0.19 302)" },
+  agent37: { name: "Agent 37", color: "oklch(0.76 0.05 136)" },
 } as const satisfies Record<string, { name: string; color: string; short?: string; tag?: string; brand?: string; formerly?: string }>;
 
 export type ProviderId = keyof typeof providerInfo;
@@ -107,6 +110,7 @@ const cpuCaveats: Partial<Record<ProviderId, CpuCaveat>> = {
   "beam-shared": { cpu: "shared", short: "Shared vCPU", detail: "Shared vCPUs, not preemptible" },
   "beam-spot": { cpu: "spot", short: "Spot · preemptible", detail: "Spare capacity, can be stopped with 30 seconds' notice" },
   "microsandbox-shared": { cpu: "shared", short: "Shared vCPU", detail: "Shared vCPUs with dedicated memory and disk" },
+  agent37: { cpu: "shared", short: "Shared vCPU", detail: "Default instances share hardware, so sustained heavy CPU can be limited" },
 };
 
 /** The row's CPU caveat, or null when its CPU has none to state. */

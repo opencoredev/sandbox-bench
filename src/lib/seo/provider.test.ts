@@ -225,7 +225,8 @@ describe("FAQ", () => {
     const e = scorecard("same-spec", "boxd").find((x) => x.category.id === "cost");
     assert.ok(e?.cell.kind === "valued" && e.rank, `boxd's cost is ${e?.cell.kind ?? "missing"}`);
     assert.equal(e.cell.display, "$5.50");
-    assert.deepEqual(e.rank, { rank: 4, of: tracks["same-spec"].providers.filter((p) => !isExtraTier(p.id)).length });
+    // Agent 37 has no real-task run, so the Cost column ranks one product fewer than the track has.
+    assert.deepEqual(e.rank, { rank: 4, of: tracks["same-spec"].providers.filter((p) => !isExtraTier(p.id) && p.id !== "agent37").length });
     const cost = providerFaqs("boxd")[1];
     assert.ok(cost?.answer.includes("$5.50 per 1,000 completed, 4th cheapest of 18, though it can't be the cheapest pick (it ran with 15.6 GiB"), cost?.answer);
     const chart = realTaskCost("same-spec", "boxd", "fix-and-test");
@@ -373,7 +374,7 @@ describe("Buddy's provider page", () => {
       assert.equal(rivalsText(t.field), `${products - 1} other sandbox products (${products - 1} providers in all)`);
     }
     const cold = providerFaqs("buddy").find((f) => f.question === "How fast is Buddy's cold start?")?.answer ?? "";
-    assert.match(cold, /17th of 18 products\./);
+    assert.match(cold, /18th of 19 products\./);
     assert.doesNotMatch(cold, /of \d+ providers/);
   });
 
