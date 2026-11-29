@@ -4523,9 +4523,9 @@
     "usd": 0.000109,
     "kind": "metered",
     "source": "https://api.agent37.com/v1/usage?from={day}&to={day} (instances[].compute_micros)",
-    "confidence": "low",
+    "confidence": "medium",
     "n": 10,
-    "settled": false,
+    "settled": true,
     "bound": null
    },
    "track": "default",

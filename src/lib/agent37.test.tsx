@@ -61,14 +61,15 @@ describe("Agent 37's update", () => {
     assert.ok(body.includes(`a sandbox from one 24.6 s and 24.8 s, the slowest of ${restores[0]?.of} on both`));
   });
 
-  test("its quick-task cost is the second lowest drawn on both machines, behind boxd, and unsettled", () => {
+  test("its quick-task cost is the second lowest drawn on both machines, behind boxd, and settled only on the default machine", () => {
     const { body } = post();
     for (const [track, words] of [["default", "on the default machine"], ["same-spec", "on 4 vCPU"]] as const) {
       const costs = Object.entries(tracks[track].costs).flatMap(([id, c]) => (c && c.kind !== "none" ? [{ id, c }] : []));
       costs.sort((a, b) => a.c.usd - b.c.usd);
       const at = costs.findIndex((x) => x.id === "agent37");
       const own = costs[at]?.c;
-      assert.ok(own && own.kind === "metered" && !own.settled, track);
+      assert.ok(own && own.kind === "metered", track);
+      assert.equal(own.settled, track === "default", track);
       const first = costs[0];
       assert.ok(first);
       assert.equal(at, 1, track);
@@ -77,7 +78,7 @@ describe("Agent 37's update", () => {
       assert.ok(body.includes(`${usd(own.usd)} per 1,000 quick tasks ${words}, the second lowest of ${costs.length} after boxd's ${usd(first.c.usd)}`) || body.includes(`${usd(own.usd)} ${words}, the second lowest of ${costs.length} after boxd's ${usd(first.c.usd)}`), track);
     }
     // The quick-task pick counts billed and metered costs on a machine of the asked-for size, so on Same machine
-    // Agent 37's unsettled metered figure is the pick, with boxd's cheaper 16 GiB figure listed as not counted.
+    // Agent 37's still unsettled metered figure is the pick, with boxd's cheaper 16 GiB figure listed as not counted.
     const pickOf = (track: TrackId) => costPick(tracks[track]);
     const def = pickOf("default");
     const same = pickOf("same-spec");
@@ -88,6 +89,12 @@ describe("Agent 37's update", () => {
     assert.equal(same.runnerUp?.id, "upstash-ephemeral");
     assert.ok(same.runnerUp);
     assert.ok(body.includes(`Agent 37 becomes the quick task's Cheapest on the same machine, ahead of Upstash Ephemeral Box at $${(same.runnerUp.cost.usd * 1000).toFixed(2)}`));
+  });
+
+  test("its post counts the metered minutes and calls each figure the median", () => {
+    const { body } = post();
+    assert.ok(body.includes("all 10 quick tasks on the default machine metered one minute of their instance, and 9 of the 10 on 4 vCPU did, the tenth, up for 69 s, metering two. Each figure is the median of its 10 tasks"));
+    assert.ok(!body.includes("under a minute long"));
   });
 
   test("all of its attempts succeeded on each machine, counted as the provider page counts them", () => {
