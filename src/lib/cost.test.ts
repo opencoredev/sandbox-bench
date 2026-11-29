@@ -71,7 +71,7 @@ describe("usage cost", () => {
 describe("cost pick", () => {
   // The published data, pinned: a change to the rule or the data must change these on purpose.
   const expected = {
-    "same-spec": { pick: "upstash-ephemeral", lower: ["boxd"] },
+    "same-spec": { pick: "agent37", lower: ["boxd"] },
     default: { pick: "boxd", lower: [] },
   } as const satisfies Record<(typeof trackIds)[number], { pick: string; lower: readonly string[] }>;
 
@@ -87,7 +87,7 @@ describe("cost pick", () => {
   test("same-spec: lists cheaper exact costs on a different machine in lower", () => {
     const c = costPick(tracks["same-spec"]);
     assert.ok(c.kind === "picked");
-    assert.equal(c.pick.id, "upstash-ephemeral");
+    assert.equal(c.pick.id, "agent37");
     assert.deepEqual(c.lower.map((t) => t.id), ["boxd"]);
     assert.match(c.lower[0]?.why.join() ?? "", /not 4 vCPU, 8 GiB/);
   });

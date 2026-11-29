@@ -140,7 +140,7 @@ export const advertised = {
     memoryGiB: 4,
     diskGiB: 4,
     source: "https://www.agent37.com/docs/agents-api/billing",
-    note: "Agent 37's default is its 2x4 size: 2 vCPU, 4 GB of RAM (4 GiB inside) and a 4 GB disk; inside, its root file system, a 9p mount, reports 10 GiB. On the same-machine track it ran its 4x8 size, 4 vCPU and 8 GB with a 6 GB disk.",
+    note: "Agent 37's default is its 2x4 size: 2 vCPU, 4 GB of RAM (4 GiB inside) and a 4 GB disk; inside, its root file system, a 9p mount, reports 10 GiB. On the same-machine track it ran its 4x8 size, 4 vCPU and 8 GB (8 GiB inside) with a 6 GB disk, where the same mount also reports 10 GiB.",
   },
   // Beam's CPU tiers ran on Same machine only, where every size is asked for; the default size is Beam's.
   "beam-shared": {

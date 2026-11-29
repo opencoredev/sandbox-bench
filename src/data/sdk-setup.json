@@ -20,7 +20,8 @@
     "maritime": 0.3,
     "buddy": 0.3,
     "microsandbox": 0.5,
-    "archil": 0.2
+    "archil": 0.2,
+    "agent37": 0.2
   },
   "runs": {
     "baseten": {
@@ -51,6 +52,11 @@
       "sdkCommit": "1f1de78",
       "date": "Nov 23, 2026",
       "runId": "sbx57-mwtux8wi"
+    },
+    "agent37": {
+      "sdkCommit": "82affc0",
+      "date": "Nov 29, 2026",
+      "runId": "sbx57-mx14frin"
     }
   }
 }

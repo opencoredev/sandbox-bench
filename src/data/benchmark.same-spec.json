@@ -607,14 +607,39 @@
     "verified": true,
     "mismatches": []
    }
+  },
+  {
+   "provider": "agent37",
+   "track": "same-spec",
+   "requested": {
+    "size": "medium",
+    "template": null,
+    "compute": {
+     "cpu": 4,
+     "memoryGiB": 8
+    },
+    "provisioned": null
+   },
+   "measured": [
+    {
+     "cpu": 4,
+     "memoryGiB": 8,
+     "diskGiB": 10
+    }
+   ],
+   "equalSpec": true,
+   "verification": {
+    "verified": true,
+    "mismatches": []
+   }
   }
  ],
  "generatedFrom": "m",
  "window": {
   "start": "2026-10-22T18:05:53.912Z",
-  "end": "2026-11-26T20:21:44.556Z"
+  "end": "2026-11-29T00:49:02.829Z"
  },
- "observations": 61243,
+ "observations": 64232,
  "runs": [
   {
    "id": "sbx53-same-spec-burst-r8b2",
@@ -1140,6 +1165,26 @@
    "id": "sbxar2-same-spec-burst25-c3",
    "suite": "burst",
    "samples": 101
+  },
+  {
+   "id": "a37-ss-main",
+   "suite": "main",
+   "samples": 2183
+  },
+  {
+   "id": "a37-ss-snap",
+   "suite": "snapshot",
+   "samples": 330
+  },
+  {
+   "id": "a37-ss-cost",
+   "suite": "cost",
+   "samples": 50
+  },
+  {
+   "id": "a37-ss-burst",
+   "suite": "burst",
+   "samples": 426
   }
  ],
  "excluded": [
@@ -3969,6 +4014,129 @@
     "n": 100
    },
    "standbyResume": null
+  },
+  {
+   "id": "agent37",
+   "costPerTask": {
+    "usd": 0.000213,
+    "kind": "metered",
+    "source": "https://api.agent37.com/v1/usage?from={day}&to={day} (instances[].compute_micros)",
+    "confidence": "low",
+    "n": 10,
+    "settled": false,
+    "bound": null
+   },
+   "track": "same-spec",
+   "requestedAllocation": {
+    "size": "medium",
+    "template": null,
+    "compute": {
+     "cpu": 4,
+     "memoryGiB": 8
+    },
+    "provisioned": null
+   },
+   "measuredAllocations": [
+    {
+     "cpu": 4,
+     "memoryGiB": 8,
+     "diskGiB": 10
+    }
+   ],
+   "equalSpec": true,
+   "currency": "USD",
+   "hourly": 0.012054794520547946,
+   "pricingBound": "exact",
+   "pricingRegion": null,
+   "regionMultiplier": 1,
+   "commonHourly": 0.012054794520547946,
+   "perVcpuHour": 0.0030136986301369864,
+   "pricingAllocation": {
+    "cpu": 4,
+    "memoryGiB": 8
+   },
+   "allocationVerification": {
+    "verified": true,
+    "mismatches": []
+   },
+   "rates": {
+    "vcpuHour": 0.0010958904109589042,
+    "memoryGiBHour": 0.0009589041095890412,
+    "diskGiBHour": 0.0001232876712328767,
+    "fixed": null,
+    "fixedHour": null,
+    "tiers": null,
+    "offeredSizes": [
+     {
+      "cpu": 2,
+      "memoryGiB": 4
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 8
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 16
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 32
+     }
+    ]
+   },
+   "pricingSource": "https://www.agent37.com/docs/agents-api/billing",
+   "pricingNotes": "Published default-instance rates: $0.80/vCPU-month, $0.70/GB-month of memory and $0.09/GB-month of disk, metered per minute (monthly / 730 hours / 60) while running or starting, stopping, restarting or updating; at each size's default disk, 2/4/4 GB is $4.76/month ($0.00652/hour) and 4/8/6 GB $9.34/month ($0.01279/hour). Billed in whole minutes: GET /v1/usage on 2026-11-28 showed short adapter-test instances at 109 and 213 micro-dollars per awake minute for 2/4 and 4/8. A stopped or sleeping instance, and each adapter snapshot (a stopped fork), bills its disk alone until deleted, which these estimates leave out. VM (2.5x) and Performance (4x) instance types are not used. No plan fee; the workspace runs on prepaid credit.",
+   "reliability": {
+    "successes": 2989,
+    "failures": 0,
+    "raw": 1,
+    "adjusted": 1,
+    "accountLimit": 0,
+    "clientNetwork": 0,
+    "provider": 0
+   },
+   "hardware": {
+    "fingerprints": 130,
+    "vcpu": 4,
+    "visibleCpus": [
+     4
+    ],
+    "cpuQuota": 4,
+    "memoryGiB": 8,
+    "diskGiB": 10,
+    "cpuModels": [],
+    "vendor": "Intel",
+    "arch": "x86_64",
+    "isolation": "unreported",
+    "hypervisor": false,
+    "host": "E3C252D4U-2T",
+    "kernel": "4.19.0-gvisor",
+    "location": [
+     {
+      "value": "Hillsboro, US",
+      "count": 113
+     },
+     {
+      "value": "Warrenton, US",
+      "count": 17
+     }
+    ],
+    "network": [
+     {
+      "value": "AS16276 OVH SAS",
+      "count": 130
+     }
+    ]
+   },
+   "failureReasons": [],
+   "ourFailures": [],
+   "pauseSplit": {
+    "pause": 1.2547448489998934,
+    "resume": 1.8623622920000926,
+    "n": 100
+   },
+   "standbyResume": null
   }
  ],
  "metrics": [
@@ -4250,6 +4418,19 @@
      "min": 0.6531542350000528,
      "ciLow": 0.6712273060000007,
      "ciHigh": 0.6739133939999156,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 2.081500894000288,
+     "p95": 2.4744436480002476,
+     "min": 1.4600363739999012,
+     "ciLow": 2.0447920869998635,
+     "ciHigh": 2.1053000380001032,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -4539,6 +4720,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 0.4598563429999631,
+     "p95": 0.582253345000092,
+     "min": 0.27385583700006827,
+     "ciLow": 0.44925183399999513,
+     "ciHigh": 0.4714777209996246,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -4820,6 +5014,19 @@
      "min": 0.3766222250000574,
      "ciLow": 0.38762548200000313,
      "ciHigh": 0.39136664299992846,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 0.830263951000059,
+     "p95": 0.9183484410000965,
+     "min": 0.5444851999999956,
+     "ciLow": 0.815624447000213,
+     "ciHigh": 0.8441547199999914,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -5109,6 +5316,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 9.474599391999655,
+     "p95": 11.655462456999812,
+     "min": 5.619514062999748,
+     "ciLow": 9.257432784999722,
+     "ciHigh": 9.686114151000046,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -5394,6 +5614,19 @@
      "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 0.9852437780001201,
+     "p95": 1.1595677820001729,
+     "min": 0.6418134290003218,
+     "ciLow": 0.9747025180002674,
+     "ciHigh": 1.0111358580000234,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -5597,6 +5830,19 @@
      "min": 1.5972940579999704,
      "ciLow": 1.6936890220000642,
      "ciHigh": 2.19965803699987,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 3.1400737189999783,
+     "p95": 3.6681284469999373,
+     "min": 2.3856742710000836,
+     "ciLow": 3.1062344030002134,
+     "ciHigh": 3.1967908759999557,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -5895,6 +6141,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 0.2689465529997833,
+     "p95": 0.368951166999992,
+     "min": 0.21148984900023787,
+     "ciLow": 0.2542529530003667,
+     "ciHigh": 0.28095808800007216,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6102,6 +6361,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 24.344524784000125,
+     "p95": 25.11972507300007,
+     "min": 23.008425606999953,
+     "ciLow": 24.003506018000014,
+     "ciHigh": 24.53407650299999,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6305,6 +6577,19 @@
      "min": 5.627738153999904,
      "ciLow": 6.809373935999814,
      "ciHigh": 7.071668247999856,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 24.807905020000007,
+     "p95": 25.529096215999978,
+     "min": 23.45244550500004,
+     "ciLow": 24.32648974999995,
+     "ciHigh": 24.871362612999977,
      "successes": 30,
      "failures": 0,
      "ourFailures": 0,
@@ -6594,6 +6879,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 1.3238880929998122,
+     "p95": 1.9219715309999883,
+     "min": 0.6580521470000386,
+     "ciLow": 1.2362211919999682,
+     "ciHigh": 1.4091261940000113,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6875,6 +7173,19 @@
      "min": 0.7090953880000161,
      "ciLow": 0.7681936300001108,
      "ciHigh": 0.8245244260000764,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 1.7609250269999903,
+     "p95": 4.828790035000013,
+     "min": 1.0878349470000248,
+     "ciLow": 1.5226802609998267,
+     "ciHigh": 1.9593253319999204,
      "successes": 30,
      "failures": 0,
      "ourFailures": 0,
@@ -7164,6 +7475,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 5.503217904999998,
+     "p95": 8.506944988999981,
+     "min": 3.9517540380000136,
+     "ciLow": 5.318053486000048,
+     "ciHigh": 6.2994825230001,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -7445,6 +7769,19 @@
      "min": 0.9003664720000234,
      "ciLow": 0.9291377829999837,
      "ciHigh": 1.2847631560000592,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 3.263128165000002,
+     "p95": 3.884120870999992,
+     "min": 2.0265409630001523,
+     "ciLow": 3.046865313000046,
+     "ciHigh": 3.3470116170000983,
      "successes": 30,
      "failures": 0,
      "ourFailures": 0,
@@ -7734,6 +8071,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 0.4264121280000545,
+     "p95": 0.5366906820000149,
+     "min": 0.2887415640000254,
+     "ciLow": 0.40909385799989106,
+     "ciHigh": 0.45412477499991655,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -8015,6 +8365,19 @@
      "min": 0.44233711800002495,
      "ciLow": 0.44942408799997063,
      "ciHigh": 0.4586847799999814,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 1.1725170589999998,
+     "p95": 1.3637007779999404,
+     "min": 0.7949021640000865,
+     "ciLow": 1.1244080960000282,
+     "ciHigh": 1.2074969270000002,
      "successes": 30,
      "failures": 0,
      "ourFailures": 0,
@@ -8304,6 +8667,19 @@
      "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 30,
+     "p50": 51.50444282999984,
+     "p95": 60.03216230800003,
+     "min": 36.07216287500004,
+     "ciLow": 50.22800607200002,
+     "ciHigh": 52.369621353000056,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -8550,6 +8926,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 3,
+     "p50": 2.997628589,
+     "p95": 3.1267889979999963,
+     "min": 2.7795934879999997,
+     "ciLow": 2.7795934879999997,
+     "ciHigh": 3.1267889979999963,
+     "successes": 3,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -8792,6 +9181,19 @@
      "min": 1.0376370360000005,
      "ciLow": 1.0376370360000005,
      "ciHigh": 3.2014851520000005,
+     "successes": 3,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 3,
+     "p50": 3.2308320460000033,
+     "p95": 3.6937526989999987,
+     "min": 3.0019139889999935,
+     "ciLow": 3.0019139889999935,
+     "ciHigh": 3.6937526989999987,
      "successes": 3,
      "failures": 0,
      "ourFailures": 0,
@@ -9081,6 +9483,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 10910906.28551667,
+     "p95": 16566231.952726275,
+     "min": 6439030.99511921,
+     "ciLow": 10692483.396952344,
+     "ciHigh": 11259754.381519474,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -9362,6 +9777,19 @@
      "min": 45551506.494796835,
      "ciLow": 64596130.29776236,
      "ciHigh": 74395299.19910851,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 24901560.396518424,
+     "p95": 36061743.185718514,
+     "min": 10181165.750503395,
+     "ciLow": 23943690.712690722,
+     "ciHigh": 25281628.333050117,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -9651,6 +10079,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 13657.274401159482,
+     "p95": 18067.185674049026,
+     "min": 7374.837234643332,
+     "ciLow": 13154.763172336869,
+     "ciHigh": 14287.476732691883,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -9932,6 +10373,19 @@
      "min": 122.02771920291532,
      "ciLow": 713.0941876080666,
      "ciHigh": 748.7981313181397,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 721.6156636368894,
+     "p95": 1219.519208724915,
+     "min": 51.373575088226595,
+     "ciLow": 695.9824497862323,
+     "ciHigh": 738.1753764549137,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -10221,6 +10675,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 8776.846311038946,
+     "p95": 10519.537577689664,
+     "min": 3451.7142724295004,
+     "ciLow": 8393.701927856788,
+     "ciHigh": 9126.855373141108,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -10502,6 +10969,19 @@
      "min": 12487.193310141874,
      "ciLow": 14498.42281512631,
      "ciHigh": 16365.910039533335,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 6638.795998330855,
+     "p95": 13348.595227210624,
+     "min": 195.88077857507392,
+     "ciLow": 6153.117985579454,
+     "ciHigh": 7315.472074842877,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -10791,6 +11271,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 117038.79058697396,
+     "p95": 180471.31211120638,
+     "min": 18316.225191984846,
+     "ciLow": 110465.6255568802,
+     "ciHigh": 122811.75596346131,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -11057,6 +11550,19 @@
      "min": 1.3189510000000126,
      "ciLow": 1.6963911999998693,
      "ciHigh": 1.807887200001801,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37",
+     "n": 100,
+     "p50": 5.268405600000392,
+     "p95": 6.857090599997662,
+     "min": 2.4218468000000826,
+     "ciLow": 5.201756199999608,
+     "ciHigh": 5.365655599999286,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -13207,11 +13713,113 @@
    0.802,
    0.829,
    0.961
+  ],
+  "agent37": [
+   1.46,
+   1.553,
+   1.646,
+   1.67,
+   1.678,
+   1.703,
+   1.757,
+   1.764,
+   1.81,
+   1.825,
+   1.826,
+   1.893,
+   1.894,
+   1.901,
+   1.904,
+   1.904,
+   1.914,
+   1.917,
+   1.919,
+   1.923,
+   1.925,
+   1.927,
+   1.941,
+   1.95,
+   1.955,
+   1.958,
+   1.96,
+   1.962,
+   1.968,
+   1.971,
+   1.978,
+   1.983,
+   1.988,
+   1.999,
+   2.006,
+   2.016,
+   2.018,
+   2.02,
+   2.022,
+   2.045,
+   2.046,
+   2.047,
+   2.048,
+   2.049,
+   2.053,
+   2.058,
+   2.059,
+   2.065,
+   2.075,
+   2.082,
+   2.085,
+   2.085,
+   2.087,
+   2.096,
+   2.098,
+   2.1,
+   2.1,
+   2.103,
+   2.105,
+   2.108,
+   2.121,
+   2.127,
+   2.128,
+   2.149,
+   2.153,
+   2.155,
+   2.156,
+   2.164,
+   2.172,
+   2.175,
+   2.176,
+   2.178,
+   2.19,
+   2.193,
+   2.202,
+   2.204,
+   2.208,
+   2.216,
+   2.221,
+   2.223,
+   2.225,
+   2.226,
+   2.226,
+   2.234,
+   2.24,
+   2.245,
+   2.25,
+   2.255,
+   2.274,
+   2.302,
+   2.309,
+   2.353,
+   2.402,
+   2.403,
+   2.474,
+   2.499,
+   2.517,
+   2.563,
+   2.631,
+   2.84
   ]
  },
  "missing": {},
  "sourceNotes": {
-  "pause-resume": "Pause and resume are from the previous run (Oct 22, SDK a2316c3): the provider's own API, which the SDK update does not touch. Superserve's is from this run, at 4 vCPU. boxd's is from its Nov 19 re-run in New York. Vercel's is from its Nov 9 run (SBX-103). Baseten's is from its own pause runs (Nov 17), timed from its first command after standby. Instabox's is from its own runs (Nov 18). Maritime's is from its own runs (Nov 24). Buddy's is from its own runs (Nov 25). Archil's is from its own runs (Nov 26).",
+  "pause-resume": "Pause and resume are from the previous run (Oct 22, SDK a2316c3): the provider's own API, which the SDK update does not touch. Superserve's is from this run, at 4 vCPU. boxd's is from its Nov 19 re-run in New York. Vercel's is from its Nov 9 run (SBX-103). Baseten's is from its own pause runs (Nov 17), timed from its first command after standby. Instabox's is from its own runs (Nov 18). Maritime's is from its own runs (Nov 24). Buddy's is from its own runs (Nov 25). Archil's is from its own runs (Nov 26). Agent 37's is from its own runs (Nov 29).",
   "burst-10": "E2B's bursts of 10 are from a rerun on Nov 18 on the same SDK commit (1185278), after one of its first three bursts had two creates time out on E2B's side. The rerun ran only bursts of 10, so they came closer together than in the first run, which alternated them with bursts of 25. As with every run we stopped early, the first run's failures aren't counted. Maritime's bursts of 10 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts of 10 ran together on Nov 25 (08:10 UTC). Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms.",
   "burst-25": "Maritime's bursts of 25 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts of 25 ran one an hour on Nov 25 (09:00, 10:00 and 11:00 UTC). Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. A burst of 25 at 4 vCPU needs most of an hour's requests, so each started after the hour turned.",
   "cold": "Maritime's main tests are from a rerun on Nov 24 on the same SDK commit (619307b), started 70 s after its bursts on the default machine. Its first run began two seconds after them, and Maritime refused its first 27 creates with HTTP 429 (30 creates a minute per API key); that run is replaced and its failures aren't counted, among them 3 creates whose first command found Maritime's service unreachable and one pause with no response. Buddy's main tests are from two runs of 50 on Nov 25 (04:00 and 07:19 UTC), each in its own UTC hour. Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. Its first run of 100 got HTTP 429 on a GET /sandboxes/{id} status check during its 98th create; that run is replaced and its failures aren't counted, among them one preview whose new hostname didn't resolve yet.",

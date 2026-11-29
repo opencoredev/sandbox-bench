@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 
 import { agentData } from "@/lib/agent-data";
+import { costPick } from "@/lib/cost";
 import { tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
 import { ordinal } from "@/lib/format";
@@ -46,39 +47,59 @@ const placeText = (track: TrackId, id: string) => {
 };
 
 describe("Agent 37's update", () => {
-  test("every rank in the post matches the live standings on the default machine", () => {
+  test("every rank in the post matches the live standings on both machines", () => {
     const { body } = post();
-    assert.ok(body.includes(`It started in 1.98 s (100 of 100), ${placeText("default", "cold")}, ran a command in 0.43 s, ${placeText("default", "command")}, and 100 tool calls in 50 s, ${placeText("default", "tool-replay")}.`));
-    assert.ok(body.includes(`Ten at once were all ready in 2.43 s, ${placeText("default", "burst-10")}, and 25 at once in 3.94 s, ${placeText("default", "burst-25")}.`));
-    assert.ok(body.includes(`Pause and resume took 3.13 s, ${placeText("default", "pause-resume")}.`));
-    assert.ok(body.includes(`A snapshot took 24.1 s, ${placeText("default", "snapshot")}`));
-    const restore = place("default", "create-from-snapshot");
-    assert.equal(restore.rank, restore.of);
-    assert.ok(body.includes(`a sandbox from one 24.6 s, the slowest of ${restore.of}`));
+    assert.ok(body.includes(`On the default machine it started in 1.98 s (100 of 100), ${placeText("default", "cold")}, ran a command in 0.43 s, ${placeText("default", "command")}, and 100 tool calls in 50 s, ${placeText("default", "tool-replay")}.`));
+    assert.ok(body.includes(`On 4 vCPU it started in 2.08 s (100 of 100), ${placeText("same-spec", "cold")}, ran a command in 0.46 s, ${placeText("same-spec", "command")}, and 100 tool calls in 52 s, ${placeText("same-spec", "tool-replay")}.`));
+    assert.ok(body.includes(`Ten at once were all ready in 2.43 s on the default machine, ${placeText("default", "burst-10")}, and 3.00 s on 4 vCPU, ${placeText("same-spec", "burst-10")}; 25 at once in 3.94 s, ${placeText("default", "burst-25")}, and 3.23 s, ${placeText("same-spec", "burst-25")}.`));
+    assert.equal(placeText("default", "pause-resume"), placeText("same-spec", "pause-resume"));
+    assert.ok(body.includes(`Pause and resume took 3.13 s and 3.14 s, ${placeText("same-spec", "pause-resume")} on both machines.`));
+    assert.ok(body.includes(`A snapshot took 24.1 s (${placeText("default", "snapshot")}) and 24.3 s (${placeText("same-spec", "snapshot")})`));
+    const restores = (["default", "same-spec"] as const).map((t) => place(t, "create-from-snapshot"));
+    for (const r of restores) assert.equal(r.rank, r.of);
+    assert.equal(restores[0]?.of, restores[1]?.of);
+    assert.ok(body.includes(`a sandbox from one 24.6 s and 24.8 s, the slowest of ${restores[0]?.of} on both`));
   });
 
-  test("its quick-task cost is the second lowest drawn on the default machine, unsettled", () => {
-    const costs = Object.entries(tracks.default.costs).flatMap(([id, c]) => (c && c.kind !== "none" ? [{ id, c }] : []));
-    costs.sort((a, b) => a.c.usd - b.c.usd);
-    const at = costs.findIndex((x) => x.id === "agent37");
-    const own = costs[at]?.c;
-    assert.ok(own && own.kind === "metered" && !own.settled);
-    const first = costs[0];
-    assert.ok(first);
-    assert.equal(at, 1);
-    assert.equal(first.id, "boxd");
+  test("its quick-task cost is the second lowest drawn on both machines, behind boxd, and unsettled", () => {
     const { body } = post();
-    assert.ok(body.includes(`$${(own.usd * 1000).toFixed(2)} per 1,000 quick tasks, the second lowest of ${costs.length} after boxd's $${(first.c.usd * 1000).toFixed(2)}`));
-    assert.ok(body.includes("never picked as Cheapest"));
+    for (const [track, words] of [["default", "on the default machine"], ["same-spec", "on 4 vCPU"]] as const) {
+      const costs = Object.entries(tracks[track].costs).flatMap(([id, c]) => (c && c.kind !== "none" ? [{ id, c }] : []));
+      costs.sort((a, b) => a.c.usd - b.c.usd);
+      const at = costs.findIndex((x) => x.id === "agent37");
+      const own = costs[at]?.c;
+      assert.ok(own && own.kind === "metered" && !own.settled, track);
+      const first = costs[0];
+      assert.ok(first);
+      assert.equal(at, 1, track);
+      assert.equal(first.id, "boxd", track);
+      const usd = (x: number) => `$${(x * 1000).toFixed(2)}`;
+      assert.ok(body.includes(`${usd(own.usd)} per 1,000 quick tasks ${words}, the second lowest of ${costs.length} after boxd's ${usd(first.c.usd)}`) || body.includes(`${usd(own.usd)} ${words}, the second lowest of ${costs.length} after boxd's ${usd(first.c.usd)}`), track);
+    }
+    // The quick-task pick counts billed and metered costs on a machine of the asked-for size, so on Same machine
+    // Agent 37's unsettled metered figure is the pick, with boxd's cheaper 16 GiB figure listed as not counted.
+    const pickOf = (track: TrackId) => costPick(tracks[track]);
+    const def = pickOf("default");
+    const same = pickOf("same-spec");
+    assert.ok(def.kind === "picked" && same.kind === "picked");
+    assert.equal(def.pick.id, "boxd");
+    assert.equal(same.pick.id, "agent37");
+    assert.deepEqual(same.lower.map((t) => t.id), ["boxd"]);
+    assert.equal(same.runnerUp?.id, "upstash-ephemeral");
+    assert.ok(same.runnerUp);
+    assert.ok(body.includes(`Agent 37 becomes the quick task's Cheapest on the same machine, ahead of Upstash Ephemeral Box at $${(same.runnerUp.cost.usd * 1000).toFixed(2)}`));
   });
 
-  test("all of its attempts succeeded, counted as the provider page counts them", () => {
-    const p = tracks.default.providers.find((x) => x.id === "agent37");
-    assert.ok(p);
-    const { attempts, succeeded } = successRate(tracks.default, p);
-    assert.equal(succeeded, attempts);
-    assert.equal(rawProvider("default").reliability.failures, 0);
-    const line = `All ${attempts.toLocaleString("en-US")} of its attempts succeeded`;
+  test("all of its attempts succeeded on each machine, counted as the provider page counts them", () => {
+    for (const track of ["default", "same-spec"] as const) {
+      const p = tracks[track].providers.find((x) => x.id === "agent37");
+      assert.ok(p, track);
+      const { attempts, succeeded } = successRate(tracks[track], p);
+      assert.equal(succeeded, attempts, track);
+      assert.equal(attempts, 1076, track);
+      assert.equal(rawProvider(track).reliability.failures, 0, track);
+    }
+    const line = "All 1,076 of its attempts on each machine succeeded";
     assert.ok(post().text.includes(line) && post().body.includes(line));
   });
 });
@@ -92,15 +113,15 @@ describe("what Agent 37 hasn't run stays empty", () => {
     assert.doesNotMatch(JSON.stringify(stress), /agent37/);
   });
 
-  test("its real tasks, reliability and cost columns are blank, not ranked", () => {
-    for (const track of ["default"] as const) {
-      assert.equal(realTaskTime(track, "agent37", "fix-and-test").kind, "blank");
-      assert.equal(realTaskTime(track, "agent37", "build").kind, "blank");
+  test("its real tasks, reliability and cost columns are blank on both machines, not ranked", () => {
+    for (const track of ["default", "same-spec"] as const) {
+      assert.equal(realTaskTime(track, "agent37", "fix-and-test").kind, "blank", track);
+      assert.equal(realTaskTime(track, "agent37", "build").kind, "blank", track);
       const cells = scorecard(track, "agent37");
       for (const id of ["real-tasks", "reliability", "cost"]) {
         const e = cells.find((x) => x.category.id === id);
         assert.ok(e, id);
-        assert.equal(e.rank, null, id);
+        assert.equal(e.rank, null, `${track} ${id}`);
       }
     }
   });
@@ -108,22 +129,27 @@ describe("what Agent 37 hasn't run stays empty", () => {
 
 describe("Agent 37's location and hardware", () => {
   test("only its outbound IPs are shown, never a hosting location", () => {
-    const rows = agentData().tracks.default.providers.filter((p) => p.id === "agent37");
-    assert.equal(rows.length, 1);
-    for (const p of rows) {
-      assert.equal(p.ranIn, null);
-      assert.equal(p.outboundIpLocation, "Hillsboro, US");
+    for (const track of ["default", "same-spec"] as const) {
+      const rows = agentData().tracks[track].providers.filter((p) => p.id === "agent37");
+      assert.equal(rows.length, 1, track);
+      for (const p of rows) {
+        assert.equal(p.ranIn, null);
+        assert.equal(p.outboundIpLocation, "Hillsboro, US");
+      }
     }
     assert.ok(hardware.agent37);
     assert.equal(locationLabel(hardware.agent37, "Runs in"), "Outbound IP in US");
     for (const q of providerFaqs("agent37")) assert.doesNotMatch(q.answer, /Hosted on OVH/i, q.answer);
   });
 
-  test("its hardware entry counts the default machine's 265 fingerprints, main, snapshot and burst runs together", () => {
-    const p = tracks.default.providers.find((x) => x.id === "agent37");
-    assert.ok(p?.hardware);
-    assert.deepEqual(p.hardware.location, [{ value: "Hillsboro, US", count: 99 }, { value: "Warrenton, US", count: 31 }]);
-    assert.equal(rawProvider("default").hardware.kernel, "4.19.0-gvisor");
-    assert.match(hardware.agent37?.region ?? "", /193 of the 265 sandboxes fingerprinted on the default machine and Warrenton, Virginia for 72/);
+  test("its hardware entry agrees with the runs' fingerprints on both machines", () => {
+    const expected = { default: [{ value: "Hillsboro, US", count: 99 }, { value: "Warrenton, US", count: 31 }], "same-spec": [{ value: "Hillsboro, US", count: 113 }, { value: "Warrenton, US", count: 17 }] } as const;
+    for (const track of ["default", "same-spec"] as const) {
+      const p = tracks[track].providers.find((x) => x.id === "agent37");
+      assert.ok(p?.hardware, track);
+      assert.deepEqual(p.hardware.location, expected[track]);
+      assert.equal(rawProvider(track).hardware.kernel, "4.19.0-gvisor");
+    }
+    assert.match(hardware.agent37?.region ?? "", /417 of the 530 sandboxes fingerprinted on both machines and Warrenton, Virginia for 113/);
   });
 });
