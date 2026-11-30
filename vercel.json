@@ -45,6 +45,16 @@
   ],
   "redirects": [
     {
+      "source": "/providers/styne",
+      "destination": "/providers/",
+      "permanent": true
+    },
+    {
+      "source": "/providers/styne/",
+      "destination": "/providers/",
+      "permanent": true
+    },
+    {
       "source": "/compare",
       "destination": "/providers/",
       "permanent": true

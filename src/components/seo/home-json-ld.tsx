@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/seo/json-ld";
 import { agentData } from "@/lib/agent-data";
-import { trackIds, tracks } from "@/lib/data";
-import { dataDate, site } from "@/lib/seo/pages";
+import { trackIds } from "@/lib/data";
+import { dataDate, runWindows, site } from "@/lib/seo/pages";
 
 const name = "Sandbox bench";
 const publisher = { "@type": "Organization", "@id": `${site}/#organization`, name: "opencoredev", url: "https://github.com/opencoredev" } as const;
@@ -17,11 +17,10 @@ function measured(model: ReturnType<typeof agentData>) {
   return [...seen.values()];
 }
 
-/** The earliest start and latest end across both tracks' run windows, as an ISO 8601 interval. */
+/** The earliest start and latest end across every published run window, as an ISO 8601 interval. */
 function coverage() {
-  const windows = trackIds.map((id) => tracks[id].window);
-  const start = windows.map((w) => w.start).reduce((a, b) => (Date.parse(b) < Date.parse(a) ? b : a));
-  const end = windows.map((w) => w.end).reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
+  const start = runWindows.map((w) => w.start).reduce((a, b) => (Date.parse(b) < Date.parse(a) ? b : a));
+  const end = runWindows.map((w) => w.end).reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
   return `${start.slice(0, 10)}/${end.slice(0, 10)}`;
 }
 

@@ -260,7 +260,7 @@ export const regional: RegionalData = parseRegional(regionalExport);
 /** Providers with their own batches, in the site's provider order. */
 export const ownBatchProviders = (data: Pick<RegionalData, "providerBatches">) => Object.keys(providerInfo).filter(isProviderId).filter((id) => data.providerBatches[id] !== undefined);
 
-const andList = (items: readonly string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+export const andList = (items: readonly string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
 /**
  * "commit 1f1de78: EU-Central sbxar-…-b1 and sbxar-…-b2; US-East …", the

@@ -1,4 +1,5 @@
 import { trackIds, tracks } from "@/lib/data";
+import { regional } from "@/lib/regions";
 import { providerPages, providerPath, providersPath } from "@/lib/provider-pages";
 import type { ProviderPageId, ProviderPath } from "@/lib/provider-pages";
 import type { ProviderId } from "@/lib/providers";
@@ -99,9 +100,12 @@ const contentDates = {
   "/updates/agent37-added/": "2026-11-30",
 } as const satisfies Record<SitePath, string>;
 
-/** When the published results last changed: the end of the newest run window across both tracks. */
-export const dataDate = trackIds
-  .map((id) => tracks[id].window.end)
+/** Every published run window: both tracks' and the By location runs'. */
+export const runWindows = [...trackIds.map((id) => tracks[id].window), regional.window];
+
+/** When the published results last changed: the end of the newest run window. */
+export const dataDate = runWindows
+  .map((w) => w.end)
   .reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a))
   .slice(0, 10);
 
