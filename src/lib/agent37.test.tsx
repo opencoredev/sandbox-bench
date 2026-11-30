@@ -124,7 +124,7 @@ describe("Agent 37's update", () => {
       assert.equal(attempts, 1076, track);
       assert.equal(rawProvider(track).reliability.failures, 0, track);
     }
-    const line = "All 1,076 of its attempts on each machine succeeded";
+    const line = "All 1,076 of its main-suite attempts on each machine succeeded";
     assert.ok(post().text.includes(line) && post().body.includes(line));
   });
 
