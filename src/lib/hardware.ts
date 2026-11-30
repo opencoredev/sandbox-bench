@@ -203,8 +203,8 @@ export const hardware: Partial<Record<ProviderId, HardwareDetail>> = {
     sameSpec: null,
   },
   tenki: {
-    chip: "AMD EPYC 7B13, as reported",
-    family: "Zen 3 (Milan), 2.25 GHz. The 4 vCPU VM also showed EPYC 9575F (Zen 5, Turin) cores",
+    chip: "AMD EPYC 9575F on the default machine, 7B13 on 4 vCPU, as reported",
+    family: "Zen 5 (Turin) on the default 2 vCPU machine, all 130 sandboxes in the Nov 30 rerun, which earlier reported EPYC 7B13. The 4 vCPU VM reports Zen 3 (Milan), 2.25 GHz, and also showed EPYC 9575F cores",
     chipBasis: "conflicting",
     memory: { kind: "unknown", why: "No memory data inside the VM" },
     cloud: "Luxor's own network (AS19538)",
@@ -216,8 +216,8 @@ export const hardware: Partial<Record<ProviderId, HardwareDetail>> = {
     kernel: "Linux 6.18",
     hidden: [
       "On the 4 vCPU VM, two vCPUs report an EPYC 7B13 (Milan) and two an EPYC 9575F (Turin). That fits a snapshot taken on a Milan host and restored on a Turin one, so the real host may be newer than the name says.",
-      "CPU features are capped at the Milan set on every vCPU, so no AVX-512 even on Turin.",
-      "The clock reads 2.25 GHz, the 7B13's base, which may be carried over from the snapshot.",
+      "On the 4 vCPU VM, CPU features are capped at the Milan set on every vCPU, so no AVX-512 even on Turin.",
+      "On the 4 vCPU VM, the clock reads 2.25 GHz, the 7B13's base, which may be carried over from the snapshot.",
     ],
     sameSpec: "The 4 vCPU, 8 GB VM is the one that showed both chips.",
   },
