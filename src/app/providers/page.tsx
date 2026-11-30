@@ -36,7 +36,7 @@ function description() {
   const ids = providerIds();
   const names = ids.map(providerName);
   const list = `${names.slice(0, -1).join(", ")} and ${names.at(-1) ?? ""}`;
-  return `${ids.length} cloud sandbox products from ${companyCount()} providers, timed through one SDK: ${list}. Cold start, agent tasks, cost per task and reliability, with medians and 95% intervals.`;
+  return `${ids.length} cloud sandbox products from ${companyCount()} providers, timed through one SDK on cold start, agent tasks, cost per task and reliability, with medians and 95% intervals: ${list}.`;
 }
 
 export function generateMetadata(): Metadata {
