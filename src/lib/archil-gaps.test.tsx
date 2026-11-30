@@ -107,7 +107,7 @@ describe("item 3: Archil's stdout streaming rerun gives its reason", () => {
   test("without the reason, every card and note but those two reads the same", () => {
     const stripped = parseExpanded({
       ...expandedFile,
-      providerRuns: { archil: expandedFile.providerRuns.archil.map(({ reason: _reason, ...r }) => r) },
+      providerRuns: { ...expandedFile.providerRuns, archil: expandedFile.providerRuns.archil.map(({ reason: _reason, ...r }) => r) },
     });
     const labels = (html: string) => [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1] ?? "");
     const a = renderToStaticMarkup(<ExpandedBenchmarks data={withReason} />);

@@ -683,7 +683,7 @@ describe("Docker and services", () => {
   test("the committed file's services check parses, with Upstash not run on our side and Beam failed at the image pull", () => {
     const real = fairness.services;
     if (!real) throw new Error("the committed file has no services check");
-    assert.equal(completed(real).length, 12);
+    assert.equal(completed(real).length, 13);
     const entryOf = new Map(real.entries.map((x) => [x.provider as string, x]));
     for (const id of ["upstash", "upstash-ephemeral"]) {
       const e = entryOf.get(id);

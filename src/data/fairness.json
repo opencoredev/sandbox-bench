@@ -16,7 +16,8 @@
     "instabox": "x86_64",
     "beam": "x86_64",
     "maritime": "x86_64",
-    "archil": "x86_64"
+    "archil": "x86_64",
+    "agent37": "x86_64"
   },
   "checks": {
     "security-probe": {
@@ -563,6 +564,45 @@
             "sdkCommit": "28ac0a495cc237252784dd928d20b0bdfe3960f3",
             "startedAt": "2026-11-26T18:22:45.726Z"
           }
+        },
+        {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "isolation": "gvisor",
+            "evidence": [
+              "dmesg names gVisor"
+            ],
+            "insideVm": null,
+            "kernel": "Linux 4.19.0-gvisor x86_64",
+            "cpu": {
+              "vendor": "AuthenticAMD",
+              "family": 23,
+              "model": 113,
+              "modelName": "unknown",
+              "mhz": 4213.813
+            },
+            "weakeningFlags": [],
+            "notableFlags": [],
+            "vulnerable": [],
+            "vulnerabilityFiles": 0,
+            "uid": 0,
+            "passwordlessSudo": false,
+            "createS": 1.817,
+            "uptimeS": 1.09,
+            "bootedBeforeCreateS": -1.2
+          },
+          "run": {
+            "id": "fair-agent37-security-probe-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T09:25:40.181Z"
+          }
         }
       ]
     },
@@ -995,6 +1035,39 @@
             "id": "fair-archil-memory-honesty-20261126",
             "sdkCommit": "28ac0a495cc237252784dd928d20b0bdfe3960f3",
             "startedAt": "2026-11-26T18:22:45.739Z"
+          }
+        },
+        {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "visibleCpus": 4,
+            "usableCpus": 4,
+            "quotaCpus": 4,
+            "cpusOverReported": false,
+            "memTotalGiB": 8,
+            "memLimitGiB": 8,
+            "swapTotalGiB": 0,
+            "memoryMiB": 6144,
+            "fileMiB": 2048,
+            "outcome": {
+              "kind": "completed",
+              "fillGiBps": 0.9,
+              "verifyGiBps": 2.61,
+              "fileMiBps": 587.5,
+              "swapUsedMiB": 0
+            }
+          },
+          "run": {
+            "id": "fair-agent37-memory-honesty-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T09:25:40.185Z"
           }
         }
       ]
@@ -1456,6 +1529,41 @@
             "id": "fair-archil-disk-real-20261126",
             "sdkCommit": "28ac0a495cc237252784dd928d20b0bdfe3960f3",
             "startedAt": "2026-11-26T18:22:45.729Z"
+          }
+        },
+        {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "fsType": "9p",
+            "memoryBacked": false,
+            "comparable": false,
+            "notComparableWhy": "the sandbox runs under gVisor, whose own file layer handles direct I/O and sync (and may keep its root overlay in memory), so the guest can't measure the disk beneath it",
+            "directory": "/workspace",
+            "sizeMiB": 2048,
+            "seqWriteMiBps": 837.7,
+            "seqReadMiBps": 8078.9,
+            "randWriteIops": 6042,
+            "randWriteP99Us": 495.8,
+            "randReadIops": 51370,
+            "randReadP99Us": 22.4,
+            "direct": {
+              "seqWrite": true,
+              "seqRead": true,
+              "randWrite": true,
+              "randRead": true
+            }
+          },
+          "run": {
+            "id": "fair-agent37-disk-real-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T09:25:40.186Z"
           }
         }
       ]
@@ -3486,6 +3594,153 @@
             "sdkCommit": "28ac0a495cc237252784dd928d20b0bdfe3960f3",
             "startedAt": "2026-11-26T18:23:38.185Z"
           }
+        },
+        {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "cpuModel": "unknown",
+            "guestVcpus": 4,
+            "singleOps": 997563836,
+            "allCoreOps": 3974446004,
+            "scaling": 0.996,
+            "first3MinOps": 3986427613,
+            "last3MinOps": 4015883336,
+            "retention": 1.0074,
+            "sustained": [
+              {
+                "minute": 0.5,
+                "opsPerS": 3968172415
+              },
+              {
+                "minute": 1,
+                "opsPerS": 3973137512
+              },
+              {
+                "minute": 1.5,
+                "opsPerS": 3995999157
+              },
+              {
+                "minute": 2,
+                "opsPerS": 4005909864
+              },
+              {
+                "minute": 2.5,
+                "opsPerS": 4029639533
+              },
+              {
+                "minute": 3,
+                "opsPerS": 3976856069
+              },
+              {
+                "minute": 3.5,
+                "opsPerS": 4035305883
+              },
+              {
+                "minute": 4,
+                "opsPerS": 4046868668
+              },
+              {
+                "minute": 4.5,
+                "opsPerS": 3991909328
+              },
+              {
+                "minute": 5,
+                "opsPerS": 3881595432
+              },
+              {
+                "minute": 5.5,
+                "opsPerS": 3799275584
+              },
+              {
+                "minute": 6,
+                "opsPerS": 3916172343
+              },
+              {
+                "minute": 6.5,
+                "opsPerS": 3939393318
+              },
+              {
+                "minute": 7,
+                "opsPerS": 3997674462
+              },
+              {
+                "minute": 7.5,
+                "opsPerS": 3977582486
+              },
+              {
+                "minute": 8,
+                "opsPerS": 3961079195
+              },
+              {
+                "minute": 8.5,
+                "opsPerS": 3982854514
+              },
+              {
+                "minute": 9,
+                "opsPerS": 3951782641
+              },
+              {
+                "minute": 9.5,
+                "opsPerS": 3980598633
+              },
+              {
+                "minute": 10,
+                "opsPerS": 4024930790
+              },
+              {
+                "minute": 10.5,
+                "opsPerS": 4013662016
+              },
+              {
+                "minute": 11,
+                "opsPerS": 4026292305
+              },
+              {
+                "minute": 11.5,
+                "opsPerS": 4033429386
+              },
+              {
+                "minute": 12,
+                "opsPerS": 4008527698
+              },
+              {
+                "minute": 12.5,
+                "opsPerS": 4046658254
+              },
+              {
+                "minute": 13,
+                "opsPerS": 3994330655
+              },
+              {
+                "minute": 13.5,
+                "opsPerS": 4019950921
+              },
+              {
+                "minute": 14,
+                "opsPerS": 4009514406
+              },
+              {
+                "minute": 14.5,
+                "opsPerS": 4020648036
+              },
+              {
+                "minute": 15,
+                "opsPerS": 4011815751
+              }
+            ]
+          },
+          "run": {
+            "id": "fair-agent37-cpu-native-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T10:28:40.454Z"
+          }
         }
       ]
     },
@@ -3854,6 +4109,35 @@
             "id": "fair-archil-cpu-burst-10-20261126",
             "sdkCommit": "28ac0a495cc237252784dd928d20b0bdfe3960f3",
             "startedAt": "2026-11-26T18:39:53.078Z"
+          }
+        },
+        {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "requested": 10,
+            "created": 10,
+            "createErrors": [],
+            "soloOps": 3482341410,
+            "medianOps": 1456331053,
+            "relativeToSolo": 0.4182,
+            "spread": 2.8913,
+            "verified": 10,
+            "guaranteedOverlapS": 119.114,
+            "comparable": true,
+            "notComparableWhy": null,
+            "distinctBootIds": 10
+          },
+          "run": {
+            "id": "fair-agent37-cpu-burst-10-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T10:46:22.151Z"
           }
         }
       ]
@@ -4344,6 +4628,48 @@
           }
         },
         {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "restart": {
+              "medianMs": 151.5,
+              "samplesMs": [
+                145.1,
+                148.8,
+                153.3,
+                161,
+                151.5
+              ],
+              "failures": 0,
+              "startsOnly": 0
+            },
+            "suspend": {
+              "kind": "measured",
+              "verdict": "in-ram",
+              "reason": null,
+              "holdMs": 60000,
+              "pauseMs": 1407,
+              "resumeMs": 1325,
+              "firstCommandMs": 443,
+              "servingMs": 978,
+              "serverRestarted": false,
+              "coldServeMs": null,
+              "bootSame": true
+            }
+          },
+          "run": {
+            "id": "fair-agent37-state-survival-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T09:27:14.144Z"
+          }
+        },
+        {
           "provider": "baseten",
           "machine": {
             "cpu": 4,
@@ -4735,6 +5061,36 @@
             "id": "full-mem-boat-20261127",
             "sdkCommit": "ee24ded8287d5409189d416eb6816ef458519a8f",
             "startedAt": "2026-11-27T00:20:27.658Z"
+          }
+        },
+        {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "advertisedMiB": 8192,
+            "targetMiB": 12288,
+            "reached": {
+              "evidence": "log",
+              "mib": 9088,
+              "fraction": 1.109
+            },
+            "outcome": {
+              "kind": "process-killed"
+            },
+            "scope": "process",
+            "usableAfter": true,
+            "swapTotalGiB": 0
+          },
+          "run": {
+            "id": "fair-agent37-memory-pressure-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T09:29:36.376Z"
           }
         },
         {
@@ -5367,6 +5723,73 @@
               "medianPullS": null,
               "failures": []
             }
+          }
+        },
+        {
+          "provider": "agent37",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 8,
+            "sameSize": true
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "runtime": null,
+            "isolation": "gvisor",
+            "docker": {
+              "method": "static-rootful",
+              "config": "no-bridge-vfs",
+              "started": 3
+            },
+            "compose": {
+              "attempts": 3,
+              "green": 0,
+              "upS": [],
+              "medianUpS": null,
+              "medianToGreenS": null,
+              "medianDaemonS": null,
+              "medianPullS": null,
+              "failures": [
+                {
+                  "attempt": 1,
+                  "stage": "image-pull",
+                  "reason": "image-pull exited 1",
+                  "detail": "failed to register layer: unshare: operation not permitted"
+                },
+                {
+                  "attempt": 2,
+                  "stage": "image-pull",
+                  "reason": "image-pull exited 1",
+                  "detail": "failed to register layer: unshare: operation not permitted"
+                },
+                {
+                  "attempt": 3,
+                  "stage": "image-pull",
+                  "reason": "image-pull exited 1",
+                  "detail": "failed to register layer: unshare: operation not permitted"
+                }
+              ]
+            },
+            "native": {
+              "attempts": 3,
+              "green": 3,
+              "upS": [
+                26.142,
+                10.504,
+                14.787
+              ],
+              "medianUpS": 14.787,
+              "medianToGreenS": 42.659,
+              "medianDaemonS": null,
+              "medianPullS": null,
+              "failures": []
+            }
+          },
+          "run": {
+            "id": "svc-agent37-20261130",
+            "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+            "startedAt": "2026-11-30T09:31:09.328Z"
           }
         },
         {

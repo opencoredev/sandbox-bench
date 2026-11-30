@@ -3361,6 +3361,233 @@
       "first3MinOps": 103329450,
       "last3MinOps": 103926160,
       "retention": 1.0058
+    },
+    {
+      "provider": "agent37",
+      "run": {
+        "id": "sustained15m-agent37-20261130",
+        "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
+        "startedAt": "2026-11-30T10:51:37.326Z"
+      },
+      "status": "completed",
+      "stopReason": null,
+      "guestVcpus": 4,
+      "durationS": 922.879,
+      "segments": [
+        {
+          "index": 0,
+          "startS": 0.596,
+          "durationS": 30.039,
+          "opsPerS": 41477249,
+          "checksumVerified": true
+        },
+        {
+          "index": 1,
+          "startS": 31.257,
+          "durationS": 30.069,
+          "opsPerS": 34757254,
+          "checksumVerified": true
+        },
+        {
+          "index": 2,
+          "startS": 62.063,
+          "durationS": 30.048,
+          "opsPerS": 33359216,
+          "checksumVerified": true
+        },
+        {
+          "index": 3,
+          "startS": 92.709,
+          "durationS": 30.012,
+          "opsPerS": 39569853,
+          "checksumVerified": true
+        },
+        {
+          "index": 4,
+          "startS": 123.494,
+          "durationS": 30.059,
+          "opsPerS": 36439911,
+          "checksumVerified": true
+        },
+        {
+          "index": 5,
+          "startS": 154.096,
+          "durationS": 30.073,
+          "opsPerS": 35159046,
+          "checksumVerified": true
+        },
+        {
+          "index": 6,
+          "startS": 184.868,
+          "durationS": 30.075,
+          "opsPerS": 32919127,
+          "checksumVerified": true
+        },
+        {
+          "index": 7,
+          "startS": 215.585,
+          "durationS": 30.025,
+          "opsPerS": 33293911,
+          "checksumVerified": true
+        },
+        {
+          "index": 8,
+          "startS": 246.422,
+          "durationS": 30.047,
+          "opsPerS": 31609360,
+          "checksumVerified": true
+        },
+        {
+          "index": 9,
+          "startS": 277.055,
+          "durationS": 30.052,
+          "opsPerS": 32782745,
+          "checksumVerified": true
+        },
+        {
+          "index": 10,
+          "startS": 307.871,
+          "durationS": 30.05,
+          "opsPerS": 32402416,
+          "checksumVerified": true
+        },
+        {
+          "index": 11,
+          "startS": 338.613,
+          "durationS": 30.178,
+          "opsPerS": 25692688,
+          "checksumVerified": true
+        },
+        {
+          "index": 12,
+          "startS": 369.637,
+          "durationS": 30.188,
+          "opsPerS": 9461899,
+          "checksumVerified": true
+        },
+        {
+          "index": 13,
+          "startS": 400.514,
+          "durationS": 30.117,
+          "opsPerS": 9922719,
+          "checksumVerified": true
+        },
+        {
+          "index": 14,
+          "startS": 431.401,
+          "durationS": 30.203,
+          "opsPerS": 9741734,
+          "checksumVerified": true
+        },
+        {
+          "index": 15,
+          "startS": 462.284,
+          "durationS": 30.116,
+          "opsPerS": 10147938,
+          "checksumVerified": true
+        },
+        {
+          "index": 16,
+          "startS": 493.13,
+          "durationS": 30.172,
+          "opsPerS": 10573678,
+          "checksumVerified": true
+        },
+        {
+          "index": 17,
+          "startS": 523.91,
+          "durationS": 30.183,
+          "opsPerS": 11590328,
+          "checksumVerified": true
+        },
+        {
+          "index": 18,
+          "startS": 554.894,
+          "durationS": 30.169,
+          "opsPerS": 10741124,
+          "checksumVerified": true
+        },
+        {
+          "index": 19,
+          "startS": 585.657,
+          "durationS": 30.037,
+          "opsPerS": 16502211,
+          "checksumVerified": true
+        },
+        {
+          "index": 20,
+          "startS": 616.43,
+          "durationS": 30.04,
+          "opsPerS": 39948760,
+          "checksumVerified": true
+        },
+        {
+          "index": 21,
+          "startS": 647.037,
+          "durationS": 30.042,
+          "opsPerS": 39788812,
+          "checksumVerified": true
+        },
+        {
+          "index": 22,
+          "startS": 677.834,
+          "durationS": 30.047,
+          "opsPerS": 37033996,
+          "checksumVerified": true
+        },
+        {
+          "index": 23,
+          "startS": 708.551,
+          "durationS": 30.064,
+          "opsPerS": 33431043,
+          "checksumVerified": true
+        },
+        {
+          "index": 24,
+          "startS": 739.267,
+          "durationS": 30.052,
+          "opsPerS": 36814675,
+          "checksumVerified": true
+        },
+        {
+          "index": 25,
+          "startS": 769.884,
+          "durationS": 30.04,
+          "opsPerS": 39964087,
+          "checksumVerified": true
+        },
+        {
+          "index": 26,
+          "startS": 800.676,
+          "durationS": 30.03,
+          "opsPerS": 36048699,
+          "checksumVerified": true
+        },
+        {
+          "index": 27,
+          "startS": 831.298,
+          "durationS": 30.043,
+          "opsPerS": 38146281,
+          "checksumVerified": true
+        },
+        {
+          "index": 28,
+          "startS": 862.13,
+          "durationS": 30.054,
+          "opsPerS": 34371014,
+          "checksumVerified": true
+        },
+        {
+          "index": 29,
+          "startS": 892.826,
+          "durationS": 30.053,
+          "opsPerS": 29704572,
+          "checksumVerified": true
+        }
+      ],
+      "first3MinOps": 36793755,
+      "last3MinOps": 35841555,
+      "retention": 0.9741
     }
   ]
 }

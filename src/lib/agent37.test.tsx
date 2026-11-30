@@ -13,11 +13,14 @@ import { realistic } from "@/lib/realistic-data";
 import { realtaskBurst } from "@/lib/realtask-burst-data";
 import { providerFaqs, providerResults, realTaskTime, scorecard } from "@/lib/seo/provider";
 import { successRate } from "@/lib/status";
+import { sustainedRanked } from "@/lib/sustained-cpu";
+import { sustainedCpu } from "@/lib/sustained-cpu-data";
 import { updates } from "@/lib/updates";
 
 // Agent 37 joined on Nov 28 with its main suite, snapshots, bursts and quick-task cost. Its real tasks (fix and test,
-// build, five at once, held open) came from its own runs on Nov 30. Its post's ranks are read back from the standings
-// the provider page shows, and every suite it still hasn't run stays empty, never filled in.
+// build, five at once, held open), stress tests, expanded benchmarks, By location batches, like-for-like checks and
+// 15-minute sustained CPU test came from its own runs on Nov 30. Its post's ranks are read back from the standings
+// the provider page shows.
 // Run with `bun test`.
 
 const post = () => {
@@ -134,15 +137,25 @@ describe("Agent 37's update", () => {
   });
 });
 
-describe("what Agent 37 hasn't run stays empty", () => {
-  test("no data file for a suite it hasn't run names it", () => {
+describe("Agent 37's remaining suites, from its own Nov 30 runs", () => {
+  test("every suite's data file names it, and its post says none is left out", () => {
     for (const f of ["expanded.json", "regions.default.json", "fairness.json", "sustained-cpu.json"]) {
-      assert.doesNotMatch(readFileSync(`src/data/${f}`, "utf8"), /agent37/, f);
+      assert.match(readFileSync(`src/data/${f}`, "utf8"), /agent37/, f);
     }
     const stress = JSON.parse(readFileSync("src/data/benchmark.default.json", "utf8")).stress;
-    assert.doesNotMatch(JSON.stringify(stress), /agent37/);
+    assert.match(JSON.stringify(stress), /agent37/);
+    assert.ok(!post().body.includes("have not run"));
   });
 
+  test("its sustained CPU line matches the published run", () => {
+    const p = sustainedCpu.providers.find((x) => x.provider === "agent37");
+    assert.ok(p?.status === "completed");
+    const { ranked } = sustainedRanked(sustainedCpu);
+    assert.equal(ranked.at(-1)?.provider, "agent37");
+    const ops = (p.last3MinOps / 1e6).toFixed(1);
+    const pct = Math.round((p.last3MinOps / p.first3MinOps) * 100);
+    assert.ok(post().body.includes(`it ran ${ops}M ops/s, ${pct}% of its first 3 minutes and the lowest of ${ranked.length}`));
+  });
 });
 
 describe("Agent 37's real tasks, from its own Nov 30 runs", () => {

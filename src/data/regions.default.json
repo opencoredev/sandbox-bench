@@ -5,7 +5,7 @@
   "track": "default",
   "window": {
     "start": "2026-10-26T02:04:11.716Z",
-    "end": "2026-11-23T22:48:22.915Z"
+    "end": "2026-11-30T10:27:33.306Z"
   },
   "regions": [
     {
@@ -197,6 +197,18 @@
       "provider": "archil",
       "tcpMs": 33.397999999999996,
       "firstByteMs": 98.58200000000001
+    },
+    {
+      "region": "eu",
+      "provider": "agent37",
+      "tcpMs": 33.038,
+      "firstByteMs": 207.817
+    },
+    {
+      "region": "us-east",
+      "provider": "agent37",
+      "tcpMs": 9.19,
+      "firstByteMs": 121.91799999999999
     }
   ],
   "metrics": [
@@ -5977,6 +5989,446 @@
       },
       "best": "eu",
       "spread": 1.0116969638720776
+    },
+    {
+      "provider": "agent37",
+      "metric": "cold",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 2296.1673745000444,
+          "p95": 2784.48591525
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1908.8352944999933,
+          "p95": 2228.4637274500515
+        }
+      },
+      "best": "us-east",
+      "spread": 1.20291540140529
+    },
+    {
+      "provider": "agent37",
+      "metric": "command",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 599.0592524999952,
+          "p95": 677.1920787000457
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 441.9064689999941,
+          "p95": 555.2076196499723
+        }
+      },
+      "best": "us-east",
+      "spread": 1.3556245371461244
+    },
+    {
+      "provider": "agent37",
+      "metric": "files-1kb",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1085.3126084999822,
+          "p95": 1179.4109597499832
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 789.4297099999894,
+          "p95": 1038.145109399996
+        }
+      },
+      "best": "us-east",
+      "spread": 1.374805881704144
+    },
+    {
+      "provider": "agent37",
+      "metric": "files-10mb",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 13111.910320999988,
+          "p95": 16056.306529700003
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 9985.159566000002,
+          "p95": 13163.566126299975
+        }
+      },
+      "best": "us-east",
+      "spread": 1.3131397885364535
+    },
+    {
+      "provider": "agent37",
+      "metric": "reconnect",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1372.3360394999909,
+          "p95": 1518.3459740000005
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 974.0813370000105,
+          "p95": 1128.8107527000059
+        }
+      },
+      "best": "us-east",
+      "spread": 1.4088515890536726
+    },
+    {
+      "provider": "agent37",
+      "metric": "pause-resume",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 3470.5756800000127,
+          "p95": 4372.391865649997
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 2879.424008000002,
+          "p95": 4562.486863250015
+        }
+      },
+      "best": "us-east",
+      "spread": 1.205302057063355
+    },
+    {
+      "provider": "agent37",
+      "metric": "destroy",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 335.6323909999919,
+          "p95": 410.35322844998154
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 282.5874030000414,
+          "p95": 402.109585949991
+        }
+      },
+      "best": "us-east",
+      "spread": 1.1877117926588638
+    },
+    {
+      "provider": "agent37",
+      "metric": "git-clone",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 1578.0346719999943,
+          "p95": 1917.3790480000098
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 1327.36888799999,
+          "p95": 1937.4363664999983
+        }
+      },
+      "best": "us-east",
+      "spread": 1.188844100736529
+    },
+    {
+      "provider": "agent37",
+      "metric": "npm-install",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 2382.110587000001,
+          "p95": 3051.9088180000085
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 2060.0114224999948,
+          "p95": 3664.4191572500276
+        }
+      },
+      "best": "us-east",
+      "spread": 1.1563579507287935
+    },
+    {
+      "provider": "agent37",
+      "metric": "pip-install",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 6435.262441999977,
+          "p95": 8645.820325749999
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 6671.043888500004,
+          "p95": 11007.642485000026
+        }
+      },
+      "best": "eu",
+      "spread": 1.0366389791597606
+    },
+    {
+      "provider": "agent37",
+      "metric": "dev-server",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 3698.029481500009,
+          "p95": 4611.499142750001
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 3038.059633499999,
+          "p95": 4627.619920500001
+        }
+      },
+      "best": "us-east",
+      "spread": 1.2172340005188413
+    },
+    {
+      "provider": "agent37",
+      "metric": "preview-first-byte",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 507.1110534999989,
+          "p95": 542.9173287499952
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 393.14692249999916,
+          "p95": 453.8555052499869
+        }
+      },
+      "best": "us-east",
+      "spread": 1.289876696160581
+    },
+    {
+      "provider": "agent37",
+      "metric": "edit-loop",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 1619.1603455000004,
+          "p95": 1732.9314109999968
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 1075.9164805000037,
+          "p95": 1182.9439332499924
+        }
+      },
+      "best": "us-east",
+      "spread": 1.504912671983181
+    },
+    {
+      "provider": "agent37",
+      "metric": "tool-replay",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 69962.03225899999,
+          "p95": 72728.49842175
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 49501.7512705,
+          "p95": 67049.15314625
+        }
+      },
+      "best": "us-east",
+      "spread": 1.413324386781707
+    },
+    {
+      "provider": "agent37",
+      "metric": "cpu-single",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 9761439.972224463,
+          "p95": 7574176.001242324
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 9776398.624960061,
+          "p95": 5366673.649538187
+        }
+      },
+      "best": "us-east",
+      "spread": 1.001532422755061
+    },
+    {
+      "provider": "agent37",
+      "metric": "cpu-all",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 12521895.03647935,
+          "p95": 9873049.012441482
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 14127217.701709487,
+          "p95": 6001673.808158344
+        }
+      },
+      "best": "us-east",
+      "spread": 1.1282012555250973
+    },
+    {
+      "provider": "agent37",
+      "metric": "memory",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 11493.335879343686,
+          "p95": 8673.82766381723
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 11662.462628610085,
+          "p95": 9776.350285878527
+        }
+      },
+      "best": "us-east",
+      "spread": 1.0147152011428084
+    },
+    {
+      "provider": "agent37",
+      "metric": "disk-write",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 725.1965533099146,
+          "p95": 273.0446020341268
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 667.4283044121803,
+          "p95": 205.4957814340617
+        }
+      },
+      "best": "eu",
+      "spread": 1.0865534897394142
+    },
+    {
+      "provider": "agent37",
+      "metric": "disk-read",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 6841.286057675299,
+          "p95": 4427.359313171817
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 8512.586356345095,
+          "p95": 5307.849588109788
+        }
+      },
+      "best": "us-east",
+      "spread": 1.2442962163224778
+    },
+    {
+      "provider": "agent37",
+      "metric": "iops-write",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 4688.864813029613,
+          "p95": 2159.1717566915218
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 4037.0530399599193,
+          "p95": 1744.1381013120133
+        }
+      },
+      "best": "eu",
+      "spread": 1.1614573221153828
+    },
+    {
+      "provider": "agent37",
+      "metric": "iops-read",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 96429.56152962189,
+          "p95": 49701.19871969006
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 108481.25653480865,
+          "p95": 41321.668672162
+        }
+      },
+      "best": "us-east",
+      "spread": 1.1249792575431823
+    },
+    {
+      "provider": "agent37",
+      "metric": "tcp",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 5.53160959999861,
+          "p95": 13.3738149500007
+        },
+        "us-east": {
+          "n": 19,
+          "failures": 1,
+          "p50": 5.407040200000246,
+          "p95": 7.173910140000123
+        }
+      },
+      "best": "us-east",
+      "spread": 1.0230383713437823
     }
   ],
   "providerBatches": {
@@ -5990,6 +6442,19 @@
         "us-east": [
           "sbxar-r1-us-east-default-main-b1-archil",
           "sbxar-r1-us-east-default-main-b2-archil"
+        ]
+      }
+    },
+    "agent37": {
+      "commit": "82affc0",
+      "batches": {
+        "eu": [
+          "sbxa37-r1-eu-default-main-b1-agent37",
+          "sbxa37-r1-eu-default-main-b2-agent37"
+        ],
+        "us-east": [
+          "sbxa37-r1-us-east-default-main-b1-agent37",
+          "sbxa37-r1-us-east-default-main-b2-agent37"
         ]
       }
     }
