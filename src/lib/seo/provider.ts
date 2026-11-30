@@ -224,7 +224,9 @@ export function pauseText(t: ProviderTrack) {
 }
 
 /** What one task is, as the published model words it. */
-export const taskText = () => agentData().task;
+/** What the quick task is, for people: agentData().task says the same for agents, pointing at a results.json field instead of the page section. */
+export const taskText = () =>
+  "The quick task is: create a sandbox, run the 100-call tool replay, delete it. Cost per task comes from a separate cost run, priced per sandbox. It is a small synthetic task; real workloads are in What a task costs on the full results.";
 
 /**
  * The words a note can use for a provider: its name, plus, for a provider that

@@ -7,11 +7,12 @@ import { Card } from "@/components/tabs";
 import { agentData } from "@/lib/agent-data";
 import { trackIds, trackInfo } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
-import { isExtraTier, providerName } from "@/lib/providers";
+import { isExtraTier, providerBrand, providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
 import { caveats, disclosure, untested } from "@/lib/seo/copy";
-import { alternativesPages, alternativesPath, comparePages, comparePath, isProviderPage, lastModified, providerPages, providerPath, providersPath, site } from "@/lib/seo/pages";
+import { alternativesPages, alternativesPath, comparePages, comparePath, dataDate, isProviderPage, lastModified, providerPages, providerPath, providersPath, site, updatePath } from "@/lib/seo/pages";
+import { updates } from "@/lib/updates";
 import { headline, providerTrack, taskText } from "@/lib/seo/provider";
 import type { ProviderTrack } from "@/lib/seo/provider";
 
@@ -20,13 +21,22 @@ const landing = trackIds[0];
 /** Every provider with results on the landing track, in the order the published model lists them, each on its first CPU tier (its page compares the others). */
 const providerIds = (): ProviderId[] => agentData().tracks[landing].providers.map((p) => p.id).filter((id) => !isExtraTier(id));
 
+/** How many companies those products come from: Upstash sells two. */
+const companyCount = () => new Set(providerIds().map(providerBrand)).size;
+
+/** Extra CPU tiers on the landing track, each compared on its provider's page rather than in the table. */
+const extraTiers = (): ProviderId[] => agentData().tracks[landing].providers.map((p) => p.id).filter(isExtraTier);
+
+/** Updates that took a provider out of the bench, so the roster says what left it and why. */
+const removals = () => updates.filter((u) => u.slug.endsWith("-removed"));
+
 const title = "Cloud sandbox providers for AI agents, benchmarked";
 
 function description() {
   const ids = providerIds();
   const names = ids.map(providerName);
   const list = `${names.slice(0, -1).join(", ")} and ${names.at(-1) ?? ""}`;
-  return `${ids.length} cloud sandbox products timed through one SDK: ${list}. Cold start, agent tasks, cost per task and reliability, with medians and 95% intervals.`;
+  return `${ids.length} cloud sandbox products from ${companyCount()} providers, timed through one SDK on cold start, agent tasks, cost per task and reliability, with medians and 95% intervals: ${list}.`;
 }
 
 export function generateMetadata(): Metadata {
@@ -138,7 +148,29 @@ export default function ProvidersPage() {
         <div className="flex flex-col gap-s pt-s pb-l">
           <h1 className="font-brand text-xl font-medium text-balance sm:text-xxl">Sandbox providers we benchmark</h1>
           <p className="max-w-[72ch] text-m text-pretty text-neutral-8">
-            Sandbox bench times {all.length}{" "}cloud sandbox products for AI agents through one SDK: cold start, real agent work, everyday calls, pause and snapshots, bursts, machine speed, reliability and cost per task. Every timed result is a median with its p95 and 95% interval, on two tracks: every provider asked for the same {sameSpec}{" "}machine (or its nearest size), and each provider&apos;s default machine. A row marked “machine differs” measured something else inside. Upstash appears twice because Box and Ephemeral Box are separate products.
+            Sandbox bench times {all.length}{" "}cloud sandbox products from {companyCount()}{" "}providers for AI agents through one SDK: cold start, real agent work, everyday calls, pause and snapshots, bursts, machine speed, reliability and cost per task. Every timed result is a median with its p95 and 95% interval, on two tracks: every provider asked for the same {sameSpec}{" "}machine (or its nearest size), and each provider&apos;s default machine. A row marked &quot;machine differs&quot; measured something else inside. Upstash appears twice because Box and Ephemeral Box are separate products.
+          </p>
+          <p className="max-w-[72ch] text-m text-pretty text-neutral-8">
+            This roster is current as of {dataDate}.{" "}
+            {extraTiers().length > 0 ? (
+              <>
+                {extraTiers().length}{" "}more CPU tiers, from {[...new Set(extraTiers().map((id) => providerName(providerBrand(id))))].join(" and ")}, are compared on those providers&apos; pages.{" "}
+              </>
+            ) : null}
+            {removals().length > 0 ? (
+              <>
+                Providers taken out of the bench, and why:{" "}
+                {removals().map((u, i) => (
+                  <span key={u.slug}>
+                    {i > 0 ? ", " : ""}
+                    <a className={link} href={updatePath(u.slug)}>
+                      {u.title}
+                    </a>
+                  </span>
+                ))}
+                .
+              </>
+            ) : null}
           </p>
           <p className="max-w-[72ch] text-s text-pretty text-neutral-7">{disclosure}</p>
         </div>
