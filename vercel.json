@@ -47,12 +47,12 @@
     {
       "source": "/providers/styne",
       "destination": "/providers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/providers/styne/",
       "destination": "/providers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/compare",
