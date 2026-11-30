@@ -55,6 +55,16 @@
       "statusCode": 301
     },
     {
+      "source": "/providers/vercel",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/vercel/",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
       "source": "/compare",
       "destination": "/providers/",
       "permanent": true
