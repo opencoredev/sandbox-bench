@@ -39,9 +39,8 @@
  *     --attempts ~/agents/realistic-workloads/provider-runs/sbx-verify/sbx100-headline/attempts.jsonl \
  *     --manifest ~/agents/realistic-workloads/manifest.json
  *
- * Agent 37 (added Nov 30) was the first run added after the committed file stopped matching this command's row order:
- * its values match the command's output exactly, but its rows were placed last in each profile, track and variant
- * group so every other provider's rows stay byte-identical to the file before it.
+ * Agent 37's rows (added Nov 30) match this command's output exactly, but were placed last in each profile, track
+ * and variant group, so every other provider's rows stay byte-identical to the file before it.
  *
  * sbx-verify/merged (2026-11-16) is the sbx103-vercel/merged summary rebuilt
  * after settlement: copies of sbx100-headline, sbx100-daytona-makeup and
