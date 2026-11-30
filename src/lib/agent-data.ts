@@ -96,7 +96,7 @@ import { sustainedCpu } from "@/lib/sustained-cpu-data";
 import { hasFairness } from "@/lib/fairness";
 import { fairness } from "@/lib/fairness-data";
 import { fairnessData, fairnessLlms, fairnessMarkdown } from "@/lib/fairness-agent";
-import { ownBatchProviders, providerBatchesText, regional } from "@/lib/regions";
+import { andList, ownBatchProviders, providerBatchesText, regional } from "@/lib/regions";
 import { sdkSetupRunProviders, sdkSetupRunText, sdkSetupRuns } from "@/lib/sdk-setup";
 
 /** The metrics agents get, in page order, grouped as on the page. */
@@ -915,8 +915,20 @@ function trackData(track: Track) {
   };
 }
 
-const about =
-  "Sandbox bench: cloud sandbox providers for AI agents, timed through one SDK (Sandbox SDK, built by us; 0.2.0 is public on npm and the 1.0 used here will be published soon) from one server in Florida, US, on two tracks: a 4 vCPU, 8 GiB machine (nearest size where a provider has no exact match, marked as machine differs; the fair comparison, and the one the site opens on), and each provider's default machine. Medians, p95s and 95% confidence intervals per provider; every failure in the published runs counted unless we classified that attempt as ours or a test's own policy excludes it, one whose cause is unconfirmed included, and replaced earlier runs disclosed beside the results.";
+/**
+ * Where the By location calls start, from the regional export: " The By location tests repeat the network-sensitive tests from
+ * EU-Central (Frankfurt am Main, Germany) and US-East (Boca Raton, United States); Agent 37's (EU-Central and US-East) rows there come from its own runs."
+ */
+function callerLocations() {
+  const country = new Intl.DisplayNames(["en"], { type: "region" });
+  const label = (id: string) => regional.regions.find((r) => r.id === id)?.label ?? id;
+  const places = andList(regional.regions.map((r) => (r.city ? `${r.label} (${r.city}${r.country ? `, ${country.of(r.country)}` : ""})` : r.label)));
+  const own = ownBatchProviders(regional).map((id) => `${providerName(id)}'s (${andList(regional.providerBatches[id]?.batches.map((b) => label(b.region)) ?? [])})`);
+  const ownText = own.length ? `; ${andList(own)} rows there come from ${own.length > 1 ? "their" : "its"} own runs` : "";
+  return ` The By location tests repeat the network-sensitive tests from ${places}${ownText}.`;
+}
+
+const about = `Sandbox bench: cloud sandbox providers for AI agents, timed through one SDK (Sandbox SDK, built by us; 0.2.0 is public on npm and the 1.0 used here will be published soon) from one server in Florida, US, on two tracks: a 4 vCPU, 8 GiB machine (nearest size where a provider has no exact match, marked as machine differs; the fair comparison, and the one the site opens on), and each provider's default machine.${callerLocations()} Medians, p95s and 95% confidence intervals per provider; every failure in the published runs counted unless we classified that attempt as ours or a test's own policy excludes it, one whose cause is unconfirmed included, and replaced earlier runs disclosed beside the results.`;
 
 const howToRead =
   "Pick a track first: `tracks[\"same-spec\"]` asks every provider for 4 vCPU and 8 GiB, so prefer it for comparisons; `tracks.default` compares each provider's default sandbox, so sizes differ. In same-spec, `allocation.equalSpec: false` means the machine measured inside was not 4 vCPU, 8 GiB, so compare that provider with care. median and p95 are in `unit`; `better` says which direction wins; results are sorted best first. attempts counts every try, failed included. A null median means the provider does not support the test, every attempt failed, or the result is excluded (see `status`). Cold start is the provider's own time, create() until the first command; Our SDK's setup after create is not included; on the faster SDK it measured 0.1 to 0.5 ms median per provider (20 creates each, separate run). `costPerTask.billingStatus` and `costPerTask.billingVerified` say how far a cost was checked against the provider's bill; they don't affect the cost pick. `costPerTask.kind` is billed (provider charge), metered (provider usage at published rates) or estimate (list price, where billing gives no amount); the quick task is one sandbox that is created, runs the 100-call tool replay and is deleted, from a separate cost run (real workloads are in `whatATaskCosts`): never compare them as if they were the same kind without saying so. The cost pick (`costPick`) is the cheapest exact cost from a provider bill or usage meter (kind billed or metered): a list-price estimate is shown but never picked; in same-spec only a provider that measured 4 vCPU and 8 GiB counts; and each cheaper cost that can't count is in `lowerNotCounted` with `whyNotCounted`. `billing` says what each provider bills on, or that its billing basis is not confirmed. `wholeMachineAtListPrice` is the hourly list price of the allocation (its `allocation.diskGiB` when a tier bills its root disk), a counterfactual for providers that bill usage; it has no per-task figure until the harness exports each task's sandbox lifetime. A row is one product on one CPU tier: `provider` names the company, and `cpuTier` (null for a provider that sells one tier) names the tier, its CPU class (dedicated, shared or spot), whether the provider can stop it mid-task, and its list rates. `cpuCaveat` (null when there is none) says when a row's CPU is burstable, shared or spot, as the page says it beside a winner: `short` for a label, `detail` for a sentence. Beam's Shared and Spot tiers are their own rows (beam-shared, beam-spot), measured on same-spec only with the quick tests and the real tasks; snapshots, pause and bursts of sandboxes were not run on them by design. Rank providers against each other on each one's first tier (`cpuTier.firstTier`), and compare a provider's tiers with each other; a preemptible tier is never the cost pick.";
@@ -1319,7 +1331,7 @@ Any snapshot or burst a chart marks as coming. Every result, cold start, SDK set
 
 ${howToReadText()}
 
-Cheapest requires a provider bill or usage meter: list-price estimates are shown on the chart but not picked. Prices cover compute only at list rates; disk, transfer, subscriptions and credits are excluded, except that Agent 37's and Microsandbox's usage meters include their disk. Every call starts in Florida, so a provider hosted in Europe (Boat, in France) pays a transatlantic round trip per call. In the same-machine track, usable memory measured inside sits a little under 8 GiB; equalSpec allows 7.6 to 8.4 GiB. Amounts are US dollars unless marked EUR.
+Cheapest requires a provider bill or usage meter: list-price estimates are shown on the chart but not picked. Prices cover compute only at list rates; disk, transfer, subscriptions and credits are excluded, except that Agent 37's and Microsandbox's usage meters include their disk. Outside the By location tests every call starts in Florida, so a provider hosted in Europe (Boat, in France) pays a transatlantic round trip per call. In the same-machine track, usable memory measured inside sits a little under 8 GiB; equalSpec allows 7.6 to 8.4 GiB. Amounts are US dollars unless marked EUR.
 
 ## Metrics
 
