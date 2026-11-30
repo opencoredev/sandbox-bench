@@ -294,7 +294,8 @@ describe("reliability", () => {
     const cell = reliabilityOn("same-spec");
     assert.deepEqual(cell("e2b"), [100, "20/20"]);
     assert.deepEqual(cell("upstash-ephemeral"), [90, "18/20"]);
-    assert.deepEqual(cell("tenki"), [55, "11/20"]);
+    // Luxor's Nov 30 rerun on SDK 1.7.0 finished every run, 5 at once included.
+    assert.deepEqual(cell("tenki"), [100, "20/20"]);
     // Daytona's quota couldn't fit the burst, so only its 10 started runs count, not 10 more failures.
     assert.deepEqual(cell("daytona"), [90, "9/10"]);
   });

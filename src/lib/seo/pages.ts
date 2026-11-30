@@ -60,7 +60,7 @@ export type SitePath = "/" | typeof providersPath | typeof forProvidersPath | Pr
  * picked up on their own: see lastModified.
  */
 const contentDates = {
-  "/": "2026-11-28",
+  "/": "2026-11-30",
   "/providers/e2b/": "2026-11-30",
   "/providers/": "2026-11-30",
   "/providers/daytona/": "2026-11-30",
@@ -84,12 +84,12 @@ const contentDates = {
   "/compare/upstash-box-vs-daytona/": "2026-11-30",
   "/alternatives/e2b/": "2026-11-30",
   "/for-providers/": "2026-11-19",
-  "/updates/": "2026-11-28",
+  "/updates/": "2026-11-30",
   "/updates/every-provider-on-real-tasks/": "2026-11-19",
   "/updates/beam-added/": "2026-11-19",
   "/updates/real-tasks-timed/": "2026-11-19",
   "/updates/instabox-added/": "2026-11-19",
-  "/updates/real-tasks-at-once/": "2026-11-19",
+  "/updates/real-tasks-at-once/": "2026-11-30",
   "/updates/beam-cpu-tiers/": "2026-11-20",
   "/updates/maritime-added/": "2026-11-24",
   "/updates/like-for-like-checks/": "2026-11-24",
@@ -98,6 +98,7 @@ const contentDates = {
   "/updates/archil-added/": "2026-11-26",
   "/updates/sandboxer-removed/": "2026-11-28",
   "/updates/agent37-added/": "2026-11-30",
+  "/updates/luxor-rerun/": "2026-11-30",
 } as const satisfies Record<SitePath, string>;
 
 /** Every published run window: both tracks' and the By location runs'. */

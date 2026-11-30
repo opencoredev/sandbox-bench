@@ -36,6 +36,8 @@
  *     --parts scripts/realistic-parts/sbx-archil.json \
  *     --summary ~/agents/realistic-workloads/provider-runs/sbx-agent37/summary.json \
  *     --parts scripts/realistic-parts/sbx-agent37.json \
+ *     --summary ~/agents/realistic-workloads/provider-runs/sbx-tenki-1130/summary.json \
+ *     --parts scripts/realistic-parts/sbx-tenki.json \
  *     --attempts ~/agents/realistic-workloads/provider-runs/sbx-verify/sbx100-headline/attempts.jsonl \
  *     --manifest ~/agents/realistic-workloads/manifest.json
  *
@@ -128,6 +130,19 @@
  * 1f1de78). Archil's seven rows, three held-open entries and its source took the
  * places of the old ones in the committed file's order; every other row,
  * held-open entry and source keeps its place and bytes.
+ *
+ * Rebuilt on 2026-11-30 with Luxor's (tenki) rows from its rerun on
+ * @tenkicloud/sandbox 1.7.0 (sbx-tenki-1130: headline runs 16:26 to 17:01 UTC
+ * on Nov 30, sandbox-sdk 3a16b10 with the 1.7.0 bump, pinned as local commit
+ * 9015a95) in place of its rows from sbx-verify/merged and sbx-disk-rerun.
+ * Luxor has no billing data we can read, so its costs are list-price estimates
+ * (`bun bench realistic billing --out sbx-tenki-1130/headline`), and it has no
+ * held-open run. Its summary was built with `--drop tenki@rw-head1`: the rerun
+ * supersedes the rw-head1 Luxor attempts, whose out-of-disk setup failures are
+ * still in sbx100-headline/attempts.jsonl, and the setup-failure check skips
+ * attempts a summary's drop rules name. Luxor's four rows took the places of
+ * the old ones in the committed file's order and its source was appended; every
+ * other row, held-open entry and source keeps its place and bytes.
  *
  * Adding a provider run later: add the provider to scripts/realistic-coverage.json
  * (headline, and idle or notTested with why), then run the same command with one
@@ -333,15 +348,17 @@ const keyOf = (r: { readonly [k: string]: unknown }) => `${String(r.provider)}/$
 /**
  * Setup failures from attempts.jsonl lines, keyed like rows. Only an
  * "insufficient-disk" detail is read; attempts the summary dropped (superseded
- * by a rerun) are skipped.
+ * by a rerun) are skipped, whether it lists them by id or only by its
+ * `--drop provider@run[@track]` rules (a rerun summarized on its own).
  */
-export function prepareFailures(lines: readonly string[], dropped: ReadonlySet<string>): Map<string, PrepareFailure> {
+export function prepareFailures(lines: readonly string[], dropped: ReadonlySet<string>, rules: readonly { provider: string; runId: string; track?: string }[] = []): Map<string, PrepareFailure> {
   const out = new Map<string, PrepareFailure>();
   for (const line of lines) {
     if (line.trim() === "") continue;
     const a: unknown = JSON.parse(line);
     if (!isObj(a) || !isObj(a.completion) || a.completion.reason !== "prepare-failed" || typeof a.completion.detail !== "string") continue;
     if (typeof a.attemptId === "string" && dropped.has(a.attemptId)) continue;
+    if (rules.some((d) => d.provider === a.provider && d.runId === a.runId && (d.track === undefined || d.track === a.track))) continue;
     let detail: unknown;
     try {
       detail = JSON.parse(a.completion.detail);
@@ -464,7 +481,8 @@ export function buildRealistic({
     need(parts !== undefined, `${name}: no --parts file was built from this summary (sha256 ${sha256.slice(0, 12)}); run scripts/realistic-estimated-parts.ts on it`);
     if (!parts) continue;
     const dropped = new Set(list(s.dropped ?? [], `${name}.dropped`).flatMap((d) => (isObj(d) && typeof d.attemptId === "string" ? [d.attemptId] : [])));
-    const setup = prepareFailures(attempts, dropped);
+    const rules = list(s.dropRules ?? [], `${name}.dropRules`).filter(isObj).map((d) => ({ provider: String(d.provider), runId: String(d.runId), ...(typeof d.track === "string" ? { track: d.track } : {}) }));
+    const setup = prepareFailures(attempts, dropped, rules);
     const own = list(s.rows, `${name}.rows`).map((r, i) => {
       const row = record(r, `${name}.rows[${i}]`);
       const key = keyOf(row);

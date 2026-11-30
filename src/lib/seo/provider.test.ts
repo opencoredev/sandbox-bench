@@ -248,12 +248,13 @@ describe("FAQ", () => {
     assert.ok(pause?.answer.includes("Boat has no pause"), pause?.answer);
   });
 
-  test("a 100% success rate distinguishes separate errors recorded outside counted attempts", () => {
+  test("a success rate below 100% lists every failure recorded on that machine", () => {
     const luxor = providerFaqs("tenki")[4];
     assert.ok(luxor);
-    assert.ok(luxor.answer.includes("100.00%"), luxor.answer);
-    assert.ok(luxor.answer.includes("outside those attempts"), luxor.answer);
-    assert.ok(!luxor.answer.includes("failures counted against it"), luxor.answer);
+    assert.ok(luxor.answer.includes("1,074 of 1,075 attempts succeeded (99.91%), with failures recorded:"), luxor.answer);
+    assert.ok(luxor.answer.includes("operation=resume) (1 failure)"), luxor.answer);
+    assert.ok(luxor.answer.includes("1,053 of 1,053 attempts succeeded (100.00%), with no failures recorded"), luxor.answer);
+    assert.ok(!luxor.answer.includes("outside those attempts"), luxor.answer);
   });
 
   test("FAQPage JSON-LD mirrors the questions and serialises cleanly", () => {
