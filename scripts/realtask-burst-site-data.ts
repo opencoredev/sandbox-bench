@@ -11,11 +11,11 @@
  *     --hold-change boat="Boat's two tasks alone took 168 and 203 s, about twice its usual time, and a repeat showed identical Boat machines varying up to 2x, so two tasks can't set its baseline" \
  *     --location "Florida, US" \
  *     --add ~/agents/realtask-burst/runs/rtb-maritime-1123/realtask-burst-maritime.json \
- *     --add ~/agents/realtask-burst/runs/rtb-styne-1123/realtask-burst-styne.json \
  *     --add ~/agents/realtask-burst/runs/rtb-buddy-1124/realtask-burst-buddy.json \
  *     --add ~/agents/realtask-burst/runs/rtb-microsandbox-1124/realtask-burst-microsandbox.json \
  *     --add ~/agents/realtask-burst/runs/rtb-microsandbox-1124/realtask-burst-microsandbox-shared.json \
  *     --add ~/agents/realtask-burst/runs/rtb-archil-1126/realtask-burst-archil.json \
+ *     --add ~/agents/realtask-burst/runs/rtb-agent37-1130/realtask-burst-agent37.json \
  *     --out src/data/realtask-burst.json
  *
  * Maritime was added on 2026-11-24 from its own run (rtb-maritime-1123, started
@@ -37,6 +37,11 @@
  * plan). It replaced Archil's first run (rtb-archil-1123, Nov 23, 1f1de78),
  * whose change was held because one of its two tasks alone spent 127 s on the
  * toolchain upload; in the rerun both solo uploads took under 4 s.
+ *
+ * Agent 37 was added on 2026-11-30 the same way, from its own run
+ * (rtb-agent37-1130, started 05:16 UTC on Nov 30, sandbox-sdk 82affc0, the same
+ * plan). Styne's --add was dropped when Styne was removed from the site; every
+ * other provider's entry is unchanged.
  *
  * What it changes on the way:
  * - Failure reasons become plain words: the harness's JSON detail is reduced to
