@@ -45,18 +45,18 @@ const sampleLine = () => {
 
 /**
  * Which batches the rows come from, said only when a provider has its own
- * (Archil): its batches, at one location or all, and the shared batch for
+ * (Archil, Agent 37): its batches, at one location or all, and the shared batch for
  * every other row. Nothing otherwise, so the section reads as before.
  */
 /**
  * Where the providers run, under the overview and each caller tab. Archil
- * reports only its API region and outbound IPs, not where its sandboxes run,
- * so it is named apart from the providers that say.
+ * and Agent 37 report only where they are reached from, not where their
+ * sandboxes run, so they are named apart from the providers that say.
  */
 function WhereNote() {
   return (
     <p className="mt-s text-xs text-neutral-7">
-      <Who id="boat" /> (Northern France) runs its sandboxes in Europe; every other provider that reports where its sandboxes run has them in the US, each where its row says. Where <Who id="archil" />&apos;s sandboxes run isn&apos;t known; only its API region (aws-us-east-1) and outbound IPs (Amazon, Ashburn) are, both US-East. In-sandbox CPU, memory, disk, and package install speed do not change with caller location and are omitted here.
+      <Who id="boat" /> (Northern France) runs its sandboxes in Europe; every other provider that reports where its sandboxes run has them in the US, each where its row says. Where <Who id="archil" />&apos;s sandboxes run isn&apos;t known; only its API region (aws-us-east-1) and outbound IPs (Amazon, Ashburn) are, both US-East. Agent 37 doesn&apos;t say either; its outbound IPs are OVH&apos;s, in Hillsboro, Oregon and Warrenton, Virginia. In-sandbox CPU, memory, disk, and package install speed do not change with caller location and are omitted here.
     </p>
   );
 }

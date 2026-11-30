@@ -13140,7 +13140,7 @@
   "burst-25": "Maritime's bursts of 25 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts are from a second run on Nov 25 (02:01 UTC) on the same SDK code. Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. Its first burst run started at 01:32 UTC, in the hour that also held this machine's snapshot and cost tests and the end of its main tests, and Buddy answered a burst of 10 with HTTP 429; that run is replaced and its failures aren't counted."
  },
  "stress": {
-  "observations": 1565,
+  "observations": 1682,
   "runs": [
    {
     "id": "stress261121-baseten-cpuburst",
@@ -13351,6 +13351,21 @@
     "id": "sbxar-stress-survival",
     "suite": "survival",
     "samples": 26
+   },
+   {
+    "id": "sbxa37-stress-sustained",
+    "suite": "cpu-sustained",
+    "samples": 21
+   },
+   {
+    "id": "sbxa37-stress-cpuburst",
+    "suite": "cpu-burst",
+    "samples": 72
+   },
+   {
+    "id": "sbxa37-stress-survival",
+    "suite": "survival",
+    "samples": 24
    }
   ],
   "selectionRemoved": {},
@@ -14376,6 +14391,80 @@
      "blocked": 0,
      "skipped": 0
     }
+   },
+   {
+    "provider": "agent37",
+    "requestedSize": null,
+    "template": null,
+    "product": null,
+    "single": {
+     "n": 3,
+     "p50": 11649086.676995087,
+     "p95": 12049714.751681574,
+     "min": 9629760.349881472,
+     "max": 12049714.751681574,
+     "ciLow": 9629760.349881472,
+     "ciHigh": 12049714.751681574
+    },
+    "all": {
+     "n": 3,
+     "p50": 19145707.25126759,
+     "p95": 22299414.583130166,
+     "min": 16678946.827590398,
+     "max": 22299414.583130166,
+     "ciLow": 16678946.827590398,
+     "ciHigh": 22299414.583130166
+    },
+    "singleSeconds": {
+     "p50": 17.169,
+     "max": 20.769
+    },
+    "allSeconds": {
+     "p50": 20.892,
+     "max": 23.982
+    },
+    "consistency": {
+     "single": {
+      "p50": 0.876,
+      "min": 0.63
+     },
+     "all": {
+      "p50": 0.882,
+      "min": 0.609
+     }
+    },
+    "trend": {
+     "single": {
+      "p50": 0.992,
+      "min": 0.988
+     },
+     "all": {
+      "p50": 0.955,
+      "min": 0.901
+     }
+    },
+    "guestVcpus": [
+     {
+      "value": 2,
+      "count": 3
+     }
+    ],
+    "workers": [
+     {
+      "value": 2,
+      "count": 3
+     }
+    ],
+    "attempts": {
+     "successes": 3,
+     "failures": {
+      "accountLimit": 0,
+      "clientNetwork": 0,
+      "provider": 0
+     },
+     "blocked": 0,
+     "skipped": 0
+    }
    }
   ],
   "cpuBurst": [
@@ -15265,6 +15354,69 @@
        "p50": 3.252,
        "max": 3.315
       }
+     },
+     {
+      "provider": "agent37",
+      "requestedSize": null,
+      "template": null,
+      "product": null,
+      "work": {
+       "segments": 4,
+       "steps": 10000000
+      },
+      "cohorts": 2,
+      "completeCohorts": 2,
+      "excluded": {
+       "lowOverlap": 2,
+       "invalidEvidence": 0
+      },
+      "incomplete": {
+       "cohorts": 0,
+       "members": 0
+      },
+      "members": {
+       "attempted": 10,
+       "ready": 10,
+       "completed": 10
+      },
+      "failures": {
+       "accountLimit": 0,
+       "clientNetwork": 0,
+       "provider": 0
+      },
+      "perSandbox": {
+       "cohorts": 0,
+       "single": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "maxOverMin": null,
+        "cv": null
+       },
+       "all": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "maxOverMin": null,
+        "cv": null
+       }
+      },
+      "withinCohortMaxOverMin": null,
+      "dispatchSkewMs": {
+       "p50": 1,
+       "max": 1
+      },
+      "allCompleteS": {
+       "n": 2,
+       "p50": 7.883,
+       "max": 16.625
+      }
      }
     ]
    }
@@ -15706,6 +15858,38 @@
        "provider": 0
       },
       "survivalRate": 1
+     },
+     {
+      "provider": "agent37",
+      "requestedSize": null,
+      "template": null,
+      "product": null,
+      "windowS": 60,
+      "heartbeatS": 10,
+      "cohorts": 1,
+      "incomplete": {
+       "cohorts": 0,
+       "members": 0
+      },
+      "attempted": 5,
+      "survived": 4,
+      "createFailed": {
+       "total": 1,
+       "accountLimit": 0,
+       "clientNetwork": 0,
+       "provider": 1
+      },
+      "died": 0,
+      "unresponsive": 0,
+      "interrupted": 0,
+      "invalidEvidence": 0,
+      "invalidReasons": {},
+      "windowFailures": {
+       "accountLimit": 0,
+       "clientNetwork": 0,
+       "provider": 0
+      },
+      "survivalRate": 0.8
      }
     ]
    }
