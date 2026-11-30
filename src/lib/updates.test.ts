@@ -59,15 +59,22 @@ describe("Buddy's update ranks", () => {
     const present = later.filter((l): l is Place => l !== null);
     return { rank: buddy.rank - present.filter((l) => l.rank < buddy.rank).length, of: buddy.of - present.length };
   };
-  const standing = (provider: "buddy" | "microsandbox" | "archil" | "agent37", track: TrackId, id: string) => {
+  const standing = (provider: "buddy" | "microsandbox" | "archil" | "agent37" | "tenki", track: TrackId, id: string) => {
     const t = providerResults(provider).tracks.find((x) => x.id === track);
     const s = t?.groups.flatMap((g) => g.rows).find((r) => r.id === id)?.standing;
     return s?.kind === "ranked" ? s : null;
   };
+  // Luxor's Nov 30 rerun moved it ahead of Buddy here; on Nov 25 it was behind, so Buddy gets that place back.
+  const luxorPassed = ["default/burst-10", "default/fix-and-test"];
+  const beforeLuxorRerun = (track: TrackId, id: string, buddy: Place, luxor: Place | null): Place => {
+    if (!luxorPassed.includes(`${track}/${id}`)) return buddy;
+    assert.ok(luxor && luxor.rank < buddy.rank, `${track} ${id}: Luxor is ahead of Buddy now`);
+    return { rank: buddy.rank - 1, of: buddy.of };
+  };
   const metric = (track: TrackId, id: string) => {
     const s = standing("buddy", track, id);
     assert.ok(s, `${track} ${id} is ranked`);
-    return withoutLater(s, standing("microsandbox", track, id), standing("archil", track, id), standing("agent37", track, id));
+    return beforeLuxorRerun(track, id, withoutLater(s, standing("microsandbox", track, id), standing("archil", track, id), standing("agent37", track, id)), standing("tenki", track, id));
   };
   const placeOf = (later: { kind: string; rank?: number; of?: number }) => (later.kind === "ranked" && later.rank !== undefined && later.of !== undefined ? { rank: later.rank, of: later.of } : null);
   const placedThen = (p: Place, ...later: { kind: string; rank?: number; of?: number }[]) => withoutLater(p, ...later.map(placeOf));
@@ -92,7 +99,7 @@ describe("Buddy's update ranks", () => {
     const def = realTaskTime("default", "buddy", "fix-and-test");
     const same = realTaskTime("same-spec", "buddy", "fix-and-test");
     assert.ok(def.kind === "ranked" && same.kind === "ranked");
-    assert.ok(body.includes(`in 134 s (${placeText(placedThen(def, realTaskTime("default", "microsandbox", "fix-and-test"), realTaskTime("default", "archil", "fix-and-test"), realTaskTime("default", "agent37", "fix-and-test")))}) and 96 s (${placeText(placedThen(same, realTaskTime("same-spec", "microsandbox", "fix-and-test"), realTaskTime("same-spec", "archil", "fix-and-test"), realTaskTime("same-spec", "agent37", "fix-and-test")))})`));
+    assert.ok(body.includes(`in 134 s (${placeText(beforeLuxorRerun("default", "fix-and-test", placedThen(def, realTaskTime("default", "microsandbox", "fix-and-test"), realTaskTime("default", "archil", "fix-and-test"), realTaskTime("default", "agent37", "fix-and-test")), placeOf(realTaskTime("default", "tenki", "fix-and-test"))))}) and 96 s (${placeText(placedThen(same, realTaskTime("same-spec", "microsandbox", "fix-and-test"), realTaskTime("same-spec", "archil", "fix-and-test"), realTaskTime("same-spec", "agent37", "fix-and-test")))})`));
     const reliabilityOf = (provider: "buddy" | "microsandbox" | "archil" | "agent37") => scorecard("default", provider).find((e) => e.category.id === "reliability")?.rank ?? null;
     const live = reliabilityOf("buddy");
     assert.ok(live);

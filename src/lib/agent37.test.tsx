@@ -61,8 +61,7 @@ describe("Agent 37's update", () => {
     assert.ok(body.includes(`On the default machine it started in 1.98 s (100 of 100), ${placeText("default", "cold")}, ran a command in 0.43 s, ${placeText("default", "command")}, and 100 tool calls in 50 s, ${placeText("default", "tool-replay")}.`));
     assert.ok(body.includes(`On 4 vCPU it started in 2.08 s (100 of 100), ${placeText("same-spec", "cold")}, ran a command in 0.46 s, ${placeText("same-spec", "command")}, and 100 tool calls in 52 s, ${placeText("same-spec", "tool-replay")}.`));
     assert.ok(body.includes(`Ten at once were all ready in 2.43 s on the default machine, ${placeText("default", "burst-10")}, and 3.00 s on 4 vCPU, ${placeText("same-spec", "burst-10")}; 25 at once in 3.94 s, ${placeText("default", "burst-25")}, and 3.23 s, ${placeText("same-spec", "burst-25")}.`));
-    assert.equal(placeText("default", "pause-resume"), placeText("same-spec", "pause-resume"));
-    assert.ok(body.includes(`Pause and resume took 3.13 s and 3.14 s, ${placeText("same-spec", "pause-resume")} on both machines.`));
+    assert.ok(body.includes(`Pause and resume took 3.13 s and 3.14 s, ${placeText("default", "pause-resume")} on the default machine and ${placeText("same-spec", "pause-resume")} on 4 vCPU.`));
     assert.ok(body.includes(`A snapshot took 24.1 s (${placeText("default", "snapshot")}) and 24.3 s (${placeText("same-spec", "snapshot")})`));
     const restores = (["default", "same-spec"] as const).map((t) => place(t, "create-from-snapshot"));
     for (const r of restores) assert.equal(r.rank, r.of);

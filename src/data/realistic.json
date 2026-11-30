@@ -1,6 +1,6 @@
 {
   "schema": "realistic-site/1",
-  "generatedAt": "2026-11-30T08:53:02.709Z",
+  "generatedAt": "2026-11-30T17:42:35.720Z",
   "coverage": {
     "headline": {
       "attempts": 5,
@@ -227,6 +227,13 @@
       "generatedAt": "2026-11-30T08:52:33.133Z",
       "providers": [
         "agent37"
+      ]
+    },
+    {
+      "name": "provider-runs/sbx-tenki-1130",
+      "generatedAt": "2026-11-30T17:41:28.883Z",
+      "providers": [
+        "tenki"
       ]
     }
   ],
@@ -1118,12 +1125,12 @@
       "notRun": 0,
       "reasons": [],
       "prepare": null,
-      "medianWallS": 168.819,
-      "medianCpuS": 254.952,
+      "medianWallS": 186.901,
+      "medianCpuS": 244.708,
       "cost": {
         "kind": "estimate",
-        "usdPerCompleted": 0.0155316,
-        "wholeMachineUsdPerCompleted": 0.0155316,
+        "usdPerCompleted": 0.0175655,
+        "wholeMachineUsdPerCompleted": 0.0175655,
         "wholeMachineBound": "exact"
       },
       "costNote": null,
@@ -1577,12 +1584,12 @@
       "notRun": 0,
       "reasons": [],
       "prepare": null,
-      "medianWallS": 177.49,
-      "medianCpuS": 267.816,
+      "medianWallS": 131.651,
+      "medianCpuS": 180.912,
       "cost": {
         "kind": "estimate",
-        "usdPerCompleted": 0.00727012,
-        "wholeMachineUsdPerCompleted": 0.00727012,
+        "usdPerCompleted": 0.0063591,
+        "wholeMachineUsdPerCompleted": 0.0063591,
         "wholeMachineBound": "exact"
       },
       "costNote": null,
@@ -2046,22 +2053,17 @@
       "track": "same-machine",
       "variant": "headline",
       "attempts": 5,
-      "completed": 4,
-      "incomplete": 1,
+      "completed": 5,
+      "incomplete": 0,
       "notRun": 0,
-      "reasons": [
-        {
-          "reason": "check-failed",
-          "runs": 1
-        }
-      ],
+      "reasons": [],
       "prepare": null,
-      "medianWallS": 81.832,
-      "medianCpuS": 166.086,
+      "medianWallS": 89.15,
+      "medianCpuS": 176.612,
       "cost": {
         "kind": "estimate",
-        "usdPerCompleted": 0.00963791,
-        "wholeMachineUsdPerCompleted": 0.00963791,
+        "usdPerCompleted": 0.00837597,
+        "wholeMachineUsdPerCompleted": 0.00837597,
         "wholeMachineBound": "exact"
       },
       "costNote": null,

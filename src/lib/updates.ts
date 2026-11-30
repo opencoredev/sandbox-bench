@@ -39,6 +39,20 @@ export interface Update {
 
 export const updates = [
   {
+    slug: "luxor-rerun",
+    date: "2026-11-30",
+    title: "Luxor rerun on SDK 1.7.0",
+    text: "Luxor reran its default-machine tests, both real tasks and Fix and test 5 at once on Nov 30 on @tenkicloud/sandbox 1.7.0. All 10 tasks at once finished, up from 2 of 10, and its cold start went from 0.86 s to 0.41 s.",
+    body: [
+      "We reran Luxor (formerly Tenki) on Nov 30 (UTC) on @tenkicloud/sandbox 1.7.0, on sandbox-sdk 3a16b10 with the 1.7.0 bump: the main tests on its default machine, pause and resume, snapshots, bursts of 10 and 25 and the quick-task cost, both real tasks on both machines, and Fix and test 5 at once. These replace its earlier runs. Its 4 vCPU quick tests, calls from Frankfurt and Florida, SDK setup, stress and expanded tests are unchanged.",
+      "On its default machine, 2 vCPU and 3.8 GiB, it started in 0.41 s (95th percentile 0.49 s), against 0.86 s (3.07 s) before. Pause and resume took 2.45 s, against 58.1 s, a snapshot 1.02 s, against 6.74 s, and 10 and 25 at once were all ready in 0.76 s and 0.97 s, against 1.04 s and 1.31 s. 1,074 of its 1,075 main-suite attempts succeeded: one resume found its sandbox gone (not_found), and a snapshot cleanup that timed out after 30 s is recorded beside them. Its quick task costs $0.74 per 1,000 at list price, against $0.86.",
+      "Fix and test took 132 s on the default machine and 89 s on 4 vCPU, 5 of 5 on both, against 177 s and 82 s (4 of 5) before. The build on 4 vCPU took 187 s, 5 of 5, against 169 s; its default machine is still too small for the build. Luxor has no billing data we can read, so these costs are list-price estimates: $6.36, $8.38 and $17.57 per 1,000.",
+      "Five Fix and test tasks at once finished 10 of 10, with a median of 131 s against 95 s for one alone, 1.37 times as long, or 0.97 times without the toolchain upload. Its first run, on Nov 19, finished 2 of 10.",
+    ],
+    charts: { kind: "provider", provider: "tenki" },
+    home: { section: "real-tasks", tab: "fix-and-test", label: "Real tasks" },
+  },
+  {
     slug: "agent37-added",
     date: "2026-11-28",
     title: "Agent 37 added",
@@ -46,7 +60,7 @@ export const updates = [
     body: [
       "Agent 37 joined on both tracks from its own runs on Nov 28 to 30 (UTC), all on SDK commit 82affc0: pause and resume, snapshots, bursts, SDK setup and the quick-task cost included, and from Nov 30 the real tasks, Real tasks 5 at once and the held-open test. Its default is its 2x4 size, 2 vCPU, 4 GB and a 4 GB disk; on 4 vCPU and 8 GB it ran its 4x8 size with a 6 GB disk, which showed exactly 8 GiB inside, so it counts as the same machine. Both ran on its default instance type, which runs on shared CPU. Each sandbox is a gVisor container. Of the 530 sandboxes fingerprinted, 271 ran on Intel hosts and 259 on AMD hosts, and their traffic left from OVH in Hillsboro, Oregon (417) and Warrenton, Virginia (113).",
       "On the default machine it started in 1.98 s (100 of 100), 16th of 19, ran a command in 0.43 s, 18th of 19, and 100 tool calls in 50 s, 18th of 19. On 4 vCPU it started in 2.08 s (100 of 100), 16th of 19, ran a command in 0.46 s, 18th of 19, and 100 tool calls in 52 s, 18th of 19. Ten at once were all ready in 2.43 s on the default machine, 16th of 19, and 3.00 s on 4 vCPU, 15th of 18; 25 at once in 3.94 s, 12th of 18, and 3.23 s, 11th of 18.",
-      "Pause and resume took 3.13 s and 3.14 s, 8th of 11 on both machines. A snapshot took 24.1 s (14th of 15) and 24.3 s (13th of 15), and a sandbox from one 24.6 s and 24.8 s, the slowest of 15 on both: our adapter's snapshot is an Agent 37 fork, and each fork took about 24 s. All 1,076 of its main-suite attempts on each machine succeeded.",
+      "Pause and resume took 3.13 s and 3.14 s, 9th of 11 on the default machine and 8th of 11 on 4 vCPU. A snapshot took 24.1 s (14th of 15) and 24.3 s (13th of 15), and a sandbox from one 24.6 s and 24.8 s, the slowest of 15 on both: our adapter's snapshot is an Agent 37 fork, and each fork took about 24 s. All 1,076 of its main-suite attempts on each machine succeeded.",
       "Costs come from Agent 37's own per-instance usage records at $0.80 per vCPU-month, $0.70 per GB-month of memory and $0.09 per GB-month of disk, metered per minute. Agent 37 bills whole minutes: all 10 quick tasks on the default machine metered one minute of their instance, and 9 of the 10 on 4 vCPU did, the tenth, up for 69 s, metering two. Each figure is the median of its 10 tasks: $0.11 per 1,000 quick tasks on the default machine, the second lowest of 18 after boxd's $0.10, and $0.21 on 4 vCPU, the second lowest of 19 after boxd's $0.13. boxd's 4 vCPU figure is for a 16 GiB machine, so it can't be the pick there, and Agent 37 becomes the quick task's Cheapest on the same machine, ahead of Upstash Ephemeral Box at $0.26. Both figures are from settled usage records.",
       "On the default machine it finished Fix and test in 239 s, 13th of 14, and the build in 367 s, 10th of 11; on 4 vCPU in 213 s and 330 s, the slowest of 19 at both. All 20 of its real-task runs completed. Per 1,000 tasks it cost $0.52 for Fix and test and $0.76 for the build on the default machine, the lowest of all, and $0.94 and $1.41 on 4 vCPU, the second lowest after Instabox. Unlike the quick task's, these real-task costs aren't settled yet: they are metered from its usage records and not yet reconciled with its charges.",
       "Five Fix and test tasks at once took a median of 382 s, against 208 s for one alone, 1.84 times as long. In the held-open test all six runs held open for 10 and 60 minutes finished, and one of its three zero-wait runs failed its check when two of the Vue tests failed.",
@@ -164,7 +178,7 @@ export const updates = [
     text: "Fix and test started 5 at a time on each provider. Most stay within 10% of one task alone; Luxor finished only 2 of 10.",
     body: [
       "A fleet of agents runs real work in parallel, so we started the Fix and test task 5 at a time on each provider, on 4 vCPU and 8 GB, in two rounds, and compared it with the same task run alone in the same hour.",
-      "Most providers took within about 10% of their time alone, which two runs alone can't tell apart from no change. Superserve and Vercel slowed the most, about 1.1 times. Luxor finished only 2 of 10: the other 8 failed while uploading the toolchain, which works when one task runs alone. Upstash Ephemeral failed Vue's timing-sensitive Suspense test twice.",
+      "Most providers took within about 10% of their time alone, which two runs alone can't tell apart from no change. Superserve and Vercel slowed the most, about 1.1 times. Luxor finished only 2 of 10: the other 8 failed while uploading the toolchain, which works when one task runs alone. The chart now shows Luxor's rerun on Nov 30 on SDK 1.7.0, which finished 10 of 10. Upstash Ephemeral failed Vue's timing-sensitive Suspense test twice.",
       "Daytona didn't run: our account allows 10 vCPU, and 5 tasks at 4 vCPU need 20. These runs measure time only and add nothing to the cost charts.",
     ],
     charts: { kind: "realtask-burst" },

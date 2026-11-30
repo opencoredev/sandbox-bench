@@ -500,129 +500,118 @@
       "tasks": [
         {
           "round": 1,
-          "wallS": 4.259,
-          "uploadS": 3.023,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Luxor request failed: the provider returned an unexpected error"
-          }
+          "wallS": 129.569,
+          "uploadS": 53.864,
+          "completed": true
         },
         {
           "round": 1,
-          "wallS": 4.264,
-          "uploadS": 3.11,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Luxor request failed: the provider returned an unexpected error"
-          }
+          "wallS": 118.909,
+          "uploadS": 46.092,
+          "completed": true
         },
         {
           "round": 1,
-          "wallS": 11.944,
-          "uploadS": 10.892,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Process cancellation could not be confirmed"
-          }
+          "wallS": 140.594,
+          "uploadS": 69.003,
+          "completed": true
         },
         {
           "round": 1,
-          "wallS": 14.083,
-          "uploadS": 12.797,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Process cancellation could not be confirmed"
-          }
+          "wallS": 151.941,
+          "uploadS": 82.642,
+          "completed": true
         },
         {
           "round": 1,
-          "wallS": 12.93,
-          "uploadS": 11.434,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Luxor request failed: the provider returned an unexpected error"
-          }
-        },
-        {
-          "round": 2,
-          "wallS": 4.713,
-          "uploadS": 3.563,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Luxor request failed: the provider returned an unexpected error"
-          }
-        },
-        {
-          "round": 2,
-          "wallS": 99.533,
-          "uploadS": 29.503,
+          "wallS": 131.89,
+          "uploadS": 64.591,
           "completed": true
         },
         {
           "round": 2,
-          "wallS": 4.206,
-          "uploadS": 3.025,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Luxor request failed: the provider returned an unexpected error"
-          }
+          "wallS": 147.162,
+          "uploadS": 76.433,
+          "completed": true
         },
         {
           "round": 2,
-          "wallS": 4.206,
-          "uploadS": 3.021,
-          "completed": false,
-          "failure": {
-            "stage": "prepare",
-            "reason": "uploading the toolchain: Luxor request failed: the provider returned an unexpected error"
-          }
+          "wallS": 124.094,
+          "uploadS": 53.579,
+          "completed": true
         },
         {
           "round": 2,
-          "wallS": 95.833,
-          "uploadS": 28.485,
+          "wallS": 120.316,
+          "uploadS": 48.97,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 134.164,
+          "uploadS": 61.61,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 128.879,
+          "uploadS": 57.957,
           "completed": true
         }
       ],
-      "medianWallS": 97.683,
-      "medianUploadS": 28.994,
-      "completed": 2,
+      "medianWallS": 130.729,
+      "medianUploadS": 59.784,
+      "completed": 10,
       "attempts": 10,
       "roundAllDoneS": [
-        14.084,
-        99.534
+        151.942,
+        147.162
       ],
+      "burstRounds": [
+        {
+          "round": 1,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 151.942
+        },
+        {
+          "round": 2,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 147.162
+        }
+      ],
+      "skippedBurstRounds": [],
+      "harnessFailures": [],
       "solo": {
         "tasks": [
           {
             "round": 1,
-            "wallS": 85.744,
-            "uploadS": 16.554,
+            "wallS": 97.969,
+            "uploadS": 23.97,
             "completed": true
           },
           {
             "round": 2,
-            "wallS": 80.841,
-            "uploadS": 15.819,
+            "wallS": 92.976,
+            "uploadS": 20.367,
             "completed": true
           }
         ],
         "completed": 2,
         "attempts": 2
       },
-      "soloMedianWallS": 83.292,
-      "soloMedianUploadS": 16.186,
-      "slowdown": null,
-      "slowdownWithoutUpload": null,
+      "soloMedianWallS": 95.473,
+      "soloMedianUploadS": 22.169,
+      "slowdown": 1.369,
+      "slowdownWithoutUpload": 0.97,
+      "slowdownWithheld": null,
       "status": "ran",
-      "changeNote": "only 2 of 10 tasks finished, too few to compare with alone"
+      "run": {
+        "id": "rtb-tenki-1130",
+        "sdkCommit": "9015a95290ba29eb5302d48bdb078ba6646832ae",
+        "startedAt": "2026-11-30T16:18:02.912Z"
+      }
     },
     {
       "provider": "upstash",

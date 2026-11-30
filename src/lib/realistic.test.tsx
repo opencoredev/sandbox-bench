@@ -1034,11 +1034,11 @@ describe("page", () => {
     ]);
     assert.deepEqual(lead, { provider: "superserve", tied: ["tenki", "instabox"], value: "82s" });
     assert.equal(leaders([]), null);
-    // On the published data Superserve, Luxor and Instabox all print 82s for fix and test on Same machine,
-    // behind Archil's 67s: the tile crowns Archil alone, and the three behind it still tie.
+    // On the published data Superserve and Instabox both print 82s for fix and test on Same machine,
+    // behind Archil's 67s: the tile crowns Archil alone, and the two behind it still tie.
     const timed = taskTimes(tracks["same-spec"], "fix-and-test").timed.map((t) => ({ provider: t.provider, seconds: t.medianWallS }));
     assert.deepEqual(leaders(timed), { provider: "archil", tied: [], value: "67s" });
-    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "archil")), { provider: "superserve", tied: ["tenki", "instabox"], value: "82s" });
+    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "archil")), { provider: "superserve", tied: ["instabox"], value: "82s" });
     const html = renderToStaticMarkup(<StatStrip track={tracks["same-spec"]} />);
     const fix = html.slice(html.indexOf("Fastest fix and test"), html.indexOf("Fastest build"));
     assert.match(fix, /67s/);
