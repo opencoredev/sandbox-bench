@@ -328,9 +328,9 @@
         {
           "provider": "agent37",
           "n": 1,
-          "median": 53.39113086982795,
-          "min": 53.39113086982795,
-          "max": 53.39113086982795
+          "median": 29.71634370353717,
+          "min": 29.71634370353717,
+          "max": 29.71634370353717
         }
       ]
     },
@@ -1725,9 +1725,9 @@
         {
           "provider": "agent37",
           "n": 1,
-          "median": 1.007742767685456,
-          "min": 1.007742767685456,
-          "max": 1.007742767685456
+          "median": 1.1409715777915705,
+          "min": 1.1409715777915705,
+          "max": 1.1409715777915705
         }
       ]
     },
@@ -2621,10 +2621,8 @@
           "build-python-bytecode",
           "build-ts-strip-bundle",
           "cpu-gzip-compress",
-          "cpu-json-parse",
           "cpu-prime-sieve",
           "cpu-sha256-hash",
-          "fs-sdk-transfer-batch",
           "fs-small-files-500",
           "fs-sqlite-oltp",
           "fs-tar-extract-pack",
@@ -2637,6 +2635,16 @@
           "runtime-mem-alloc-128m",
           "runtime-stdout-stream"
         ]
+      },
+      {
+        "id": "expanded-2026-11-30T11-22-29-757Z-51fefe47",
+        "startedAt": "2026-11-30T11:22:29.757Z",
+        "sdkCommit": "82affc0",
+        "metrics": [
+          "cpu-json-parse",
+          "fs-sdk-transfer-batch"
+        ],
+        "reason": "rerun with the published run's versions of these two tests, which our newer harness times differently"
       }
     ]
   }

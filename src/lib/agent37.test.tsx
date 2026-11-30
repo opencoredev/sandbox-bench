@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 
+import expandedFile from "@/data/expanded.json";
 import { agentData } from "@/lib/agent-data";
 import { costPick, wholeMachine, wholeMachineText } from "@/lib/cost";
 import { tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
+import { parseExpanded } from "@/lib/expanded";
 import { ordinal } from "@/lib/format";
 import { cpuCaveat } from "@/lib/providers";
 import { hardware, locationLabel } from "@/lib/hardware";
@@ -145,6 +147,12 @@ describe("Agent 37's remaining suites, from its own Nov 30 runs", () => {
     const stress = JSON.parse(readFileSync("src/data/benchmark.default.json", "utf8")).stress;
     assert.match(JSON.stringify(stress), /agent37/);
     assert.ok(!post().body.includes("have not run"));
+  });
+
+  test("its JSON parse and SDK file transfer come from the rerun with the published versions of those tests", () => {
+    const runs = parseExpanded(expandedFile).providerRuns.agent37 ?? [];
+    assert.deepEqual(runs.map((r) => [r.sdkCommit, r.metrics.length, r.reason !== null]), [["82affc0", 22, false], ["82affc0", 2, true]]);
+    assert.deepEqual(runs[1]?.metrics, ["cpu-json-parse", "fs-sdk-transfer-batch"]);
   });
 
   test("its sustained CPU line matches the published run", () => {
