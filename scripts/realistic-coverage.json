@@ -22,7 +22,8 @@
       "buddy",
       "microsandbox",
       "microsandbox-shared",
-      "archil"
+      "archil",
+      "agent37"
     ],
     "profiles": [
       "fix-and-test",
@@ -47,7 +48,8 @@
       "vercel",
       "modal",
       "instabox",
-      "archil"
+      "archil",
+      "agent37"
     ],
     "notTested": [
       {

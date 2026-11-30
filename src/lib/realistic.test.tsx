@@ -623,8 +623,8 @@ describe("pick", () => {
       return `${track}/${profile}: ${p.kind === "picked" ? `${p.pick.provider} [${p.lower.map((r) => r.provider).join()}]` : p.kind}`;
     }));
     assert.deepEqual(picks.sort(), [
-      "default/build: instabox []",
-      "default/fix-and-test: instabox []",
+      "default/build: agent37 []",
+      "default/fix-and-test: agent37 []",
       "same-machine/build: instabox []",
       "same-machine/fix-and-test: instabox []",
     ]);
@@ -909,10 +909,10 @@ describe("page", () => {
     assert.doesNotMatch(text, /Not counted: [^.()]+ \$\d/);
     // In the published data boxd's $5.50 is on the wrong size but dearer than Instabox, so it isn't named.
     assert.doesNotMatch(text, /Not counted: boxd/);
-    // Without Instabox, Boat and Maritime, boxd and Buddy are among the cheaper bars that don't count: both are named, and the pick
+    // Without Instabox, Agent 37, Boat and Maritime, boxd and Buddy are among the cheaper bars that don't count: both are named, and the pick
     // is the next counted row, Superserve since its Nov 18 rerun with a 20 GB disk. boxd is caught by the harness's size flag, Buddy by
     // the list-price estimate rule and the track's exact-size rule (equalSpec); Buddy's row isn't left out of the test by hand.
-    const { costed } = headlineRows({ rows: realistic.rows.filter((r) => r.provider !== "boat" && r.provider !== "instabox" && r.provider !== "maritime") }, "same-machine", "fix-and-test");
+    const { costed } = headlineRows({ rows: realistic.rows.filter((r) => r.provider !== "boat" && r.provider !== "instabox" && r.provider !== "agent37" && r.provider !== "maritime") }, "same-machine", "fix-and-test");
     const line = renderToStaticMarkup(<CheapestLine costed={costed} />).replace(/<[^>]+>/g, "");
     assert.match(line, /Cheapest: Superserve \$7\.49 per 1,000/);
     assert.match(line, /Not counted: boxd \$5\.50 \(it ran with 15\.6 GiB of memory, not the 8 GiB this track asks for\)\./);

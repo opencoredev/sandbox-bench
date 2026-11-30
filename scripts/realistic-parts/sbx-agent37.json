@@ -1,0 +1,95 @@
+{
+  "schema": "realistic-estimated-parts/2",
+  "summarySha256": "4b4ff64012e33b93ac39dd1d0310e96012d7c5c8842ed5c28a465cf50f468ba2",
+  "harness": {
+    "commit": "82affc0"
+  },
+  "rows": [
+    {
+      "provider": "agent37",
+      "profile": "fix-and-test",
+      "track": "default",
+      "variant": "headline",
+      "totalPerCompletedUSD": 0.0005218,
+      "estimatedPerCompletedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "profile": "build",
+      "track": "default",
+      "variant": "headline",
+      "totalPerCompletedUSD": 0.0007606,
+      "estimatedPerCompletedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "profile": "build",
+      "track": "same-machine",
+      "variant": "headline",
+      "totalPerCompletedUSD": 0.0014072000000000002,
+      "estimatedPerCompletedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "profile": "fix-and-test",
+      "track": "same-machine",
+      "variant": "headline",
+      "totalPerCompletedUSD": 0.0009382000000000001,
+      "estimatedPerCompletedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "profile": "fix-and-test",
+      "track": "same-machine",
+      "variant": "zero-wait",
+      "totalPerCompletedUSD": 0.001919,
+      "estimatedPerCompletedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "profile": "fix-and-test",
+      "track": "same-machine",
+      "variant": "held-60",
+      "totalPerCompletedUSD": 0.013789333333333334,
+      "estimatedPerCompletedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "profile": "fix-and-test",
+      "track": "same-machine",
+      "variant": "held-10",
+      "totalPerCompletedUSD": 0.003056333333333333,
+      "estimatedPerCompletedUSD": 0,
+      "estimatedLabels": []
+    }
+  ],
+  "heldOpen": [
+    {
+      "provider": "agent37",
+      "idle": "zero-wait",
+      "medianTotalUSD": 0.001279,
+      "medianEstimatedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "idle": "held-60",
+      "medianTotalUSD": 0.013647,
+      "medianEstimatedUSD": 0,
+      "estimatedLabels": []
+    },
+    {
+      "provider": "agent37",
+      "idle": "held-10",
+      "medianTotalUSD": 0.002985,
+      "medianEstimatedUSD": 0,
+      "estimatedLabels": []
+    }
+  ]
+}

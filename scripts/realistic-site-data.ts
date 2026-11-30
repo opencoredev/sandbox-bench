@@ -26,8 +26,6 @@
  *     --parts scripts/realistic-parts/beam-tiers-spot.json \
  *     --summary ~/agents/realistic-workloads/provider-runs/sbx-maritime/summary.json \
  *     --parts scripts/realistic-parts/sbx-maritime.json \
- *     --summary ~/agents/realistic-workloads/provider-runs/sbx-styne/summary.json \
- *     --parts scripts/realistic-parts/sbx-styne.json \
  *     --summary ~/agents/realistic-workloads/provider-runs/sbx-buddy/summary.json \
  *     --parts scripts/realistic-parts/sbx-buddy.json \
  *     --summary ~/agents/realistic-workloads/provider-runs/sbx-microsandbox/standard/summary.json \
@@ -36,8 +34,13 @@
  *     --parts scripts/realistic-parts/sbx-microsandbox-shared.json \
  *     --summary ~/agents/realistic-workloads/provider-runs/sbx-archil-1126/summary.json \
  *     --parts scripts/realistic-parts/sbx-archil.json \
+ *     --summary ~/agents/realistic-workloads/provider-runs/sbx-agent37/summary.json \
+ *     --parts scripts/realistic-parts/sbx-agent37.json \
  *     --attempts ~/agents/realistic-workloads/provider-runs/sbx-verify/sbx100-headline/attempts.jsonl \
  *     --manifest ~/agents/realistic-workloads/manifest.json
+ *
+ * Agent 37's rows (added Nov 30) match this command's output exactly, but were placed last in each profile, track
+ * and variant group, so every other provider's rows stay byte-identical to the file before it.
  *
  * sbx-verify/merged (2026-11-16) is the sbx103-vercel/merged summary rebuilt
  * after settlement: copies of sbx100-headline, sbx100-daytona-makeup and

@@ -9,12 +9,15 @@ import type { TrackId } from "@/lib/data";
 import { ordinal } from "@/lib/format";
 import { cpuCaveat } from "@/lib/providers";
 import { hardware, locationLabel } from "@/lib/hardware";
+import { realistic } from "@/lib/realistic-data";
+import { realtaskBurst } from "@/lib/realtask-burst-data";
 import { providerFaqs, providerResults, realTaskTime, scorecard } from "@/lib/seo/provider";
 import { successRate } from "@/lib/status";
 import { updates } from "@/lib/updates";
 
-// Agent 37 joined on Nov 28 with its main suite, snapshots, bursts and quick-task cost only. Its post's ranks are
-// read back from the standings the provider page shows, and every suite it hasn't run stays empty, never filled in.
+// Agent 37 joined on Nov 28 with its main suite, snapshots, bursts and quick-task cost. Its real tasks (fix and test,
+// build, five at once, held open) came from its own runs on Nov 30. Its post's ranks are read back from the standings
+// the provider page shows, and every suite it still hasn't run stays empty, never filled in.
 // Run with `bun test`.
 
 const post = () => {
@@ -121,7 +124,7 @@ describe("Agent 37's update", () => {
       assert.equal(attempts, 1076, track);
       assert.equal(rawProvider(track).reliability.failures, 0, track);
     }
-    const line = "All 1,076 of its attempts on each machine succeeded";
+    const line = "All 1,076 of its main-suite attempts on each machine succeeded";
     assert.ok(post().text.includes(line) && post().body.includes(line));
   });
 
@@ -133,24 +136,46 @@ describe("Agent 37's update", () => {
 
 describe("what Agent 37 hasn't run stays empty", () => {
   test("no data file for a suite it hasn't run names it", () => {
-    for (const f of ["realistic.json", "realtask-burst.json", "expanded.json", "regions.default.json", "fairness.json", "sustained-cpu.json"]) {
+    for (const f of ["expanded.json", "regions.default.json", "fairness.json", "sustained-cpu.json"]) {
       assert.doesNotMatch(readFileSync(`src/data/${f}`, "utf8"), /agent37/, f);
     }
     const stress = JSON.parse(readFileSync("src/data/benchmark.default.json", "utf8")).stress;
     assert.doesNotMatch(JSON.stringify(stress), /agent37/);
   });
 
-  test("its real tasks, reliability and cost columns are blank on both machines, not ranked", () => {
+});
+
+describe("Agent 37's real tasks, from its own Nov 30 runs", () => {
+  test("fix and test and build are ranked on both machines, with every run completed", () => {
+    const expected = {
+      default: { "fix-and-test": ["239 s", 13, 14], build: ["367 s", 10, 11], reliability: "10/10", cost: "$0.52" },
+      "same-spec": { "fix-and-test": ["213 s", 19, 19], build: ["330 s", 19, 19], reliability: "20/20", cost: "$0.94" },
+    } as const;
     for (const track of ["default", "same-spec"] as const) {
-      assert.equal(realTaskTime(track, "agent37", "fix-and-test").kind, "blank", track);
-      assert.equal(realTaskTime(track, "agent37", "build").kind, "blank", track);
+      for (const profile of ["fix-and-test", "build"] as const) {
+        const [value, rank, of] = expected[track][profile];
+        assert.deepEqual(realTaskTime(track, "agent37", profile), { kind: "ranked", value, rank, of }, `${track} ${profile}`);
+      }
       const cells = scorecard(track, "agent37");
-      for (const id of ["real-tasks", "reliability", "cost"]) {
-        const e = cells.find((x) => x.category.id === id);
-        assert.ok(e, id);
-        assert.equal(e.rank, null, `${track} ${id}`);
+      for (const id of ["real-tasks", "reliability", "cost"]) assert.ok(cells.find((x) => x.category.id === id)?.rank, `${track} ${id}`);
+      for (const id of ["reliability", "cost"] as const) {
+        const cell = cells.find((x) => x.category.id === id)?.cell;
+        assert.equal(cell && "display" in cell ? cell.display : null, expected[track][id], track);
       }
     }
+  });
+
+  test("its five-at-once run is its own, after Archil's", () => {
+    const p = realtaskBurst.providers.at(-1);
+    assert.ok(p?.provider === "agent37" && p.status === "ran");
+    assert.deepEqual(p.run, { id: "rtb-agent37-1130", sdkCommit: "82affc0dd5177ad874e92853eea051f81a911d4f", startedAt: "2026-11-30T05:16:27.072Z" });
+    assert.equal(p.completed, 10);
+    assert.equal(p.attempts, 10);
+  });
+
+  test("its held-open runs are in the idle test, the failed zero-wait run counted as incomplete", () => {
+    const held = realistic.heldOpen.filter((h) => h.provider === "agent37").map((h) => [h.idle, h.runs, h.completed]);
+    assert.deepEqual(held, [["zero-wait", 3, 2], ["held-10", 3, 3], ["held-60", 3, 3]]);
   });
 });
 
