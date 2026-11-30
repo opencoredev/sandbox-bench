@@ -7,6 +7,7 @@ import type { Unit } from "@/lib/format";
 import { hardware } from "@/lib/hardware";
 import { isExtraTier, isProviderId, providerBrand, providerInfo, providerLabel, providerName } from "@/lib/providers";
 import { replacedSentence } from "@/lib/replaced-runs";
+import { countsAgainst } from "@/lib/status";
 import type { ProviderId } from "@/lib/providers";
 import { headlineRows, noCostReason, notCountedWhy, perThousand, runTrackOf } from "@/lib/realistic";
 import type { ProfileId } from "@/lib/realistic";
@@ -113,7 +114,8 @@ export const rankNoun = (f: Field) => (f.products === f.providers ? "providers" 
 export function providerTrack(trackId: TrackId, id: ProviderId) {
   const t = agentData().tracks[trackId];
   const p = t.providers.find((x) => x.id === id);
-  if (!t.published || !p) return null;
+  const provider = tracks[trackId].providers.find((x) => x.id === id);
+  if (!t.published || !p || !provider) return null;
   const cost = p.costPerTask;
   const costBound = "bound" in cost ? (cost.bound ?? null) : null;
   const priceBound = "bound" in p.price ? (p.price.bound ?? null) : null;
@@ -148,7 +150,9 @@ export function providerTrack(trackId: TrackId, id: ProviderId) {
     billing: p.billing.label,
     wholeMachine: p.wholeMachineAtListPrice,
     reliability: p.reliability,
-    failures: p.failures,
+    /** Failures in the success rate, and errors recorded outside its counted attempts (a snapshot cleanup, say). */
+    failures: p.failures.filter((f) => countsAgainst(tracks[trackId], provider, f.tests)),
+    otherErrors: p.failures.filter((f) => !countsAgainst(tracks[trackId], provider, f.tests)),
     pause: p.pause,
     picks: t.quickPicks,
     groups: groups.map((g) => ({
@@ -500,19 +504,21 @@ function hardwareAnswer(id: ProviderId, r: ReturnType<typeof providerResults>): 
   return `${r.name} runs each sandbox as a ${h.runsAs}. CPU: ${h.chip}; ${h.family}${memory}. ${hosting} ${machines}`;
 }
 
+type FailureLine = { reason: string; count: number };
+
+/** "with failures recorded: …", and any errors recorded outside the counted attempts, after a success rate. */
+export function failureDetail(failures: readonly FailureLine[], otherErrors: readonly FailureLine[]): string {
+  const list = (fs: readonly FailureLine[]) => fs.map((f) => `${f.reason.replace(/\.$/, "")} (${f.count} ${f.count === 1 ? "failure" : "failures"})`).join("; ");
+  const counted = failures.length > 0 ? `with failures recorded: ${list(failures)}` : otherErrors.length === 0 ? "with no failures recorded" : null;
+  const outside = otherErrors.length > 0 ? `${counted ? "and " : "with "}separate errors recorded outside those attempts: ${list(otherErrors)}` : null;
+  return [counted, outside].filter((s) => s !== null).join(", ");
+}
+
 function reliabilityAnswer(id: ProviderId, r: ReturnType<typeof providerResults>): string {
   return perTrack(r, (t) => {
     const rel = t.reliability;
     if (rel.successRate === null || rel.attempts === 0) return "no attempts were recorded";
-    const list = t.failures
-      .map((f) => `${f.reason.replace(/\.$/, "")} (${f.count} ${f.count === 1 ? "failure" : "failures"})`)
-      .join("; ");
-    const detail =
-      t.failures.length === 0
-        ? "with no failures recorded"
-        : rel.succeeded === rel.attempts
-          ? `with separate errors recorded outside those attempts: ${list}`
-          : `with failures recorded: ${list}`;
+    const detail = failureDetail(t.failures, t.otherErrors);
     // A run replaced before publishing isn't in these counts; say so beside them, so 100% never reads as nothing failed.
     const replaced = replacedSentence(id, t.id);
     const scope = replaced ? " in the published runs" : "";

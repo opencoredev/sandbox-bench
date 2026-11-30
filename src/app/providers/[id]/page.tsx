@@ -497,6 +497,9 @@ function SpecCard({ id, t }: { id: ProviderPageId; t: ProviderTrack }) {
         <Row term={`Failures counted against ${name}`}>
           {t.failures.length === 0 ? "None." : t.failures.map((f) => `${f.reason} (${f.count} ${f.count === 1 ? "failure" : "failures"})`).join("; ")}
         </Row>
+        {t.otherErrors.length > 0 ? (
+          <Row term="Errors outside the counted attempts">{t.otherErrors.map((f) => `${f.reason} (${f.count} ${f.count === 1 ? "error" : "errors"})`).join("; ")}</Row>
+        ) : null}
       </dl>
       <Footnotes items={notes} />
     </Card>

@@ -64,7 +64,8 @@
  *   ran apart from the main run. A provider already in the main run stops it.
  * - --replace FILE swaps a main-run provider's entry for its own later run's,
  *   in place and carrying that run's `run` the same way. A provider not in the
- *   main run stops it.
+ *   main run stops it, as does a provider named by more than one --add or
+ *   --replace file.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -126,8 +127,11 @@ function main() {
   const a = args();
   const base = JSON.parse(readFileSync(a.in, "utf8")) as Export;
   const replaced = a.replace.flatMap((f) => added(base, f, true));
+  const appended = a.add.flatMap((f) => added(base, f));
+  const twice = [...replaced, ...appended].map((p) => String(p.provider)).filter((id, i, all) => all.indexOf(id) !== i);
+  if (twice.length) throw new Error(`more than one --add or --replace file names ${[...new Set(twice)].join(", ")}`);
   const kept = base.providers.map((p) => replaced.find((r) => r.provider === p.provider) ?? p);
-  const raw = { ...base, providers: [...kept, ...a.add.flatMap((f) => added(base, f))] };
+  const raw = { ...base, providers: [...kept, ...appended] };
   const unknown = [...a.hold.keys()].filter((id) => !raw.providers.some((p) => p.provider === id));
   if (unknown.length) throw new Error(`--hold-change names providers not in the run: ${unknown.join(", ")}`);
   const fix = (tasks: Json[]) =>

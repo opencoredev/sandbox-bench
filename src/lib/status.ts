@@ -9,6 +9,17 @@ export const countedTests = [
 ] as const;
 
 /**
+ * Whether a failure reason is in the success rate: one of its tests is a counted
+ * test, by id or chart label, or the machine probe (perf), which cpu-single
+ * stands for. Any other, such as a snapshot cleanup, is an error recorded
+ * outside the counted attempts.
+ */
+export function countsAgainst(track: Track, provider: Provider, tests: readonly string[]) {
+  const ids: readonly string[] = countedTests.filter((id) => !(id === "pause-resume" && noRealPause[provider.id]));
+  return tests.some((t) => ids.includes(t) || (t === "perf" && ids.includes("cpu-single")) || ids.some((id) => track.findMetric(id)?.label === t));
+}
+
+/**
  * Plain success rate over the counted tests: every attempt counts, whatever
  * made it fail. A pause that is really a restart is not a pause test, so it
  * is left out for the providers in noRealPause.

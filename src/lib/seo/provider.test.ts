@@ -13,7 +13,7 @@ import { rankScores } from "@/lib/score";
 import { trackScores } from "@/lib/score-categories";
 import { advertisedCapacityText, measuredDiskText } from "@/lib/sizes";
 import { isProviderPage, providerPages, providerPath } from "@/lib/seo/pages";
-import { faqJsonLd, fieldText, highlights, providerFaqs, providerNotes, providerResults, providerSummary, realTaskCost, realTaskTime, rivalsText, scorecard, verdict } from "@/lib/seo/provider";
+import { failureDetail, faqJsonLd, fieldText, highlights, providerFaqs, providerNotes, providerResults, providerSummary, providerTrack, realTaskCost, realTaskTime, rivalsText, scorecard, verdict } from "@/lib/seo/provider";
 
 // Provider pages quote the site's own notes, so a note must reach the right provider and no other. Run with `bun test`.
 
@@ -248,13 +248,23 @@ describe("FAQ", () => {
     assert.ok(pause?.answer.includes("Boat has no pause"), pause?.answer);
   });
 
+  test("a 100% success rate distinguishes separate errors recorded outside counted attempts", () => {
+    // No published provider has this case now, so a fixture: every counted attempt succeeded and one cleanup timed out.
+    const detail = failureDetail([], [{ reason: "Scenario timed out after 30000ms.", count: 1 }]);
+    assert.equal(detail, "with separate errors recorded outside those attempts: Scenario timed out after 30000ms (1 failure)");
+    assert.ok(!detail.includes("with failures recorded"), detail);
+    assert.equal(failureDetail([], []), "with no failures recorded");
+  });
+
   test("a success rate below 100% lists every failure recorded on that machine", () => {
     const luxor = providerFaqs("tenki")[4];
     assert.ok(luxor);
     assert.ok(luxor.answer.includes("1,074 of 1,075 attempts succeeded (99.91%), with failures recorded:"), luxor.answer);
-    assert.ok(luxor.answer.includes("operation=resume) (1 failure)"), luxor.answer);
+    assert.ok(luxor.answer.includes("operation=resume) (1 failure), and separate errors recorded outside those attempts: Scenario timed out after 29822.65242499998ms (1 failure)"), luxor.answer);
     assert.ok(luxor.answer.includes("1,053 of 1,053 attempts succeeded (100.00%), with no failures recorded"), luxor.answer);
-    assert.ok(!luxor.answer.includes("outside those attempts"), luxor.answer);
+    const page = providerTrack("default", "tenki");
+    assert.deepEqual(page?.failures.map((f) => f.tests), [["Pause + resume"]], "only the resume counts against the 1,075");
+    assert.deepEqual(page?.otherErrors.map((f) => f.tests), [["snapshot-cleanup"]]);
   });
 
   test("FAQPage JSON-LD mirrors the questions and serialises cleanly", () => {
