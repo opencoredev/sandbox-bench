@@ -328,9 +328,9 @@
         {
           "provider": "agent37",
           "n": 1,
-          "median": 29.71634370353717,
-          "min": 29.71634370353717,
-          "max": 29.71634370353717
+          "median": 28.254352635823874,
+          "min": 28.254352635823874,
+          "max": 28.254352635823874
         }
       ]
     },
@@ -1725,9 +1725,9 @@
         {
           "provider": "agent37",
           "n": 1,
-          "median": 1.1409715777915705,
-          "min": 1.1409715777915705,
-          "max": 1.1409715777915705
+          "median": 1.1749957521597632,
+          "min": 1.1749957521597632,
+          "max": 1.1749957521597632
         }
       ]
     },
@@ -2554,9 +2554,9 @@
         {
           "provider": "agent37",
           "n": 1,
-          "median": 10.186436185999977,
-          "min": 10.186436185999977,
-          "max": 10.186436185999977
+          "median": 9.751194893,
+          "min": 9.751194893,
+          "max": 9.751194893
         }
       ]
     }
@@ -2630,21 +2630,21 @@
           "loop-parallel-exec-16",
           "loop-patch-test-cycle",
           "loop-rapid-exec-50",
-          "runtime-env-isolation",
           "runtime-fork-spawn-100",
           "runtime-mem-alloc-128m",
           "runtime-stdout-stream"
         ]
       },
       {
-        "id": "expanded-2026-11-30T11-22-29-757Z-51fefe47",
-        "startedAt": "2026-11-30T11:22:29.757Z",
+        "id": "expanded-2026-11-30T11-26-12-123Z-572bf8b0",
+        "startedAt": "2026-11-30T11:26:12.123Z",
         "sdkCommit": "82affc0",
         "metrics": [
           "cpu-json-parse",
-          "fs-sdk-transfer-batch"
+          "fs-sdk-transfer-batch",
+          "runtime-env-isolation"
         ],
-        "reason": "rerun with the published run's versions of these two tests, which our newer harness times differently"
+        "reason": "rerun with the published run's versions of these three tests, which our newer harness times differently"
       }
     ]
   }

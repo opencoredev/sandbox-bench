@@ -149,10 +149,10 @@ describe("Agent 37's remaining suites, from its own Nov 30 runs", () => {
     assert.ok(!post().body.includes("have not run"));
   });
 
-  test("its JSON parse and SDK file transfer come from the rerun with the published versions of those tests", () => {
+  test("its JSON parse, SDK file transfer and environment isolation come from the rerun with the published versions of those tests", () => {
     const runs = parseExpanded(expandedFile).providerRuns.agent37 ?? [];
-    assert.deepEqual(runs.map((r) => [r.sdkCommit, r.metrics.length, r.reason !== null]), [["82affc0", 22, false], ["82affc0", 2, true]]);
-    assert.deepEqual(runs[1]?.metrics, ["cpu-json-parse", "fs-sdk-transfer-batch"]);
+    assert.deepEqual(runs.map((r) => [r.sdkCommit, r.metrics.length, r.reason !== null]), [["82affc0", 21, false], ["82affc0", 3, true]]);
+    assert.deepEqual(runs[1]?.metrics, ["cpu-json-parse", "fs-sdk-transfer-batch", "runtime-env-isolation"]);
   });
 
   test("its sustained CPU line matches the published run", () => {
