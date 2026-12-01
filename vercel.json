@@ -85,6 +85,16 @@
       "permanent": true
     },
     {
+      "source": "/tools",
+      "destination": "/tools/sandbox-cost-calculator/",
+      "permanent": false
+    },
+    {
+      "source": "/tools/",
+      "destination": "/tools/sandbox-cost-calculator/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
