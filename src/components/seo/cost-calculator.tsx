@@ -46,9 +46,10 @@ function Row({ r, tasks }: { r: CalculatorRow; tasks: number | null }) {
         <th scope="row" className="py-xs pr-m font-normal text-neutral-10">
           {name}
         </th>
-        <td colSpan={4} className="py-xs text-neutral-7">
+        <td colSpan={3} className="py-xs pr-m text-neutral-7">
           No cost: {r.noCost ?? "not measured"}.
         </td>
+        <td className="py-xs whitespace-nowrap text-neutral-8">{r.notRun === 0 ? r.completed : "not run"}</td>
       </tr>
     );
   return (

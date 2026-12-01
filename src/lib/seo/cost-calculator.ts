@@ -30,6 +30,7 @@ export interface CalculatorRow {
   pick: boolean;
   whyNotCounted: readonly string[];
   completed: string;
+  notRun: number;
   noCost: string | null;
   notes: readonly string[];
 }
@@ -84,6 +85,7 @@ export function costCalculatorData(): CalculatorData {
           pick: r.provider === pickId,
           whyNotCounted: r.whyNotCounted,
           completed: r.completedText,
+          notRun: r.notRun,
           noCost: r.noCost,
           notes,
         };
