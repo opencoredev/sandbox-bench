@@ -8,6 +8,7 @@ import { Card } from "@/components/tabs";
 import { trackInfo } from "@/lib/data";
 import { providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
+import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { alternativesResults, verdictCount } from "@/lib/seo/alternatives";
 import type { Alternative, AlternativesTrack } from "@/lib/seo/alternatives";
 import type { CompareRow } from "@/lib/seo/compare";
@@ -381,6 +382,11 @@ export default async function AlternativesPage(props: Props) {
               <li>
                 <a className={link} href="/?track=default">
                   Every provider on its default machine
+                </a>
+              </li>
+              <li>
+                <a className={link} href={costCalculatorPath}>
+                  Sandbox cost calculator: what your monthly task volume costs on each provider
                 </a>
               </li>
               <RawData />

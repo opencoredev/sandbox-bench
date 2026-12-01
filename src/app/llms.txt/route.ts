@@ -1,6 +1,7 @@
 import { llmsTxt } from "@/lib/agent-data";
 import { providerName } from "@/lib/providers";
 import { useCasesMarkdown } from "@/lib/use-cases";
+import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { alternativesPages, alternativesPath, comparePages, comparePath, forProvidersPath, providerPages, providerPath, providersPath } from "@/lib/seo/pages";
 
 export const dynamic = "force-static";
@@ -19,6 +20,10 @@ ${comparePages.map((p) => `- [${providerName(p.a)} vs ${providerName(p.b)}](${co
 ## Alternatives pages
 
 ${alternativesPages.map((id) => `- [${providerName(id)} alternatives](${alternativesPath(id)}): every other provider we tested, set against ${providerName(id)} on both tracks: tests ahead, behind and tied, cold start, tool replay, cost per task and pause support.`).join("\n")}
+
+## Tools
+
+- [Sandbox cost calculator](${costCalculatorPath}): enter a monthly task count and get each provider's monthly cost from its measured cost per 1,000 completed tasks (fix and test, or build; same machine or default machine), with the cost kind (billed, metered or estimate) and the cheapest counted pick. Same numbers as \`whatATaskCosts\` in /results.json.
 
 ## For sandbox providers
 
