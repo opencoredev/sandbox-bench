@@ -9,8 +9,10 @@ import type { CalculatorData, CalculatorRow } from "@/lib/seo/cost-calculator";
 import type { TrackId } from "@/lib/tracks";
 
 const DEFAULT_TASKS = 10_000;
+const INPUT_ID = "completed-tasks";
 
 const money = (usd: number) => {
+  if (usd > 0 && usd < 0.01) return "less than $0.01";
   const digits = usd >= 100 ? 0 : 2;
   return `$${usd.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 };
@@ -30,7 +32,7 @@ function Choice<T extends string>({ label, value, options, onChange }: { label: 
   );
 }
 
-function Row({ r, tasks }: { r: CalculatorRow; tasks: number }) {
+function Row({ r, tasks }: { r: CalculatorRow; tasks: number | null }) {
   const name = r.page ? (
     <a className={link} href={r.page}>
       {r.name}
@@ -55,7 +57,7 @@ function Row({ r, tasks }: { r: CalculatorRow; tasks: number }) {
         {name}
         {r.pick ? <span className="mt-xxs block text-xs text-accent">Cheapest counted</span> : null}
       </th>
-      <td className="py-xs pr-m font-mono whitespace-nowrap text-neutral-10">{money((r.per1000Usd * tasks) / 1000)}</td>
+      <td className="py-xs pr-m font-mono whitespace-nowrap text-neutral-10">{tasks === null ? "n/a" : money((r.per1000Usd * tasks) / 1000)}</td>
       <td className="py-xs pr-m font-mono whitespace-nowrap text-neutral-8">{r.per1000Text}</td>
       <td className="py-xs pr-m text-neutral-8">
         {r.kind}
@@ -72,21 +74,39 @@ function Row({ r, tasks }: { r: CalculatorRow; tasks: number }) {
   );
 }
 
-/** Multiplies each provider's published cost per 1,000 completed tasks by the visitor's volume. It ranks nothing itself: the order and the cheapest pick come from the results. */
+/** Multiplies each provider's published cost per 1,000 completed tasks by the visitor's completed tasks ÷ 1,000. It ranks nothing itself: the order and the cheapest pick come from the results. */
 export function CostCalculator({ data }: { data: CalculatorData }) {
-  const [tasks, setTasks] = useState(DEFAULT_TASKS);
+  const [tasks, setTasks] = useState<number | null>(DEFAULT_TASKS);
   const [track, setTrack] = useState<TrackId>(data.tracks[0]?.id ?? "same-spec");
   const [workload, setWorkload] = useState(data.workloads[0]?.id ?? "");
   const current = data.cases.find((c) => c.track === track && c.workload === workload);
   const about = data.workloads.find((w) => w.id === workload);
+  const summary = (() => {
+    if (!current) return null;
+    if (tasks === null) return "Enter how many tasks you complete a month to see a monthly cost.";
+    if (!current.pick) return "No provider meets the cheapest-pick rule on this machine and workload.";
+    const cost = (current.pick.per1000Usd * tasks) / 1000;
+    return `At ${tasks.toLocaleString("en-US")} completed ${tasks === 1 ? "task" : "tasks"} a month, the cheapest counted cost is ${current.pick.name}'s, ${cost < 0.01 ? "" : "about "}${money(cost)} a month.`;
+  })();
   return (
     <div className="surface p-m sm:p-l">
       <div className="flex flex-col gap-l lg:flex-row lg:items-end">
-        <NumberField.Root value={tasks} min={1} max={100_000_000} step={1000} onValueChange={(v) => setTasks(v === null || v < 1 ? 1 : Math.round(v))} className="flex flex-col gap-xxs">
-          <NumberField.Label className="text-s text-neutral-7">Agent tasks a month</NumberField.Label>
+        <NumberField.Root
+          id={INPUT_ID}
+          locale="en-US"
+          value={tasks}
+          min={1}
+          max={100_000_000}
+          step={1000}
+          onValueChange={(v) => setTasks(v === null ? null : Math.max(1, Math.round(v)))}
+          className="flex flex-col gap-xxs"
+        >
+          <NumberField.Label htmlFor={INPUT_ID} className="text-s text-neutral-7">
+            Completed tasks per month
+          </NumberField.Label>
           <NumberField.Group className="w-[220px]">
             <NumberField.Decrement aria-label="1,000 fewer tasks">−</NumberField.Decrement>
-            <NumberField.Input />
+            <NumberField.Input aria-label="Completed tasks per month" />
             <NumberField.Increment aria-label="1,000 more tasks">+</NumberField.Increment>
           </NumberField.Group>
         </NumberField.Root>
@@ -101,15 +121,12 @@ export function CostCalculator({ data }: { data: CalculatorData }) {
       {current ? (
         <>
           <p className="mt-s max-w-[80ch] text-m text-pretty text-neutral-10" aria-live="polite">
-            {current.pick
-              ? `At ${tasks.toLocaleString("en-US")} tasks a month, the cheapest counted cost is ${current.pick.name}'s, about ${money((current.pick.per1000Usd * tasks) / 1000)} a month.`
-              : "No provider meets the cheapest-pick rule on this machine and workload."}{" "}
-            <span className="text-s text-neutral-7">{current.certification}</span>
+            {summary} <span className="text-s text-neutral-7">{current.certification}</span>
           </p>
           <div className="mt-m overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-s">
               <caption className="sr-only">
-                Monthly cost of {tasks.toLocaleString("en-US")} tasks per provider, {about?.label}, {data.tracks.find((t) => t.id === track)?.label}
+                Monthly cost per provider, {about?.label}, {data.tracks.find((t) => t.id === track)?.label}
               </caption>
               <thead className="text-neutral-7">
                 <tr>

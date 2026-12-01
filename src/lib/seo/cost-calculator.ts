@@ -1,5 +1,6 @@
 import { agentData } from "@/lib/agent-data";
-import { formatPerThousand, TASKS_PER_PRICE } from "@/lib/cost";
+import { costKinds, formatPerThousand, TASKS_PER_PRICE } from "@/lib/cost";
+import type { PricedKind } from "@/lib/cost";
 import { providerPageOf } from "@/lib/provider-pages";
 import type { ProviderId } from "@/lib/providers";
 import { dataDate } from "@/lib/seo/pages";
@@ -14,7 +15,7 @@ const contentDate = "2026-12-01";
 
 export const costCalculatorLastModified = contentDate > dataDate ? contentDate : dataDate;
 
-export type CostKindLabel = "Billed" | "Metered" | "Usage cost" | "Estimate";
+export type CostKindLabel = (typeof costKinds)[PricedKind]["label"] | "Usage cost";
 
 /** One provider in one track and workload, as plain data the client calculator can multiply. */
 export interface CalculatorRow {
@@ -52,18 +53,9 @@ export interface CalculatorData {
   generatedAt: string;
 }
 
-const kindLabel = (kind: string | null, usage: boolean): CostKindLabel | null => {
-  if (usage) return "Usage cost";
-  switch (kind) {
-    case "billed":
-      return "Billed";
-    case "metered":
-      return "Metered";
-    case "estimate":
-      return "Estimate";
-    default:
-      return null;
-  }
+const kindLabel = (kind: PricedKind | null, usage: boolean): CostKindLabel | null => {
+  if (kind === null) return null;
+  return usage ? "Usage cost" : costKinds[kind].label;
 };
 
 /** Every number comes from agentData().whatATaskCosts, the realistic-workload pilot the results page publishes; nothing here is typed by hand. */

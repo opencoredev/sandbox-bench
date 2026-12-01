@@ -386,7 +386,7 @@ export default async function AlternativesPage(props: Props) {
               </li>
               <li>
                 <a className={link} href={costCalculatorPath}>
-                  Sandbox cost calculator: what your monthly task volume costs on each provider
+                  Sandbox cost calculator
                 </a>
               </li>
               <RawData />

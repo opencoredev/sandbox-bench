@@ -86,7 +86,7 @@ export default function SandboxCostCalculatorPage() {
         <div className="flex flex-col gap-s pt-s pb-l">
           <h1 className="font-brand text-xl font-medium text-balance sm:text-xxl">{heading}</h1>
           <p className="max-w-[72ch] text-m text-pretty text-neutral-8">
-            How much will a cloud sandbox cost for your AI agent? Enter how many tasks you run a month. The calculator multiplies each provider&apos;s measured cost per 1,000 completed tasks by your volume, for {pricedCount} sandbox products{tierText} on two real workloads: a Vue fix-and-test run and a production build of Jitsi Meet. Pick the same {data.tracks.find((t) => t.id === "same-spec")?.label.replace(/^Same machine: /, "")}{" "}machine for every provider, or each provider&apos;s default machine. Every figure says its kind: billed (the provider&apos;s charge), metered (the provider&apos;s usage meter at its rates) or estimate (our measured time at list price). Kinds aren&apos;t directly comparable, and an estimate is never picked as cheapest.
+            How much will a cloud sandbox cost for your AI agent? Enter how many tasks you complete a month. The calculator multiplies each provider&apos;s measured cost per 1,000 completed tasks by your completed tasks divided by 1,000, for {pricedCount} sandbox products{tierText} on two real workloads: a Vue fix-and-test run and a production build of Jitsi Meet. Pick the same {data.tracks.find((t) => t.id === "same-spec")?.label.replace(/^Same machine: /, "")}{" "}machine for every provider, or each provider&apos;s default machine. Every figure says its kind: billed (the provider&apos;s charge), metered (the provider&apos;s usage meter at its rates) or estimate (our measured time at list price). Kinds aren&apos;t directly comparable, and an estimate is never picked as cheapest.
           </p>
           <p className="max-w-[72ch] text-s text-pretty text-neutral-7">
             {data.pilot} {data.comingLater} {disclosure}
@@ -109,7 +109,11 @@ export default function SandboxCostCalculatorPage() {
                 ))}
               </ul>
               <p className="mt-s max-w-[80ch] text-s text-pretty text-neutral-7">
-                With {data.runsPerProvider} pilot runs per provider there is no certified winner. Test-by-test speed for the pair is on{" "}
+                With {data.runsPerProvider} pilot runs per provider there is no certified winner. The figures are <code>whatATaskCosts</code> in{" "}
+                <a className={link} href="/results.json">
+                  results.json
+                </a>
+                . Test-by-test speed for the pair is on{" "}
                 <a className={link} href={comparePath(pair.slug)}>
                   {providerName(pair.a)} vs {providerName(pair.b)}
                 </a>
@@ -124,7 +128,7 @@ export default function SandboxCostCalculatorPage() {
           <Card className="mt-l">
             <ul className="flex max-w-[80ch] list-disc flex-col gap-xs pl-m text-s text-pretty text-neutral-8">
               <li>Cost per completed task is the cost of every attempt, failed ones included, divided by the tasks that completed. Your month is that figure times your task count; it assumes your tasks look like this workload.</li>
-              <li>The cheapest counted cost is the results page&apos;s own pick: the cheapest billed or metered cost with at most 1 incomplete run, and on the same machine only providers that measured 4 vCPU and 8 GiB. The calculator never re-ranks providers.</li>
+              <li>The cheapest counted cost is the results page&apos;s own pick for that machine and workload. Each row that can&apos;t be picked says why, such as a list-price estimate, too many incomplete runs, a different machine, an extra CPU tier or spot capacity. The calculator never re-ranks providers.</li>
               <li>{data.costScope}</li>
               <li>Each sandbox runs one task from create to confirmed deletion. Keeping a sandbox open between tasks, retained snapshots, and data transfer (except Vercel Sandbox&apos;s) aren&apos;t in these figures.</li>
             </ul>
@@ -144,7 +148,7 @@ export default function SandboxCostCalculatorPage() {
           <SectionTitle id="caveats">How to read these numbers</SectionTitle>
           <Card className="mt-l">
             <ul className="flex max-w-[80ch] list-disc flex-col gap-xs pl-m text-s text-pretty text-neutral-8">
-              {caveats.map((c) => (
+              {caveats.slice(0, 2).map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
@@ -156,7 +160,7 @@ export default function SandboxCostCalculatorPage() {
           <Card className="mt-l">
             <ul className="flex flex-col gap-xs text-s">
               <li>
-                <a className={link} href="/#cost">
+                <a className={link} href="/#task-cost">
                   What a task costs, on the full results
                 </a>
               </li>

@@ -25,7 +25,6 @@ import { realtaskBurst } from "@/lib/realtask-burst-data";
 import type { ProviderId } from "@/lib/providers";
 import { headlineRows, noCostReason, notCountedWhy, runTrackOf } from "@/lib/realistic";
 import { realistic } from "@/lib/realistic-data";
-import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
 import { caveats, disclosure } from "@/lib/seo/copy";
 import { alternativesPath, comparePath, comparisonsWith, forProvidersPath, isAlternativesPage, isProviderPage, lastModified, providerPages, providerPath, providersPath, site } from "@/lib/seo/pages";
@@ -814,11 +813,6 @@ export default async function ProviderPage(props: Props) {
               <li>
                 <a className={link} href={forProvidersPath} {...ctaAttributes({ cta: "private_benchmarks", placement: "provider_page" })}>
                   {privateTitle}
-                </a>
-              </li>
-              <li>
-                <a className={link} href={costCalculatorPath}>
-                  Sandbox cost calculator: what your monthly task volume costs on each provider
                 </a>
               </li>
               <RawData />
