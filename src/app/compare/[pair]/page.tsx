@@ -387,7 +387,7 @@ export default async function ComparePageView(props: Props) {
               </li>
               <li>
                 <a className={link} href={costCalculatorPath}>
-                  Sandbox cost calculator
+                  Monthly cost of {providerName(p.a)}, {providerName(p.b)} and the rest
                 </a>
               </li>
               <RawData />

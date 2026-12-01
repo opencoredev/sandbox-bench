@@ -106,7 +106,7 @@ export function CostCalculator({ data }: { data: CalculatorData }) {
           </NumberField.Label>
           <NumberField.Group className="w-[220px]">
             <NumberField.Decrement aria-label="1,000 fewer tasks">−</NumberField.Decrement>
-            <NumberField.Input aria-label="Completed tasks per month" />
+            <NumberField.Input aria-label="Completed tasks per month" onBlur={(e) => (/\d/.test(e.currentTarget.value) ? undefined : setTasks(null))} />
             <NumberField.Increment aria-label="1,000 more tasks">+</NumberField.Increment>
           </NumberField.Group>
         </NumberField.Root>
