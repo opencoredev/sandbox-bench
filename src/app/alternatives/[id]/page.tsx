@@ -386,7 +386,7 @@ export default async function AlternativesPage(props: Props) {
               </li>
               <li>
                 <a className={link} href={costCalculatorPath}>
-                  What {name} and its alternatives cost a month
+                  Monthly costs for {name} alternatives
                 </a>
               </li>
               <RawData />
