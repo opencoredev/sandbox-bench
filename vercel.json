@@ -65,6 +65,36 @@
       "statusCode": 301
     },
     {
+      "source": "/providers/blaxel",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/blaxel/",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/codesandbox",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/codesandbox/",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/modal-vm",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/modal-vm/",
+      "destination": "/providers/",
+      "statusCode": 301
+    },
+    {
       "source": "/compare",
       "destination": "/providers/",
       "permanent": true
