@@ -49,7 +49,7 @@ function Row({ r, tasks }: { r: CalculatorRow; tasks: number | null }) {
         <td colSpan={3} className="py-xs pr-m text-neutral-7">
           No cost: {r.noCost ?? "not measured"}.
         </td>
-        <td className="py-xs whitespace-nowrap text-neutral-8">{r.notRun === 0 ? r.completed : "not run"}</td>
+        <td className="py-xs whitespace-nowrap text-neutral-8">{r.completed}</td>
       </tr>
     );
   return (
