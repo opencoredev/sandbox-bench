@@ -95,6 +95,26 @@
       "statusCode": 301
     },
     {
+      "source": "/providers/luxor",
+      "destination": "/providers/tenki/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/luxor/",
+      "destination": "/providers/tenki/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cost",
+      "destination": "/tools/sandbox-cost-calculator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cost/",
+      "destination": "/tools/sandbox-cost-calculator/",
+      "statusCode": 301
+    },
+    {
       "source": "/compare",
       "destination": "/providers/",
       "permanent": true
