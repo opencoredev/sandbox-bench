@@ -39,6 +39,22 @@ export interface Update {
 
 export const updates = [
   {
+    slug: "tesser-added",
+    date: "2026-12-03",
+    title: "Tesser added",
+    text: "Tesser on both machines, with pause and resume, snapshots, bursts and list-price costs. It ran 100 tool calls the fastest of 20 on both machines, but its cold start was among the slowest, and 23 of 100 wakes from pause on the default machine and 15 of 100 on 4 vCPU timed out.",
+    body: [
+      "Tesser joined on both tracks from its own runs on Dec 3 (UTC), all on SDK commit 240be56: pause and resume, snapshots, bursts, SDK setup and the quick-task cost included. Its default machine is its standard size, 2 vCPU and 8 GiB with a 40 GB disk, which showed 7.58 GiB of memory and 39.08 GiB of disk inside. Tesser has no 4 vCPU, 8 GiB size, so on 4 vCPU it ran its large size, 4 vCPU and 16 GiB (15.30 GiB inside), and shows as machine differs. Each sandbox is a KVM microVM on an AWS build of Linux (6.8.0-1069-aws). All 530 sandboxes fingerprinted on both machines, counting restores and burst members, reported an AMD EPYC CPU with no model number, and their traffic left from Amazon (AS14618) in Ashburn, Virginia.",
+      "On the default machine it started in 2.63 s (100 of 100), 19th of 20, ran a command in 0.08 s, 3rd of 20, and 100 tool calls in 10 s, 1st of 20. On 4 vCPU it started in 2.59 s (100 of 100), 17th of 20, ran a command in 0.08 s, 3rd of 20, and 100 tool calls in 10 s, 1st of 20. npm install took 0.69 s and git clone 0.28 s, 1st of 20 on both machines. Ten at once were all ready in 3.94 s on the default machine, 18th of 20, and 4.27 s on 4 vCPU, 17th of 19; 25 at once in 4.26 s, 14th of 19, and 13.5 s, 18th of 19.",
+      "Pause and resume succeeded 77 times of 100 on the default machine, at a median of 7.65 s (4.41 s to pause, 2.59 s to resume), 12th of 12, and 85 times of 100 on 4 vCPU, at 7.98 s (4.58 s and 2.77 s), 10th of 12. The other 23 and 15 wakes did not come back within our 60-second deadline and count as failures, and the rest of each of those sandboxes' tests did not run, so its other quick tests count fewer than 100 runs. A snapshot took 7.98 s and 8.26 s, 12th of 16 on both, and a sandbox from one 3.90 s and 3.84 s, 11th of 16 on both: our adapter's snapshot is a Tesser fork put to sleep. 876 of its 900 counted attempts on the default machine succeeded and 916 of 931 on 4 vCPU, snapshots, restores and bursts included; besides the stuck wakes, one write and read of 10 MB on the default machine timed out.",
+      "Tesser has no public preview URLs: its review links need an interactive Tesser sign-in. Every preview it was asked for failed as unsupported, recorded apart from the counted attempts, so its dev server, preview first byte and edit loop stay unmeasured.",
+      "Tesser bills each size per second while a box is awake and nothing while it sleeps: $0.08 an hour for standard and $0.15 for large, with the disk included. It has no per-sandbox usage API (GET /v1/{org}/usage reports only an organization total), so its quick-task costs are estimates at list price on our measured time, each the median of its 10 tasks: $0.33 per 1,000 quick tasks on the default machine, 10th lowest of 19, and $0.63 on 4 vCPU, 8th lowest of 20. List-price estimates are shown on the chart but never picked as Cheapest.",
+      "Its real tasks, Real tasks 5 at once, the held-open test, stress and expanded tests, calls from Frankfurt, the like-for-like checks and the 15-minute sustained CPU test have not run, so those charts leave it out and its Real tasks, Reliability and Cost columns are blank on both machines.",
+    ],
+    charts: { kind: "provider", provider: "tesser" },
+    home: { section: "agent", tab: "tool-replay", label: "Tool calls" },
+  },
+  {
     slug: "luxor-rerun",
     date: "2026-11-30",
     title: "Luxor rerun on SDK 1.7.0",

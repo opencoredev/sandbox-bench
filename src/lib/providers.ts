@@ -17,7 +17,9 @@
  * Instabox's is, and no in-gamut colour at 6:1 keeps ΔE ≥ 6.7 from every other, so it takes a deeper violet
  * than Freestyle's, ΔE ≥ 7.8 from every other, at 5.7:1), and Agent 37's sage (its mark is one-colour line art, so it
  * takes the widest gap left: 9.4 from Luxor's gold in normal vision, 5.8 from Luxor under protanopia and from Upstash
- * under deuteranopia, at 7.7:1), with lightness spread so every pair stays apart under
+ * under deuteranopia, at 7.7:1), and Tesser's pale olive (its mark is one colour, and the widest gap left sits
+ * between Instabox's lemon and Modal's lime: 7.3 from Instabox in normal vision and 5.9 from Modal under protanopia
+ * and deuteranopia, at 12.4:1), with lightness spread so every pair stays apart under
  * protanopia and deuteranopia (OKLab ΔE ≥ 5.5; names and logos sit beside
  * every colour) and as 12px text on the card surface (WCAG contrast on Neutral 2, #202020: ≥ 6:1 for most,
  * boxd 5.3, Upstash Ephemeral Box 5.5 and Archil 5.7). E2B stays on
@@ -49,6 +51,7 @@ export const providerInfo = {
   "microsandbox-shared": { name: "Microsandbox Shared", color: "oklch(0.7 0.23 142)", short: "Microsandbox", tag: "Shared", brand: "microsandbox" },
   archil: { name: "Archil", color: "oklch(0.7 0.19 302)" },
   agent37: { name: "Agent 37", color: "oklch(0.76 0.05 136)" },
+  tesser: { name: "Tesser", color: "oklch(0.905 0.11 104)" },
 } as const satisfies Record<string, { name: string; color: string; short?: string; tag?: string; brand?: string; formerly?: string }>;
 
 export type ProviderId = keyof typeof providerInfo;

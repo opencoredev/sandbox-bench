@@ -46,6 +46,7 @@ export function requestedText(p: Provider) {
 const sameSpecWhy: Notes = {
   boxd: "boxd has no 8 GB size at 4 vCPU; this is its nearest.",
   buddy: "Buddy sells memory in decimal GB: its 4x8 size is 4 vCPU and 8 GB (8,000,000,000 bytes), which is 7.45 GiB, and it has no 8 GiB size.",
+  tesser: "Tesser has no 4 vCPU, 8 GiB size: this is its large size, 4 vCPU and 16 GiB, the nearest it sells.",
 };
 
 /** Why a provider is missing from a track. */

@@ -120,6 +120,10 @@ const estimateSources: Partial<Record<ProviderId, { tag: string; why: string }>>
     tag: "estimate from list price",
     why: "Buddy's list price per started minute on our measured sandbox lifetime; Buddy has no public usage or billing API to check it against",
   },
+  tesser: {
+    tag: "estimate from list price",
+    why: "Tesser's list price per second awake on our measured sandbox lifetime; Tesser's usage API reports only an organization total, not each sandbox's",
+  },
 };
 
 /**
@@ -321,6 +325,12 @@ export const billingBases: Record<ProviderId, BillingBasis> = {
     label: "bills the whole machine while it runs, and its disk alone while it sleeps or is stopped",
     evidence:
       "agent37.com/docs/agents-api/billing (checked Nov 28, 2026): $0.80 per vCPU-month, $0.70 per GB-month of memory and $0.09 per GB-month of disk (730 hours a month), metered per minute while an instance runs or is starting, stopping, restarting or updating; a sleeping or stopped instance, and a snapshot, which is a stopped copy, bills its disk alone until deleted. Its usage API (GET /v1/usage) reports spend per instance and UTC day, settled hourly. The runs used its default instance type, on shared CPU.",
+  },
+  tesser: {
+    kind: "machine",
+    label: "bills the whole machine while it is awake, and nothing while it sleeps",
+    evidence:
+      "tesser.sh/pricing (checked Dec 2, 2026): one rate per size, billed per second while a box is awake and free while it sleeps: small (1 vCPU, 4 GiB) $0.045 an hour, standard (2 vCPU, 8 GiB) $0.08, large (4 vCPU, 16 GiB) $0.15 and xlarge (8 vCPU, 32 GiB) $0.29, each with a 40 GB disk included. A snapshot is a sleeping fork, so it bills nothing while asleep. Its usage API (GET /v1/{org}/usage) reports an organization total, not each box, so every Tesser cost here is this list price on our measured time.",
   },
   maritime: {
     kind: "machine",
