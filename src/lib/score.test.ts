@@ -257,14 +257,16 @@ describe("cost shows dollars, not a score", () => {
   };
   const shown = (cells: ReturnType<typeof costOn>) => cells.map((s) => [s.provider, s.kind === "valued" ? s.display : s.kind]);
 
-  test("Same machine: cheapest first in dollars per 1,000 tasks, every provider priced, boxd at $5.50 in fifth", () => {
+  test("Same machine: cheapest first in dollars per 1,000 tasks, every provider with a real-task run priced, boxd at $5.50 in fifth", () => {
     const cells = costOn("same-spec");
     assert.deepEqual(shown(cells).slice(0, 6), [["instabox", "$0.76"], ["agent37", "$0.94"], ["boat", "$0.95"], ["maritime", "$2.13"], ["boxd", "$5.50"], ["buddy", "$5.76"]]);
     assert.deepEqual(shown(cells).find(([p]) => p === "e2b"), ["e2b", "$10.07"]);
-    assert.deepEqual(shown(cells).at(-1), ["vercel", "$43.14"]);
+    // Tesser has no real-task run, so it is not measured and ranks after every priced provider.
+    assert.deepEqual(shown(cells).at(-2), ["vercel", "$43.14"]);
+    assert.deepEqual(shown(cells).at(-1), ["tesser", "not-measured"]);
     assert.equal(cells.length, firsts(tracks["same-spec"]).length);
     // Every priced provider is a dollar value, never a 0 to 100 score.
-    assert.ok(cells.every((s) => s.kind === "valued" && s.display.startsWith("$")));
+    assert.ok(cells.slice(0, -1).every((s) => s.kind === "valued" && s.display.startsWith("$")));
   });
 
   test("Default machines: providers without a counted run are not measured and rank after the valued ones", () => {

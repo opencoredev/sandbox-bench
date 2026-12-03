@@ -1028,14 +1028,50 @@
     "verified": true,
     "mismatches": []
    }
+  },
+  {
+   "provider": "tesser",
+   "track": "default",
+   "requested": {
+    "size": null,
+    "template": null,
+    "compute": {
+     "cpu": 2,
+     "memoryGiB": 8
+    },
+    "provisioned": {
+     "cpu": 2,
+     "memoryGiB": 8,
+     "diskGiB": 40
+    }
+   },
+   "measured": [
+    {
+     "cpu": 2,
+     "memoryGiB": 7.577053070068359,
+     "diskGiB": 39.075408935546875
+    },
+    {
+     "cpu": 2,
+     "memoryGiB": 7.577049255371094,
+     "diskGiB": 39.075408935546875
+    }
+   ],
+   "equalSpec": false,
+   "verification": {
+    "verified": false,
+    "mismatches": [
+     "Measured memory exceeds provisioned RAM or falls below it by more than max(5%, 96 MiB)"
+    ]
+   }
   }
  ],
  "generatedFrom": "m",
  "window": {
   "start": "2026-10-22T18:05:53.908Z",
-  "end": "2026-11-30T17:38:01.881Z"
+  "end": "2026-12-03T02:17:09.666Z"
  },
- "observations": 60245,
+ "observations": 63219,
  "runs": [
   {
    "id": "sbx53-default-burst-r8b2",
@@ -1539,6 +1575,26 @@
   },
   {
    "id": "tenki-d-burst-1130",
+   "suite": "burst",
+   "samples": 426
+  },
+  {
+   "id": "tesser-pub3-default-main",
+   "suite": "main",
+   "samples": 2168
+  },
+  {
+   "id": "tesser-pub3-default-snapshot",
+   "suite": "snapshot",
+   "samples": 330
+  },
+  {
+   "id": "tesser-pub3-default-cost",
+   "suite": "cost",
+   "samples": 50
+  },
+  {
+   "id": "tesser-pub3-default-burst",
    "suite": "burst",
    "samples": 426
   }
@@ -4688,6 +4744,190 @@
     "n": 100
    },
    "standbyResume": null
+  },
+  {
+   "id": "tesser",
+   "costPerTask": {
+    "usd": 0.0003333333333333334,
+    "kind": "estimate",
+    "source": "https://tesser.sh/pricing",
+    "confidence": "low",
+    "n": 10,
+    "settled": true,
+    "bound": "exact"
+   },
+   "track": "default",
+   "requestedAllocation": {
+    "size": null,
+    "template": null,
+    "compute": {
+     "cpu": 2,
+     "memoryGiB": 8
+    },
+    "provisioned": {
+     "cpu": 2,
+     "memoryGiB": 8,
+     "diskGiB": 40
+    }
+   },
+   "measuredAllocations": [
+    {
+     "cpu": 2,
+     "memoryGiB": 7.577053070068359,
+     "diskGiB": 39.075408935546875
+    },
+    {
+     "cpu": 2,
+     "memoryGiB": 7.577049255371094,
+     "diskGiB": 39.075408935546875
+    }
+   ],
+   "equalSpec": false,
+   "currency": "USD",
+   "hourly": 0.08,
+   "pricingBound": "exact",
+   "pricingRegion": null,
+   "regionMultiplier": 1,
+   "commonHourly": null,
+   "perVcpuHour": 0.04,
+   "pricingAllocation": {
+    "cpu": 2,
+    "memoryGiB": 8
+   },
+   "allocationVerification": {
+    "verified": false,
+    "mismatches": [
+     "Measured memory exceeds provisioned RAM or falls below it by more than max(5%, 96 MiB)"
+    ]
+   },
+   "rates": {
+    "vcpuHour": null,
+    "memoryGiBHour": 0,
+    "diskGiBHour": 0,
+    "fixed": null,
+    "fixedHour": null,
+    "tiers": [
+     {
+      "cpu": 1,
+      "memoryGiB": 4,
+      "hourly": 0.045
+     },
+     {
+      "cpu": 2,
+      "memoryGiB": 8,
+      "hourly": 0.08
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 16,
+      "hourly": 0.15
+     },
+     {
+      "cpu": 8,
+      "memoryGiB": 32,
+      "hourly": 0.29
+     }
+    ],
+    "offeredSizes": [
+     {
+      "cpu": 1,
+      "memoryGiB": 4
+     },
+     {
+      "cpu": 2,
+      "memoryGiB": 8
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 16
+     },
+     {
+      "cpu": 8,
+      "memoryGiB": 32
+     }
+    ]
+   },
+   "pricingSource": "https://tesser.sh/pricing",
+   "pricingNotes": "Published per-size rates: small (1 vCPU, 4 GiB) $0.045/hour, standard (2, 8) $0.08, large (4, 16) $0.15, xlarge (8, 32) $0.29, billed per second while awake and free while asleep; each size includes a 40 GB disk. Estimates only: Tesser has no per-sandbox billing API (GET /v1/{org}/usage is an organization total). Snapshots are sleeping forks, which bill nothing while asleep.",
+   "reliability": {
+    "successes": 2651,
+    "failures": 50,
+    "raw": 0.9814883376527213,
+    "adjusted": 0.9814883376527213,
+    "accountLimit": 0,
+    "clientNetwork": 0,
+    "provider": 50
+   },
+   "hardware": {
+    "fingerprints": 130,
+    "vcpu": 2,
+    "visibleCpus": [
+     2
+    ],
+    "cpuQuota": null,
+    "memoryGiB": 7.577053070068359,
+    "diskGiB": 39.075408935546875,
+    "cpuModels": [
+     {
+      "value": "AMD EPYC",
+      "count": 130
+     }
+    ],
+    "vendor": "AMD",
+    "arch": "x86_64",
+    "isolation": "kvm",
+    "hypervisor": true,
+    "host": null,
+    "kernel": "6.8.0-1069-aws",
+    "location": [
+     {
+      "value": "Ashburn, US",
+      "count": 130
+     }
+    ],
+    "network": [
+     {
+      "value": "AS14618 Amazon.com, Inc.",
+      "count": 130
+     }
+    ]
+   },
+   "failureReasons": [
+    {
+     "kind": "provider-operation",
+     "reason": "Tesser: Tesser has no public preview URLs: its review links need an interactive Tesser sign-in (unsupported)",
+     "count": 26,
+     "runs": 26,
+     "tests": [
+      "preview-provisioning"
+     ]
+    },
+    {
+     "kind": "provider-operation",
+     "reason": "Tesser: the box was not awake after 60 seconds (timeout)",
+     "count": 23,
+     "runs": 23,
+     "tests": [
+      "Pause + resume"
+     ]
+    },
+    {
+     "kind": "provider-operation",
+     "reason": "Tesser: a guest command timed out (timeout)",
+     "count": 1,
+     "runs": 1,
+     "tests": [
+      "Write + read 10 MB"
+     ]
+    }
+   ],
+   "ourFailures": [],
+   "pauseSplit": {
+    "pause": 4.408551053000148,
+    "resume": 2.594474986000103,
+    "n": 77
+   },
+   "standbyResume": null
   }
  ],
  "metrics": [
@@ -4943,6 +5183,19 @@
      "min": 1.4550972769999644,
      "ciLow": 1.9250062459999464,
      "ciHigh": 2.056598558000289,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 100,
+     "p50": 2.6277175409998743,
+     "p95": 3.588229127999861,
+     "min": 1.9522796030000318,
+     "ciLow": 2.5904261970000224,
+     "ciHigh": 2.723022582999896,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -5206,6 +5459,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 85,
+     "p50": 0.07763827800005675,
+     "p95": 0.145221387000056,
+     "min": 0.06756701199989766,
+     "ciLow": 0.07607503500021995,
+     "ciHigh": 0.07932941100001335,
+     "successes": 85,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -5462,6 +5728,19 @@
      "ciLow": 0.7752527590002865,
      "ciHigh": 0.8008475670004264,
      "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 86,
+     "p50": 0.17037849600007757,
+     "p95": 0.45107556000002663,
+     "min": 0.1536873599999817,
+     "ciLow": 0.16697006399999373,
+     "ciHigh": 0.1730578650003299,
+     "successes": 86,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -5724,6 +6003,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 80,
+     "p50": 0.7816887440001592,
+     "p95": 7.5104697009999075,
+     "min": 0.7433941880000057,
+     "ciLow": 0.7737781440000981,
+     "ciHigh": 0.7946885110000148,
+     "successes": 80,
+     "failures": 1,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -5983,6 +6275,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 85,
+     "p50": 0.30416861999966205,
+     "p95": 0.48866468799998986,
+     "min": 0.2631355949999997,
+     "ciLow": 0.30002518599992617,
+     "ciHigh": 0.3123477010000497,
+     "successes": 85,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6188,6 +6493,19 @@
      "ciHigh": 3.183650626000017,
      "successes": 100,
      "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 77,
+     "p50": 7.6495639900000025,
+     "p95": 9.078576523999917,
+     "min": 6.67251436000003,
+     "ciLow": 7.261089350000024,
+     "ciHigh": 7.919083961999975,
+     "successes": 77,
+     "failures": 23,
      "ourFailures": 0,
      "limitFailures": 0
     }
@@ -6458,6 +6776,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 100,
+     "p50": 0.5973457229998894,
+     "p95": 0.7537753240000457,
+     "min": 0.38429443299991545,
+     "ciLow": 0.5847186090000905,
+     "ciHigh": 0.6126749749998562,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6665,6 +6996,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 30,
+     "p50": 7.976987266000011,
+     "p95": 8.208560503000015,
+     "min": 7.862327894999995,
+     "ciLow": 7.94686846800003,
+     "ciHigh": 8.065908013,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6868,6 +7212,19 @@
      "min": 23.10718950200011,
      "ciLow": 24.25049628800014,
      "ciHigh": 24.839551367999988,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 30,
+     "p50": 3.897171886999975,
+     "p95": 4.059320326999936,
+     "min": 3.7877624750000543,
+     "ciLow": 3.836360813000007,
+     "ciHigh": 3.9377830759999926,
      "successes": 30,
      "failures": 0,
      "ourFailures": 0,
@@ -7131,6 +7488,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 27,
+     "p50": 0.2813980210000009,
+     "p95": 0.32647817599994594,
+     "min": 0.25227335799999856,
+     "ciLow": 0.2758107809999492,
+     "ciHigh": 0.2884963070000522,
+     "successes": 27,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -7387,6 +7757,19 @@
      "ciLow": 1.4573680139998906,
      "ciHigh": 1.8932770389999496,
      "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 26,
+     "p50": 0.6902270329999738,
+     "p95": 0.7294713889999548,
+     "min": 0.5867723080000142,
+     "ciLow": 0.6716630220001097,
+     "ciHigh": 0.7143425060000737,
+     "successes": 26,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -7649,6 +8032,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 26,
+     "p50": 3.358274923000001,
+     "p95": 4.870359340999974,
+     "min": 3.0703920409999554,
+     "ciLow": 3.2151367160000084,
+     "ciHigh": 3.6391980709999334,
+     "successes": 26,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -7905,6 +8301,19 @@
      "ciLow": 2.8672865020001774,
      "ciHigh": 3.1700289849999828,
      "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 0,
+     "p50": null,
+     "p95": null,
+     "min": null,
+     "ciLow": null,
+     "ciHigh": null,
+     "successes": 0,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -8167,6 +8576,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 0,
+     "p50": null,
+     "p95": null,
+     "min": null,
+     "ciLow": null,
+     "ciHigh": null,
+     "successes": 0,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -8410,6 +8832,19 @@
      "ciLow": 1.1020887300000177,
      "ciHigh": 1.1531478539999807,
      "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 0,
+     "p50": null,
+     "p95": null,
+     "min": null,
+     "ciLow": null,
+     "ciHigh": null,
+     "successes": 0,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -8672,6 +9107,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 29,
+     "p50": 10.162745055000066,
+     "p95": 13.37884747399995,
+     "min": 9.820437847,
+     "ciLow": 10.018842468000017,
+     "ciHigh": 10.213519564000016,
+     "successes": 29,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -8931,6 +9379,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 3,
+     "p50": 3.938206397999995,
+     "p95": 4.167600572999996,
+     "min": 3.559195102,
+     "ciLow": 3.559195102,
+     "ciHigh": 4.167600572999996,
+     "successes": 3,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -9173,6 +9634,19 @@
      "min": 3.616675443,
      "ciLow": 3.616675443,
      "ciHigh": 3.966465323999997,
+     "successes": 3,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 3,
+     "p50": 4.259799460000002,
+     "p95": 7.03785153,
+     "min": 3.989070442999997,
+     "ciLow": 3.989070442999997,
+     "ciHigh": 7.03785153,
      "successes": 3,
      "failures": 0,
      "ourFailures": 0,
@@ -9436,6 +9910,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 18362782.737963483,
+     "p95": 18690216.888192322,
+     "min": 16901971.405380037,
+     "ciLow": 18253978.815198816,
+     "ciHigh": 18429817.51329114,
+     "successes": 89,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -9692,6 +10179,19 @@
      "ciLow": 14914470.656278616,
      "ciHigh": 17290968.316876885,
      "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 31711840.34179253,
+     "p95": 33326747.967934854,
+     "min": 27004935.530037146,
+     "ciLow": 31469694.856936134,
+     "ciHigh": 31963568.69153097,
+     "successes": 89,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -9954,6 +10454,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 46388.1500498181,
+     "p95": 49809.63755054311,
+     "min": 33913.94311283191,
+     "ciLow": 45200.27035755723,
+     "ciHigh": 46901.68593570845,
+     "successes": 89,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -10210,6 +10723,19 @@
      "ciLow": 767.2067401196166,
      "ciHigh": 983.5755347866639,
      "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 552.5628890983293,
+     "p95": 731.7323885818693,
+     "min": 387.75888442809986,
+     "ciLow": 527.980140372552,
+     "ciHigh": 583.8530838952884,
+     "successes": 89,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -10472,6 +10998,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 18476.606502186936,
+     "p95": 23764.182793606407,
+     "min": 10383.434497846083,
+     "ciLow": 18024.46383631985,
+     "ciHigh": 18899.11402742718,
+     "successes": 89,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -10728,6 +11267,19 @@
      "ciLow": 7425.929256420675,
      "ciHigh": 9692.119231845189,
      "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 40289.39114231575,
+     "p95": 63074.554369652426,
+     "min": 12216.054864210806,
+     "ciLow": 34521.2602417525,
+     "ciHigh": 47167.551672421876,
+     "successes": 89,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -10990,6 +11542,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 994333.0782758384,
+     "p95": 1065778.5179001654,
+     "min": 334077.1770476349,
+     "ciLow": 968742.9047125522,
+     "ciHigh": 1012818.4839357006,
+     "successes": 89,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -11231,6 +11796,19 @@
      "ciLow": 4.9778191999998,
      "ciHigh": 5.162074999999788,
      "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "tesser",
+     "n": 89,
+     "p50": 1.6446777999988171,
+     "p95": 2.0317917999999935,
+     "min": 1.238932000000048,
+     "ciLow": 1.6100139999991825,
+     "ciHigh": 1.6767999999999006,
+     "successes": 89,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -13172,6 +13750,108 @@
    2.569,
    2.669,
    2.712
+  ],
+  "tesser": [
+   1.952,
+   2.061,
+   2.092,
+   2.095,
+   2.111,
+   2.123,
+   2.13,
+   2.14,
+   2.143,
+   2.162,
+   2.171,
+   2.173,
+   2.177,
+   2.182,
+   2.209,
+   2.21,
+   2.219,
+   2.229,
+   2.24,
+   2.241,
+   2.253,
+   2.267,
+   2.298,
+   2.305,
+   2.307,
+   2.317,
+   2.337,
+   2.343,
+   2.35,
+   2.364,
+   2.373,
+   2.508,
+   2.517,
+   2.545,
+   2.546,
+   2.554,
+   2.567,
+   2.574,
+   2.582,
+   2.59,
+   2.592,
+   2.595,
+   2.602,
+   2.609,
+   2.609,
+   2.613,
+   2.616,
+   2.624,
+   2.626,
+   2.628,
+   2.635,
+   2.635,
+   2.666,
+   2.666,
+   2.669,
+   2.675,
+   2.685,
+   2.695,
+   2.698,
+   2.723,
+   2.734,
+   2.734,
+   2.739,
+   2.747,
+   2.752,
+   2.752,
+   2.754,
+   2.761,
+   2.761,
+   2.765,
+   2.765,
+   2.77,
+   2.775,
+   2.786,
+   2.791,
+   2.796,
+   2.8,
+   2.814,
+   2.816,
+   2.828,
+   2.833,
+   2.843,
+   2.861,
+   2.866,
+   2.869,
+   2.872,
+   2.878,
+   2.898,
+   2.951,
+   2.982,
+   3.047,
+   3.087,
+   3.245,
+   3.314,
+   3.588,
+   3.705,
+   4.529,
+   4.6,
+   4.989,
+   6.306
   ]
  },
  "missing": {
@@ -13180,7 +13860,7 @@
   }
  },
  "sourceNotes": {
-  "pause-resume": "Pause and resume are from the previous run (Oct 22, SDK a2316c3): the provider's own API, which the SDK update does not touch. boxd's is from its Nov 19 re-run in New York. Vercel's is from its Nov 9 run (SBX-103). Baseten's is from its own pause runs (Nov 17), timed from its first command after standby. Instabox's is from its own runs (Nov 18). Maritime's is from its own runs (Nov 24). Buddy's is from its own runs (Nov 25). Archil's is from its own runs (Nov 26). Agent 37's is from its own runs (Nov 28). Tenki's is from its own runs (Nov 30).",
+  "pause-resume": "Pause and resume are from the previous run (Oct 22, SDK a2316c3): the provider's own API, which the SDK update does not touch. boxd's is from its Nov 19 re-run in New York. Vercel's is from its Nov 9 run (SBX-103). Baseten's is from its own pause runs (Nov 17), timed from its first command after standby. Instabox's is from its own runs (Nov 18). Maritime's is from its own runs (Nov 24). Buddy's is from its own runs (Nov 25). Archil's is from its own runs (Nov 26). Agent 37's is from its own runs (Nov 28). Tenki's is from its own runs (Nov 30). Tesser's is from its own runs (Dec 3).",
   "burst-10": "Maritime's bursts of 10 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts are from a second run on Nov 25 (02:01 UTC) on the same SDK code. Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. Its first burst run started at 01:32 UTC, in the hour that also held this machine's snapshot and cost tests and the end of its main tests, and Buddy answered a burst of 10 with HTTP 429; that run is replaced and its failures aren't counted.",
   "burst-25": "Maritime's bursts of 25 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts are from a second run on Nov 25 (02:01 UTC) on the same SDK code. Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. Its first burst run started at 01:32 UTC, in the hour that also held this machine's snapshot and cost tests and the end of its main tests, and Buddy answered a burst of 10 with HTTP 429; that run is replaced and its failures aren't counted."
  },

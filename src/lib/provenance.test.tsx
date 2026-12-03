@@ -110,6 +110,7 @@ describe("item 3: Archil's own By location batches and SDK setup run", () => {
     assert.deepEqual(sdkSetupRuns, {
       archil: { runId: "sbx57-mwtux8wi", sdkCommit: "1f1de78", date: "Nov 23, 2026" },
       agent37: { runId: "sbx57-mx14frin", sdkCommit: "82affc0", date: "Nov 29, 2026" },
+      tesser: { runId: "sbx57-mx6zo8jb", sdkCommit: "240be56", date: "Dec 3, 2026" },
     });
     assert.deepEqual(parseSdkSetupRuns({ beam: { sdkCommit: "69d48ed", date: "Nov 18, 2026" } }), {});
     assert.throws(() => parseSdkSetupRuns({ beam: { sdkCommit: "69d48ed", date: "Nov 18, 2026", runId: 7 } }));
@@ -141,13 +142,14 @@ describe("item 3: Archil's own By location batches and SDK setup run", () => {
     assert.equal(providerBatchesText(regional, "e2b"), null);
   });
 
-  test("results.json keys the provenance by provider, Archil and Agent 37 only", () => {
+  test("results.json keys the provenance by provider, Archil, Agent 37 and Tesser only", () => {
     const json = agentData();
     assert.deepEqual(json.runProvenance, {
       archil: { byLocation: { commit: "1f1de78", batches }, sdkSetup: { runId: "sbx57-mwtux8wi", sdkCommit: "1f1de78", date: "Nov 23, 2026" } },
       agent37: { byLocation: { commit: "82affc0", batches: a37Batches }, sdkSetup: { runId: "sbx57-mx14frin", sdkCommit: "82affc0", date: "Nov 29, 2026" } },
+      tesser: { sdkSetup: { runId: "sbx57-mx6zo8jb", sdkCommit: "240be56", date: "Dec 3, 2026" } },
     });
-    assert.ok(json.howToRead.includes("`runProvenance`, keyed by provider (Archil, Agent 37)"));
+    assert.ok(json.howToRead.includes("`runProvenance`, keyed by provider (Archil, Agent 37, Tesser)"));
     // Baseten, Instabox and Beam have their own SDK setup commits, and Instabox and boxd later By location batches: no shared-run claim.
     assert.ok(!json.howToRead.includes("every other row comes from") && !json.howToRead.includes("every other figure comes from"));
     assert.ok(json.howToRead.includes("Other providers' run notes name their own runs."));

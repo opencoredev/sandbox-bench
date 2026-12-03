@@ -63,6 +63,7 @@ export const fromFingerprints = [
   { providers: ["microsandbox"], date: "Nov 25, 2026" },
   { providers: ["archil"], date: "Nov 23, 2026" },
   { providers: ["agent37"], date: "Nov 28, 2026" },
+  { providers: ["tesser"], date: "Dec 3, 2026" },
 ] as const satisfies readonly { providers: readonly ProviderId[]; date: string }[];
 
 /** When a provider's hardware entry was read from its runs' fingerprints, or null when it comes from the probe. */
@@ -77,7 +78,7 @@ export const chipBasisLabel = {
 } as const satisfies Record<ChipBasis, string>;
 
 /**
- * Only providers with hardware evidence. Vercel Sandbox, Modal, Baseten, Instabox, Beam, Maritime, Buddy, Microsandbox, Archil and Agent 37
+ * Only providers with hardware evidence. Vercel Sandbox, Modal, Baseten, Instabox, Beam, Maritime, Buddy, Microsandbox, Archil, Agent 37 and Tesser
  * come from the benchmark's own fingerprints (every sample of their runs: CPU
  * model and features, cgroup limits, disks, kernel, outbound IP), not the
  * Oct 22 probe; `fromFingerprints` lists them with their run dates. A provider without an entry
@@ -455,6 +456,27 @@ export const hardware: Partial<Record<ProviderId, HardwareDetail>> = {
       "Our commands run as root (uid 0), with no sudo; the image's own user is node.",
     ],
     sameSpec: "The 4 vCPU, 8 GiB machine (Agent 37's 4x8 size) showed 4 vCPU and exactly 8 GiB inside, with the same gVisor kernel and 10 GiB 9p root file system. More of its sandboxes landed on AMD hosts: 173 of 265, against 86 of 265 on the default machine.",
+  },
+  tesser: {
+    chip: "AMD EPYC, model hidden",
+    family: "The CPU reports only \"AMD EPYC\", with no model number. All 260 sandboxes fingerprinted on both machines showed the same AMD feature set, AVX-512 included",
+    chipBasis: "named",
+    memory: { kind: "unknown", why: "no DMI data inside the VM, so the memory type can't be read" },
+    cloud: "AWS: the kernel is an AWS build (6.8.0-1069-aws) and outbound IPs are Amazon's (AS14618)",
+    region: "Outbound traffic from all 260 sandboxes fingerprinted on both machines left from one Amazon IP in Ashburn, Virginia (AS14618); that is where traffic leaves, not proof of where the sandbox runs",
+    regionShort: null,
+    egressRegionShort: "Virginia",
+    runsAs: "KVM microVM",
+    runsAsDetail: "with a KVM hypervisor flag and an AWS build of the Linux kernel",
+    storage: "40 GB virtio root disk, ext4, with 39.08 GiB usable inside, plus a zram swap device",
+    kernel: "Linux 6.8.0-1069-aws (Tesser's build), Ubuntu 24.04.5",
+    hidden: [
+      "The CPU names no model on any sandbox, only \"AMD EPYC\", and there is no DMI data, so the chip's generation and memory type can't be read inside.",
+      "Memory shows a little under each size: 7.58 GiB of 8 GiB on standard and 15.30 GiB of 16 GiB on large.",
+      "Every sandbox's traffic left from the same Amazon IP, so the outbound address says nothing about which host a sandbox ran on.",
+      "Our commands run as the ubuntu user (uid 1000), with sudo.",
+    ],
+    sameSpec: "Tesser has no 4 vCPU, 8 GiB size, so the 4 vCPU machine is its large size: 4 vCPU and 16 GiB, with 15.30 GiB visible, on the same CPU type, kernel, 40 GB disk and outbound IP.",
   },
 };
 

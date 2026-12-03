@@ -142,6 +142,13 @@ export const advertised = {
     source: "https://www.agent37.com/docs/agents-api/billing",
     note: "Agent 37's default is its 2x4 size: 2 vCPU, 4 GB of RAM (4 GiB inside) and a 4 GB disk; inside, its root file system, a 9p mount, reports 10 GiB. On the same-machine track it ran its 4x8 size, 4 vCPU and 8 GB (8 GiB inside) with a 6 GB disk, where the same mount also reports 10 GiB.",
   },
+  tesser: {
+    vcpu: 2,
+    memoryGiB: 8,
+    diskGiB: 40,
+    source: "https://tesser.sh/pricing",
+    note: "Tesser sells four sizes, each with a 40 GB disk: small (1 vCPU, 4 GiB), standard (2 vCPU, 8 GiB), large (4 vCPU, 16 GiB) and xlarge (8 vCPU, 32 GiB). The default machine ran standard, which showed 7.58 GiB of memory and a 39.08 GiB root disk inside. Tesser has no 4 vCPU, 8 GiB size, so on the same-machine track it ran large, 4 vCPU and 16 GiB (15.30 GiB inside), which is why it shows as machine differs there.",
+  },
   // Beam's CPU tiers ran on Same machine only, where every size is asked for; the default size is Beam's.
   "beam-shared": {
     vcpu: 1,

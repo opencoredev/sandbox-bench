@@ -21,7 +21,8 @@
     "buddy": 0.3,
     "microsandbox": 0.5,
     "archil": 0.2,
-    "agent37": 0.2
+    "agent37": 0.2,
+    "tesser": 0.3
   },
   "runs": {
     "baseten": {
@@ -57,6 +58,11 @@
       "sdkCommit": "82affc0",
       "date": "Nov 29, 2026",
       "runId": "sbx57-mx14frin"
+    },
+    "tesser": {
+      "sdkCommit": "240be56",
+      "date": "Dec 3, 2026",
+      "runId": "sbx57-mx6zo8jb"
     }
   }
 }

@@ -44,11 +44,17 @@ const rawProvider = (track: TrackId): { reliability: { successes: number; failur
   return { reliability: { successes: reliability.successes, failures: reliability.failures }, hardware: { kernel: hw.kernel } };
 };
 
-const place = (track: TrackId, id: string) => {
-  const t = providerResults("agent37").tracks.find((x) => x.id === track);
+const standing = (provider: "agent37" | "tesser", track: TrackId, id: string) => {
+  const t = providerResults(provider).tracks.find((x) => x.id === track);
   const s = t?.groups.flatMap((g) => g.rows).find((r) => r.id === id)?.standing;
-  assert.ok(s?.kind === "ranked", `${track} ${id} is ranked`);
-  return s;
+  return s?.kind === "ranked" ? s : null;
+};
+/** Agent 37's place as the field stood when its post went out: Tesser, added on Dec 3, is taken back out. */
+const place = (track: TrackId, id: string) => {
+  const s = standing("agent37", track, id);
+  assert.ok(s, `${track} ${id} is ranked`);
+  const later = standing("tesser", track, id);
+  return later === null ? s : { ...s, rank: s.rank - (later.rank < s.rank ? 1 : 0), of: s.of - 1 };
 };
 const placeText = (track: TrackId, id: string) => {
   const s = place(track, id);
@@ -72,7 +78,8 @@ describe("Agent 37's update", () => {
   test("its quick-task cost is the second lowest drawn on both machines, behind boxd, and settled", () => {
     const { body } = post();
     for (const [track, words] of [["default", "on the default machine"], ["same-spec", "on 4 vCPU"]] as const) {
-      const costs = Object.entries(tracks[track].costs).flatMap(([id, c]) => (c && c.kind !== "none" ? [{ id, c }] : []));
+      // As the field stood when the post went out: Tesser, added on Dec 3, is left out.
+      const costs = Object.entries(tracks[track].costs).flatMap(([id, c]) => (c && c.kind !== "none" && id !== "tesser" ? [{ id, c }] : []));
       costs.sort((a, b) => a.c.usd - b.c.usd);
       const at = costs.findIndex((x) => x.id === "agent37");
       const own = costs[at]?.c;
