@@ -136,7 +136,8 @@ describe("Tesser's update", () => {
       const { attempts, succeeded } = successRate(tracks[t], tesser(t));
       assert.deepEqual([succeeded, attempts], counts[t], t);
     }
-    assert.ok(post().body.includes("876 of its 900 main-suite attempts on the default machine succeeded and 916 of 931 on 4 vCPU; besides the stuck wakes, one write and read of 10 MB on the default machine timed out."));
+    assert.ok(post().body.includes("876 of its 900 counted attempts on the default machine succeeded and 916 of 931 on 4 vCPU, snapshots, restores and bursts included; besides the stuck wakes, one write and read of 10 MB on the default machine timed out."));
+    assert.doesNotMatch(`${post().text} ${post().body}`, /main-suite/);
     assert.equal(value("default", "files-10mb").failures, 1);
     assert.equal(value("same-spec", "files-10mb").failures, 0);
     assert.equal(rawProvider("default").failureReasons.find((r) => r.reason === "Tesser: a guest command timed out (timeout)")?.count, 1);
@@ -253,7 +254,10 @@ describe("Tesser's machines, location and hardware", () => {
   });
 
   test("its hardware entry agrees with the runs' fingerprints on both machines", () => {
-    let fingerprints = 0;
+    // src/data keeps only the 130 ordinary cold-start fingerprints per track in the hardware rollup.
+    // The raw runs fingerprinted 265 distinct sandboxes per track (130 cold, 30 restores, 105 burst
+    // members), 530 in all, every one AMD EPYC with the same flags, KVM and one Ashburn Amazon IP.
+    let rollupFingerprints = 0;
     for (const t of tracksBoth) {
       const p = tesser(t);
       assert.ok(p.hardware, t);
@@ -263,11 +267,12 @@ describe("Tesser's machines, location and hardware", () => {
       const raw = rawProvider(t);
       assert.equal(raw.kernel, "6.8.0-1069-aws");
       assert.deepEqual(raw.network, [{ value: "AS14618 Amazon.com, Inc.", count: 130 }]);
-      fingerprints += raw.fingerprints;
+      rollupFingerprints += raw.fingerprints;
     }
-    assert.equal(fingerprints, 260);
-    assert.match(hardware.tesser?.region ?? "", /all 260 sandboxes fingerprinted on both machines left from one Amazon IP in Ashburn, Virginia/);
-    assert.ok(post().body.includes("All 260 sandboxes fingerprinted on both machines reported an AMD EPYC CPU with no model number"));
+    assert.equal(rollupFingerprints, 260);
+    assert.match(hardware.tesser?.region ?? "", /all 530 sandboxes fingerprinted on both machines left from one Amazon IP in Ashburn, Virginia/);
+    assert.match(hardware.tesser?.family ?? "", /All 530 sandboxes fingerprinted on both machines, counting restores and burst members, showed the same AMD feature set/);
+    assert.ok(post().body.includes("All 530 sandboxes fingerprinted on both machines, counting restores and burst members, reported an AMD EPYC CPU with no model number"));
     for (const q of providerFaqs("tesser")) assert.doesNotMatch(q.answer, /Zen|DDR/, q.question);
   });
 });

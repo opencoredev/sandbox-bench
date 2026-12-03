@@ -459,11 +459,11 @@ export const hardware: Partial<Record<ProviderId, HardwareDetail>> = {
   },
   tesser: {
     chip: "AMD EPYC, model hidden",
-    family: "The CPU reports only \"AMD EPYC\", with no model number. All 260 sandboxes fingerprinted on both machines showed the same AMD feature set, AVX-512 included",
+    family: "The CPU reports only \"AMD EPYC\", with no model number. All 530 sandboxes fingerprinted on both machines, counting restores and burst members, showed the same AMD feature set, AVX-512 included",
     chipBasis: "named",
     memory: { kind: "unknown", why: "no DMI data inside the VM, so the memory type can't be read" },
     cloud: "AWS: the kernel is an AWS build (6.8.0-1069-aws) and outbound IPs are Amazon's (AS14618)",
-    region: "Outbound traffic from all 260 sandboxes fingerprinted on both machines left from one Amazon IP in Ashburn, Virginia (AS14618); that is where traffic leaves, not proof of where the sandbox runs",
+    region: "Outbound traffic from all 530 sandboxes fingerprinted on both machines left from one Amazon IP in Ashburn, Virginia (AS14618); that is where traffic leaves, not proof of where the sandbox runs",
     regionShort: null,
     egressRegionShort: "Virginia",
     runsAs: "KVM microVM",
