@@ -2,11 +2,12 @@ import { llmsTxt } from "@/lib/agent-data";
 import { providerName } from "@/lib/providers";
 import { useCasesMarkdown } from "@/lib/use-cases";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
-import { alternativesPages, alternativesPath, comparePages, comparePath, forProvidersPath, providerPages, providerPath, providersPath } from "@/lib/seo/pages";
+import { alternativesPages, alternativesPath, comparePages, comparePath, forProvidersPath, providerPages, providerPath, providersPath, updatePath, updatesPath } from "@/lib/seo/pages";
+import { updateDate, updates } from "@/lib/updates";
 
 export const dynamic = "force-static";
 
-// Provider, comparison and alternatives pages are appended here rather than in agent-data.ts, which the benchmark data owns.
+// Provider, comparison, alternatives and update pages are appended here rather than in agent-data.ts, which the benchmark data owns.
 const pages = `
 ## Provider pages
 
@@ -24,6 +25,13 @@ ${alternativesPages.map((id) => `- [${providerName(id)} alternatives](${alternat
 ## Tools
 
 - [Sandbox cost calculator](${costCalculatorPath}): enter a monthly task count and get each provider's monthly cost from its measured cost per 1,000 completed tasks (fix and test, or build; same machine or default machine), with the cost kind (billed, metered or estimate) and the cheapest counted pick. Same numbers as \`whatATaskCosts\` in /results.json.
+
+## Updates
+
+Changes to the benchmark, newest first, each with the date it was posted. Results change as providers rerun, so take current numbers from the sections above or /results.md.
+
+- [Sandbox bench updates](${updatesPath}): every update in one list.
+${updates.map((u) => `- [${u.title}](${updatePath(u.slug)}): ${updateDate(u)}.`).join("\n")}
 
 ## For sandbox providers
 
