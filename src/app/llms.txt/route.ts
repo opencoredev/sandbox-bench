@@ -28,7 +28,7 @@ ${alternativesPages.map((id) => `- [${providerName(id)} alternatives](${alternat
 
 ## Updates
 
-Dated changes to the benchmark, newest first. Each post describes the results as of its date; the current numbers are in the sections above and in /results.md.
+Changes to the benchmark, newest first, each with the date it was posted. Results change as providers rerun, so take current numbers from the sections above or /results.md.
 
 - [Sandbox bench updates](${updatesPath}): every update in one list.
 ${updates.map((u) => `- [${u.title}](${updatePath(u.slug)}): ${updateDate(u)}.`).join("\n")}
