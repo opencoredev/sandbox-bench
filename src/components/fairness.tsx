@@ -332,7 +332,7 @@ export function IsolationTable({ data }: { data: FairnessData }) {
   const heads = ["Provider", "Isolation", "CPU", "Kernel flags", "CPU vulnerabilities (kernel's view)", "Runs as", "Fresh sandbox"];
   return (
     <>
-      <ChartHead title="Isolation and kernel inside each sandbox" sub="The same read-only questions in a fresh sandbox from each provider (4 vCPU, 8 GB requested; boxd 4 vCPU, 16 GiB) · Nothing is changed in the guest" />
+      <ChartHead title="Isolation and kernel inside each sandbox" sub="The same read-only questions in a fresh sandbox from each provider (4 vCPU, 8 GB requested; boxd and Tesser 4 vCPU, 16 GiB) · Nothing is changed in the guest" />
       <ul className="flex flex-col gap-m sm:hidden">
         {rows.map((e) => (
           <li key={e.provider} className="text-s">

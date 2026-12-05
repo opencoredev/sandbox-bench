@@ -7,6 +7,7 @@ import { realTasksSection, taskTimes } from "@/components/real-tasks";
 import { taskCostSection } from "@/components/realistic";
 import type { Track } from "@/lib/data";
 import { formatShort } from "@/lib/format";
+import { measuredText } from "@/lib/notes";
 import { cpuCaveat, isExtraTier, providerColor } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 import { perThousand, pickFor, profileInfo, runTrackOf } from "@/lib/realistic";
@@ -89,7 +90,8 @@ function stats(track: Track): Stat[] {
  * The winners row under the title, one cell per headline result. Each cell
  * opens the chart it comes from; a provider that prints the same median is
  * named as tied, and a close second may still be tied within its interval.
- * A winner whose CPU has a caveat (burstable, shared or spot) shows it under its name.
+ * A winner whose CPU has a caveat (burstable, shared or spot) shows it under its name,
+ * and a same-machine winner whose machine differs says what it measured.
  */
 export function StatStrip({ track }: { track: Track }) {
   const cells = stats(track);
@@ -98,6 +100,8 @@ export function StatStrip({ track }: { track: Track }) {
     <ul className="grid grid-cols-2 gap-s lg:grid-cols-5">
       {cells.map((s) => {
         const caveat = cpuCaveat(s.provider);
+        const p = track.providers.find((x) => x.id === s.provider);
+        const differs = track.id === "same-spec" && p && !p.equalSpec ? measuredText(p) : null;
         return (
         <li key={s.label} className="last:odd:col-span-2 lg:last:odd:col-span-1">
           <JumpLink section={s.section} tab={s.tab} className="surface surface-link group focus-ring flex h-full flex-col px-m py-s">
@@ -140,6 +144,8 @@ export function StatStrip({ track }: { track: Track }) {
                 ))}
               </span>
             ) : null}
+            {/* A winner whose machine differs from the track's says what it measured, so its lead is read with its size. */}
+            {differs !== null ? <span className="mt-xxs text-xs text-pretty text-neutral-8">Machine differs: {differs}</span> : null}
             {/* The qualifier sits on the tile's last line, so captions line up across the row. */}
             {s.caption ? <span className="mt-auto pt-xs text-xs text-pretty text-neutral-7">{s.caption}</span> : null}
           </JumpLink>

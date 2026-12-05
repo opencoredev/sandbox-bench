@@ -298,7 +298,7 @@ describe("section", () => {
   test("the notes explain the workload and why it runs 15 minutes", () => {
     assert.ok(text.includes("30 back-to-back 30-second segments of 32-bit LCG arithmetic with 4 workers per sandbox, 15 min of work in all, with each segment&#x27;s checksum verified"));
     assert.match(text, /4 vCPU and 8 GB/);
-    assert.match(text, /boxd ran its nearest size, 4 vCPU and 16 GiB/);
+    assert.match(text, /boxd and Tesser ran their nearest size, 4 vCPU and 16 GiB/);
     assert.ok(text.includes("Some CPU classes run at full speed on burst credit and then drop to a baseline share, so a test of a minute or two can see only the burst."));
     assert.match(text, /each provider&#x27;s fastest segment is shown beside it/);
     assert.match(text, /SDK commit abc1234/);
