@@ -683,7 +683,7 @@ describe("Docker and services", () => {
   test("the committed file's services check parses, with Upstash not run on our side and Beam failed at the image pull", () => {
     const real = fairness.services;
     if (!real) throw new Error("the committed file has no services check");
-    assert.equal(completed(real).length, 13);
+    assert.equal(completed(real).length, 14);
     const entryOf = new Map(real.entries.map((x) => [x.provider as string, x]));
     for (const id of ["upstash", "upstash-ephemeral"]) {
       const e = entryOf.get(id);
@@ -695,8 +695,8 @@ describe("Docker and services", () => {
     assert.equal(beam.compose.green, 0);
     assert.deepEqual([...new Set(beam.compose.failures.map((f) => `${f.stage}: ${f.detail}`))], [`image-pull: ${unshare}`]);
     assert.equal(beam.native.green, 3);
-    assert.equal(servicesRanked(real, "compose")[0]?.provider, "instabox");
-    assert.equal(servicesRanked(real, "native")[0]?.provider, "vercel");
+    assert.deepEqual(servicesRanked(real, "compose").slice(0, 2).map((e) => e.provider), ["tesser", "instabox"]);
+    assert.deepEqual(servicesRanked(real, "native").slice(0, 2).map((e) => e.provider), ["tesser", "vercel"]);
     assert.ok(!servicesRanked(real, "compose").some((e) => e.provider === "beam"));
     assert.ok(servicesRanked(real, "native").some((e) => e.provider === "beam"));
     assert.doesNotMatch(JSON.stringify(real), /\/home|\/var\/|attemptId|runId|evo-|bx_|controlPlane|sha256/);

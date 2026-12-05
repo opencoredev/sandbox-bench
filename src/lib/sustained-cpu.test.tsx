@@ -63,20 +63,21 @@ const providerAt = (f: ReturnType<typeof fixture>, id: ProviderId) => {
 };
 
 describe("parse", () => {
-  test("the published data parses with all 17 providers and an empty file draws nothing", () => {
-    assert.equal(sustainedCpu.providers.length, 17);
+  test("the published data parses with all 18 providers and an empty file draws nothing", () => {
+    assert.equal(sustainedCpu.providers.length, 18);
     assert.equal(hasSustainedCpu(sustainedCpu), true);
     assert.equal(parseSustainedCpu(raw).run.id, "sustained15m-20261125");
     const { ranked, missing } = sustainedRanked(sustainedCpu);
-    assert.equal(ranked.length, 16);
+    assert.equal(ranked.length, 17);
     assert.equal(ranked[0]?.provider, "archil");
     assert.equal(ranked.at(-1)?.provider, "agent37");
     assert.deepEqual(missing, [{ provider: "baseten", notRun: true, why: "not run (our API key was rejected)" }]);
-    // Maritime, Archil and Agent 37 came from their own runs, labelled with them; everyone else from the file's run.
+    // Maritime, Archil, Agent 37 and Tesser came from their own runs, labelled with them; everyone else from the file's run.
     assert.equal(sustainedCpu.providers.find((p) => p.provider === "maritime")?.run?.id, "sustained15m-maritime-20261125");
     assert.equal(sustainedCpu.providers.find((p) => p.provider === "archil")?.run?.id, "sustained15m-archil-20261126");
     assert.equal(sustainedCpu.providers.find((p) => p.provider === "agent37")?.run?.id, "sustained15m-agent37-20261130");
-    assert.ok(sustainedCpu.providers.every((p) => ["maritime", "archil", "agent37"].includes(p.provider) || p.run === null));
+    assert.equal(sustainedCpu.providers.find((p) => p.provider === "tesser")?.run?.id, "sustained15m-tesser-20261205");
+    assert.ok(sustainedCpu.providers.every((p) => ["maritime", "archil", "agent37", "tesser"].includes(p.provider) || p.run === null));
     const empty = parseSustainedCpu({ ...fixture(), providers: [] });
     assert.equal(hasSustainedCpu(empty), false);
     assert.equal(renderToStaticMarkup(<SustainedCpuSection data={empty} />), "");

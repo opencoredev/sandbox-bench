@@ -13865,7 +13865,7 @@
   "burst-25": "Maritime's bursts of 25 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts are from a second run on Nov 25 (02:01 UTC) on the same SDK code. Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. Its first burst run started at 01:32 UTC, in the hour that also held this machine's snapshot and cost tests and the end of its main tests, and Buddy answered a burst of 10 with HTTP 429; that run is replaced and its failures aren't counted."
  },
  "stress": {
-  "observations": 1682,
+  "observations": 1801,
   "runs": [
    {
     "id": "stress261121-baseten-cpuburst",
@@ -14091,6 +14091,21 @@
     "id": "sbxa37-stress-survival",
     "suite": "survival",
     "samples": 24
+   },
+   {
+    "id": "tes-stress-sustained",
+    "suite": "cpu-sustained",
+    "samples": 21
+   },
+   {
+    "id": "tes-stress-cpuburst",
+    "suite": "cpu-burst",
+    "samples": 72
+   },
+   {
+    "id": "tes-stress-survival",
+    "suite": "survival",
+    "samples": 26
    }
   ],
   "selectionRemoved": {},
@@ -15190,6 +15205,80 @@
      "blocked": 0,
      "skipped": 0
     }
+   },
+   {
+    "provider": "tesser",
+    "requestedSize": null,
+    "template": null,
+    "product": null,
+    "single": {
+     "n": 3,
+     "p50": 20154777.12146627,
+     "p95": 20311410.02325002,
+     "min": 20057017.41720354,
+     "max": 20311410.02325002,
+     "ciLow": 20057017.41720354,
+     "ciHigh": 20311410.02325002
+    },
+    "all": {
+     "n": 3,
+     "p50": 40169708.95828817,
+     "p95": 40327510.15885796,
+     "min": 39433528.00086138,
+     "max": 40327510.15885796,
+     "ciLow": 39433528.00086138,
+     "ciHigh": 40327510.15885796
+    },
+    "singleSeconds": {
+     "p50": 9.923,
+     "max": 9.972
+    },
+    "allSeconds": {
+     "p50": 9.958,
+     "max": 10.144
+    },
+    "consistency": {
+     "single": {
+      "p50": 0.989,
+      "min": 0.985
+     },
+     "all": {
+      "p50": 0.982,
+      "min": 0.96
+     }
+    },
+    "trend": {
+     "single": {
+      "p50": 1.002,
+      "min": 0.996
+     },
+     "all": {
+      "p50": 1.003,
+      "min": 0.994
+     }
+    },
+    "guestVcpus": [
+     {
+      "value": 2,
+      "count": 3
+     }
+    ],
+    "workers": [
+     {
+      "value": 2,
+      "count": 3
+     }
+    ],
+    "attempts": {
+     "successes": 3,
+     "failures": {
+      "accountLimit": 0,
+      "clientNetwork": 0,
+      "provider": 0
+     },
+     "blocked": 0,
+     "skipped": 0
+    }
    }
   ],
   "cpuBurst": [
@@ -16142,6 +16231,72 @@
        "p50": 7.883,
        "max": 16.625
       }
+     },
+     {
+      "provider": "tesser",
+      "requestedSize": null,
+      "template": null,
+      "product": null,
+      "work": {
+       "segments": 4,
+       "steps": 10000000
+      },
+      "cohorts": 2,
+      "completeCohorts": 2,
+      "excluded": {
+       "lowOverlap": 0,
+       "invalidEvidence": 0
+      },
+      "incomplete": {
+       "cohorts": 0,
+       "members": 0
+      },
+      "members": {
+       "attempted": 10,
+       "ready": 10,
+       "completed": 10
+      },
+      "failures": {
+       "accountLimit": 0,
+       "clientNetwork": 0,
+       "provider": 0
+      },
+      "perSandbox": {
+       "cohorts": 2,
+       "single": {
+        "n": 10,
+        "p50": 19886628.617215544,
+        "p95": 20190068.7825774,
+        "min": 19611356.752152305,
+        "max": 20190068.7825774,
+        "mean": 19883740.29330241,
+        "maxOverMin": 1.029509025700712,
+        "cv": 0.008464798658851571
+       },
+       "all": {
+        "n": 10,
+        "p50": 40099317.76970575,
+        "p95": 40461823.32086699,
+        "min": 38614653.80662515,
+        "max": 40461823.32086699,
+        "mean": 39879310.139165655,
+        "maxOverMin": 1.0478359724132738,
+        "cv": 0.014372280877332387
+       }
+      },
+      "withinCohortMaxOverMin": {
+       "p50": 1.01,
+       "max": 1.03
+      },
+      "dispatchSkewMs": {
+       "p50": 3,
+       "max": 4
+      },
+      "allCompleteS": {
+       "n": 2,
+       "p50": 4.157,
+       "max": 4.2
+      }
      }
     ]
    }
@@ -16615,6 +16770,38 @@
        "provider": 0
       },
       "survivalRate": 0.8
+     },
+     {
+      "provider": "tesser",
+      "requestedSize": null,
+      "template": null,
+      "product": null,
+      "windowS": 60,
+      "heartbeatS": 10,
+      "cohorts": 1,
+      "incomplete": {
+       "cohorts": 0,
+       "members": 0
+      },
+      "attempted": 5,
+      "survived": 5,
+      "createFailed": {
+       "total": 0,
+       "accountLimit": 0,
+       "clientNetwork": 0,
+       "provider": 0
+      },
+      "died": 0,
+      "unresponsive": 0,
+      "interrupted": 0,
+      "invalidEvidence": 0,
+      "invalidReasons": {},
+      "windowFailures": {
+       "accountLimit": 0,
+       "clientNetwork": 0,
+       "provider": 0
+      },
+      "survivalRate": 1
      }
     ]
    }

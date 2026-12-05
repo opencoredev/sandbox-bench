@@ -818,7 +818,7 @@ describe("final review", () => {
   test("the idle chart's not-tested note is one sentence, grouped by short reason", () => {
     const html = renderToStaticMarkup(<IdleChart />);
     const text = html.replace(/<[^>]+>/g, "");
-    assert.match(text, /Not in this test: Freestyle, Luxor, Baseten, Beam and Buddy \(no billing data we can read\), Superserve \(account totals only\), Maritime \(paused disk not in its usage API\) and Microsandbox \(stopped disk not in its usage API\)\./);
+    assert.match(text, /Not in this test: Freestyle, Luxor, Baseten, Beam and Buddy \(no billing data we can read\), Superserve and Tesser \(account totals only\), Maritime \(paused disk not in its usage API\) and Microsandbox \(stopped disk not in its usage API\)\./);
     const task = renderToStaticMarkup(<TaskCost track={tracks.default} />).replace(/<[^>]+>/g, "");
     assert.doesNotMatch(task, /Completed ?not run/, "a provider that wasn't run never reads as completed");
   });
@@ -1035,14 +1035,15 @@ describe("page", () => {
     assert.deepEqual(lead, { provider: "superserve", tied: ["tenki", "instabox"], value: "82s" });
     assert.equal(leaders([]), null);
     // On the published data Superserve and Instabox both print 82s for fix and test on Same machine,
-    // behind Archil's 67s: the tile crowns Archil alone, and the two behind it still tie.
+    // behind Tesser's 63s and Archil's 67s: the tile crowns Tesser alone, and the two behind them still tie.
     const timed = taskTimes(tracks["same-spec"], "fix-and-test").timed.map((t) => ({ provider: t.provider, seconds: t.medianWallS }));
-    assert.deepEqual(leaders(timed), { provider: "archil", tied: [], value: "67s" });
-    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "archil")), { provider: "superserve", tied: ["instabox"], value: "82s" });
+    assert.deepEqual(leaders(timed), { provider: "tesser", tied: [], value: "63s" });
+    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser")), { provider: "archil", tied: [], value: "67s" });
+    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser" && t.provider !== "archil")), { provider: "superserve", tied: ["instabox"], value: "82s" });
     const html = renderToStaticMarkup(<StatStrip track={tracks["same-spec"]} />);
     const fix = html.slice(html.indexOf("Fastest fix and test"), html.indexOf("Fastest build"));
-    assert.match(fix, /67s/);
-    assert.match(fix, />Archil</);
+    assert.match(fix, /63s/);
+    assert.match(fix, />Tesser</);
     assert.doesNotMatch(fix, /Tied with/);
   });
 

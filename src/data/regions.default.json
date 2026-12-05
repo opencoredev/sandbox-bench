@@ -5,7 +5,7 @@
   "track": "default",
   "window": {
     "start": "2026-10-26T02:04:11.716Z",
-    "end": "2026-11-30T10:27:33.306Z"
+    "end": "2026-12-05T05:23:37.355Z"
   },
   "regions": [
     {
@@ -209,6 +209,18 @@
       "provider": "agent37",
       "tcpMs": 9.19,
       "firstByteMs": 121.91799999999999
+    },
+    {
+      "region": "eu",
+      "provider": "tesser",
+      "tcpMs": 3.7750000000000004,
+      "firstByteMs": 224.89600000000002
+    },
+    {
+      "region": "us-east",
+      "provider": "tesser",
+      "tcpMs": 5.878,
+      "firstByteMs": 76.07
     }
   ],
   "metrics": [
@@ -6429,6 +6441,386 @@
       },
       "best": "us-east",
       "spread": 1.0230383713437823
+    },
+    {
+      "provider": "tesser",
+      "metric": "cold",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 3409.2401875000214,
+          "p95": 4322.25042735
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 2135.282553500001,
+          "p95": 2708.9056185500017
+        }
+      },
+      "best": "us-east",
+      "spread": 1.596622508769081
+    },
+    {
+      "provider": "tesser",
+      "metric": "command",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 218.72341750000487,
+          "p95": 224.0180338000066
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 73.79455050000252,
+          "p95": 80.57777409999362
+        }
+      },
+      "best": "us-east",
+      "spread": 2.9639508069094807
+    },
+    {
+      "provider": "tesser",
+      "metric": "files-1kb",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 521.157575499994,
+          "p95": 529.0776176500182
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 160.14776900001743,
+          "p95": 184.67174319999975
+        }
+      },
+      "best": "us-east",
+      "spread": 3.2542293829890148
+    },
+    {
+      "provider": "tesser",
+      "metric": "files-10mb",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 3517.2951245000004,
+          "p95": 3933.799788950005
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1085.535903,
+          "p95": 1287.0509797999975
+        }
+      },
+      "best": "us-east",
+      "spread": 3.2401462860689927
+    },
+    {
+      "provider": "tesser",
+      "metric": "reconnect",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 825.6658939999907,
+          "p95": 887.9760124999987
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 282.74033800000325,
+          "p95": 324.7315990999967
+        }
+      },
+      "best": "us-east",
+      "spread": 2.920226734679723
+    },
+    {
+      "provider": "tesser",
+      "metric": "pause-resume",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 8951.499241500009,
+          "p95": 10042.636070550001
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 7261.745720000006,
+          "p95": 8086.0398296999965
+        }
+      },
+      "best": "us-east",
+      "spread": 1.2326924663371441
+    },
+    {
+      "provider": "tesser",
+      "metric": "destroy",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 512.5619390000065,
+          "p95": 546.9651233499928
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 388.0007895000017,
+          "p95": 464.3425800000041
+        }
+      },
+      "best": "us-east",
+      "spread": 1.3210332372274833
+    },
+    {
+      "provider": "tesser",
+      "metric": "git-clone",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 415.6306674999905,
+          "p95": 432.4435542500014
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 259.6731290000007,
+          "p95": 276.4633310000081
+        }
+      },
+      "best": "us-east",
+      "spread": 1.600591748174257
+    },
+    {
+      "provider": "tesser",
+      "metric": "npm-install",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 774.3157290000026,
+          "p95": 803.614618500003
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 612.729424000001,
+          "p95": 632.89495025
+        }
+      },
+      "best": "us-east",
+      "spread": 1.263715595613377
+    },
+    {
+      "provider": "tesser",
+      "metric": "pip-install",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 2978.3478900000046,
+          "p95": 3233.6062417499998
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 2788.5506905,
+          "p95": 3312.5593627499993
+        }
+      },
+      "best": "us-east",
+      "spread": 1.0680630264841888
+    },
+    {
+      "provider": "tesser",
+      "metric": "tool-replay",
+      "cells": {
+        "eu": {
+          "n": 6,
+          "failures": 0,
+          "p50": 29446.5133825,
+          "p95": 29667.048932500016
+        },
+        "us-east": {
+          "n": 6,
+          "failures": 0,
+          "p50": 9841.510887,
+          "p95": 10704.047868499998
+        }
+      },
+      "best": "us-east",
+      "spread": 2.99207242877686
+    },
+    {
+      "provider": "tesser",
+      "metric": "cpu-single",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 18683505.55778449,
+          "p95": 18202262.194454156
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 18748535.57941594,
+          "p95": 17289558.04119986
+        }
+      },
+      "best": "us-east",
+      "spread": 1.0034806113569172
+    },
+    {
+      "provider": "tesser",
+      "metric": "cpu-all",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 31928646.88635333,
+          "p95": 30057189.51743623
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 33055465.242611952,
+          "p95": 30483842.00960071
+        }
+      },
+      "best": "us-east",
+      "spread": 1.0352917666780372
+    },
+    {
+      "provider": "tesser",
+      "metric": "memory",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 47887.71614343165,
+          "p95": 44472.79870422675
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 47472.10776552209,
+          "p95": 44758.55057717768
+        }
+      },
+      "best": "eu",
+      "spread": 1.0087547909176977
+    },
+    {
+      "provider": "tesser",
+      "metric": "disk-write",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 651.9339123603488,
+          "p95": 546.3169834959958
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 712.1605993934234,
+          "p95": 568.195827526414
+        }
+      },
+      "best": "us-east",
+      "spread": 1.0923815833034698
+    },
+    {
+      "provider": "tesser",
+      "metric": "disk-read",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 21454.944100289802,
+          "p95": 16431.847071086962
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 21539.337753433934,
+          "p95": 19185.21331545177
+        }
+      },
+      "best": "us-east",
+      "spread": 1.003933529388361
+    },
+    {
+      "provider": "tesser",
+      "metric": "iops-write",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 57670.12324271326,
+          "p95": 40138.86443212258
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 41888.71246789077,
+          "p95": 40216.16499374107
+        }
+      },
+      "best": "eu",
+      "spread": 1.3767461410259272
+    },
+    {
+      "provider": "tesser",
+      "metric": "iops-read",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1019615.9474711122,
+          "p95": 924239.4188419271
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1027435.6766188174,
+          "p95": 974208.4672075271
+        }
+      },
+      "best": "us-east",
+      "spread": 1.0076692887818202
+    },
+    {
+      "provider": "tesser",
+      "metric": "tcp",
+      "cells": {
+        "eu": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1.8703030000000176,
+          "p95": 1.997397109999959
+        },
+        "us-east": {
+          "n": 20,
+          "failures": 0,
+          "p50": 1.824433999999986,
+          "p95": 2.0174121999998462
+        }
+      },
+      "best": "us-east",
+      "spread": 1.025141495937936
     }
   ],
   "providerBatches": {
@@ -6455,6 +6847,19 @@
         "us-east": [
           "sbxa37-r1-us-east-default-main-b1-agent37",
           "sbxa37-r1-us-east-default-main-b2-agent37"
+        ]
+      }
+    },
+    "tesser": {
+      "commit": "f699bac",
+      "batches": {
+        "eu": [
+          "tes-r1-eu-default-main-b1-tesser",
+          "tes-r1-eu-default-main-b2-tesser"
+        ],
+        "us-east": [
+          "tes-r1-us-east-default-main-b1-tesser",
+          "tes-r1-us-east-default-main-b2-tesser"
         ]
       }
     }

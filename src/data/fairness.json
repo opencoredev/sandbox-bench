@@ -17,7 +17,8 @@
     "beam": "x86_64",
     "maritime": "x86_64",
     "archil": "x86_64",
-    "agent37": "x86_64"
+    "agent37": "x86_64",
+    "tesser": "x86_64"
   },
   "checks": {
     "security-probe": {
@@ -603,6 +604,48 @@
             "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
             "startedAt": "2026-11-30T09:25:40.181Z"
           }
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "isolation": "vm",
+            "evidence": [
+              "CPU reports the hypervisor flag",
+              "systemd-detect-virt: kvm"
+            ],
+            "insideVm": null,
+            "kernel": "Linux 6.8.0-1069-aws x86_64",
+            "cpu": {
+              "vendor": "AuthenticAMD",
+              "family": 26,
+              "model": 2,
+              "modelName": "AMD EPYC",
+              "mhz": 2600
+            },
+            "weakeningFlags": [],
+            "notableFlags": [
+              "idle=halt"
+            ],
+            "vulnerable": [],
+            "vulnerabilityFiles": 17,
+            "uid": 1000,
+            "passwordlessSudo": true,
+            "createS": 2.367,
+            "uptimeS": 44.48,
+            "bootedBeforeCreateS": 42
+          },
+          "run": {
+            "id": "fair-tesser-security-probe-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T04:56:24.983Z"
+          }
         }
       ]
     },
@@ -1068,6 +1111,39 @@
             "id": "fair-agent37-memory-honesty-20261130",
             "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
             "startedAt": "2026-11-30T09:25:40.185Z"
+          }
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "visibleCpus": 4,
+            "usableCpus": 4,
+            "quotaCpus": null,
+            "cpusOverReported": false,
+            "memTotalGiB": 15.3,
+            "memLimitGiB": null,
+            "swapTotalGiB": 24,
+            "memoryMiB": 6144,
+            "fileMiB": 2048,
+            "outcome": {
+              "kind": "completed",
+              "fillGiBps": 1.16,
+              "verifyGiBps": 4.89,
+              "fileMiBps": 744,
+              "swapUsedMiB": 0
+            }
+          },
+          "run": {
+            "id": "fair-tesser-memory-honesty-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T04:56:24.990Z"
           }
         }
       ]
@@ -1564,6 +1640,41 @@
             "id": "fair-agent37-disk-real-20261130",
             "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
             "startedAt": "2026-11-30T09:25:40.186Z"
+          }
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "fsType": "ext4",
+            "memoryBacked": false,
+            "comparable": true,
+            "notComparableWhy": null,
+            "directory": "~",
+            "sizeMiB": 2048,
+            "seqWriteMiBps": 1307.7,
+            "seqReadMiBps": 2569.9,
+            "randWriteIops": 61495,
+            "randWriteP99Us": 26.7,
+            "randReadIops": 63346,
+            "randReadP99Us": 19.3,
+            "direct": {
+              "seqWrite": true,
+              "seqRead": true,
+              "randWrite": true,
+              "randRead": true
+            }
+          },
+          "run": {
+            "id": "fair-tesser-disk-real-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T04:56:24.985Z"
           }
         }
       ]
@@ -3741,6 +3852,22 @@
             "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
             "startedAt": "2026-11-30T10:28:40.454Z"
           }
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "failed",
+          "reason": "tesser: the SSH connection closed before the command finished",
+          "result": null,
+          "run": {
+            "id": "fair-tesser-cpu-native-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T05:24:44.869Z"
+          }
         }
       ]
     },
@@ -4138,6 +4265,35 @@
             "id": "fair-agent37-cpu-burst-10-20261130",
             "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
             "startedAt": "2026-11-30T10:46:22.151Z"
+          }
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "requested": 10,
+            "created": 10,
+            "createErrors": [],
+            "soloOps": 4505774390,
+            "medianOps": 4485733762,
+            "relativeToSolo": 0.9956,
+            "spread": 1.004,
+            "verified": 10,
+            "guaranteedOverlapS": 119.555,
+            "comparable": true,
+            "notComparableWhy": null,
+            "distinctBootIds": 1
+          },
+          "run": {
+            "id": "fair-tesser-cpu-burst-10-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T05:37:41.736Z"
           }
         }
       ]
@@ -4690,6 +4846,48 @@
           "status": "not-run",
           "reason": "our account wasn't eligible for billing (HTTP 402)",
           "result": null
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "restart": {
+              "medianMs": 73.1,
+              "samplesMs": [
+                73.1,
+                66.8,
+                69.3,
+                83.4,
+                79
+              ],
+              "failures": 0,
+              "startsOnly": 0
+            },
+            "suspend": {
+              "kind": "measured",
+              "verdict": "in-ram",
+              "reason": null,
+              "holdMs": 60000,
+              "pauseMs": 4701,
+              "resumeMs": 2475,
+              "firstCommandMs": 69,
+              "servingMs": 201,
+              "serverRestarted": false,
+              "coldServeMs": null,
+              "bootSame": true
+            }
+          },
+          "run": {
+            "id": "fair-tesser-state-survival-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T04:58:03.234Z"
+          }
         }
       ]
     },
@@ -5114,6 +5312,36 @@
           "status": "not-run",
           "reason": "our account wasn't eligible for billing (HTTP 402)",
           "result": null
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "advertisedMiB": 16384,
+            "targetMiB": 24576,
+            "reached": {
+              "evidence": "log",
+              "mib": 24576,
+              "fraction": 1.5
+            },
+            "outcome": {
+              "kind": "reached-target"
+            },
+            "scope": null,
+            "usableAfter": true,
+            "swapTotalGiB": 24
+          },
+          "run": {
+            "id": "fair-tesser-memory-pressure-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T05:00:23.990Z"
+          }
         }
       ]
     },
@@ -5813,6 +6041,58 @@
           "status": "not-run",
           "reason": "our account wasn't eligible for billing (HTTP 402)",
           "result": null
+        },
+        {
+          "provider": "tesser",
+          "machine": {
+            "cpu": 4,
+            "memoryGiB": 16,
+            "sameSize": false
+          },
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "runtime": null,
+            "isolation": "vm",
+            "docker": {
+              "method": "preinstalled-running",
+              "config": "as-found",
+              "started": 3
+            },
+            "compose": {
+              "attempts": 3,
+              "green": 3,
+              "upS": [
+                5.629,
+                5.59,
+                5.372
+              ],
+              "medianUpS": 5.59,
+              "medianToGreenS": 8.798,
+              "medianDaemonS": 0.106,
+              "medianPullS": 4.194,
+              "failures": []
+            },
+            "native": {
+              "attempts": 3,
+              "green": 3,
+              "upS": [
+                1.95,
+                2.094,
+                1.97
+              ],
+              "medianUpS": 1.97,
+              "medianToGreenS": 5.126,
+              "medianDaemonS": null,
+              "medianPullS": null,
+              "failures": []
+            }
+          },
+          "run": {
+            "id": "svc-tesser-20261205",
+            "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+            "startedAt": "2026-12-05T05:02:23.568Z"
+          }
         }
       ]
     }

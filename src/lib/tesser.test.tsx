@@ -2,22 +2,27 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 
+import expandedFile from "@/data/expanded.json";
 import { agentData } from "@/lib/agent-data";
 import { costPick, costStatus, wholeMachine, wholeMachineText } from "@/lib/cost";
 import { tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
+import { parseExpanded } from "@/lib/expanded";
 import { ordinal } from "@/lib/format";
 import { hardware, locationLabel } from "@/lib/hardware";
 import { providerColor } from "@/lib/providers";
+import { realtaskBurst } from "@/lib/realtask-burst-data";
 import { sdkSetup, sdkSetupRuns } from "@/lib/sdk-setup";
 import { providerFaqs, providerResults, realTaskTime, scorecard } from "@/lib/seo/provider";
 import { successRate } from "@/lib/status";
+import { sustainedRanked } from "@/lib/sustained-cpu";
+import { sustainedCpu } from "@/lib/sustained-cpu-data";
 import { providerTrace } from "@/lib/traces";
 import { updates } from "@/lib/updates";
 
 // Tesser joined on Dec 3 (UTC) with its main suite, pause and resume, snapshots, bursts, SDK setup and quick-task
-// cost only. Every rank, count and figure in its post is read back from the standings the provider page shows and
-// from the published data, and every suite it hasn't run stays empty, never filled in.
+// cost; its real tasks and every other suite followed from its own runs on Dec 5 (UTC). Every rank, count and
+// figure in its post is read back from the standings the provider page shows and from the published data.
 // Run with `bun test`.
 
 const tracksBoth = ["default", "same-spec"] as const satisfies readonly TrackId[];
@@ -198,30 +203,58 @@ describe("Tesser's update", () => {
   });
 });
 
-describe("what Tesser hasn't run stays empty", () => {
-  test("no data file for a suite it hasn't run names it", () => {
+describe("Tesser's remaining suites, from its own Dec 5 runs", () => {
+  test("every suite's data file names it, and its post says none is left out", () => {
     for (const f of ["realistic.json", "realtask-burst.json", "expanded.json", "regions.default.json", "fairness.json", "sustained-cpu.json"]) {
-      assert.doesNotMatch(readFileSync(`src/data/${f}`, "utf8"), /tesser/, f);
+      assert.match(readFileSync(`src/data/${f}`, "utf8"), /tesser/, f);
     }
-    for (const t of tracksBoth) {
-      // Only the default track's file carries a stress block.
-      const stress: unknown = JSON.parse(readFileSync(`src/data/benchmark.${t}.json`, "utf8")).stress ?? null;
-      assert.doesNotMatch(JSON.stringify(stress), /tesser/, t);
-    }
+    const stress = JSON.parse(readFileSync("src/data/benchmark.default.json", "utf8")).stress;
+    assert.match(JSON.stringify(stress), /tesser/);
+    assert.ok(!post().body.includes("have not run"));
   });
 
-  test("its real tasks, reliability and cost columns are blank on both machines, not ranked", () => {
+  test("its real tasks are ranked on both machines, with every run completed", () => {
+    const expected = {
+      default: { "fix-and-test": ["92 s", 2, 15], build: ["144 s", 2, 12], reliability: "10/10", cost: "$2.08" },
+      "same-spec": { "fix-and-test": ["63 s", 1, 20], build: ["104 s", 1, 20], reliability: "20/20", cost: "$2.64" },
+    } as const;
     for (const t of tracksBoth) {
-      assert.equal(realTaskTime(t, "tesser", "fix-and-test").kind, "blank", t);
-      assert.equal(realTaskTime(t, "tesser", "build").kind, "blank", t);
+      for (const profile of ["fix-and-test", "build"] as const) {
+        const [value, rank, of] = expected[t][profile];
+        assert.deepEqual(realTaskTime(t, "tesser", profile), { kind: "ranked", value, rank, of }, `${t} ${profile}`);
+      }
       const cells = scorecard(t, "tesser");
-      for (const id of ["real-tasks", "reliability", "cost"]) {
-        const e = cells.find((x) => x.category.id === id);
-        assert.ok(e, id);
-        assert.equal(e.rank, null, `${t} ${id}`);
+      for (const id of ["real-tasks", "reliability", "cost"]) assert.ok(cells.find((x) => x.category.id === id)?.rank, `${t} ${id}`);
+      for (const id of ["reliability", "cost"] as const) {
+        const cell = cells.find((x) => x.category.id === id)?.cell;
+        assert.equal(cell && "display" in cell ? cell.display : null, expected[t][id], t);
       }
     }
-    assert.ok(post().body.includes("have not run, so those charts leave it out and its Real tasks, Reliability and Cost columns are blank on both machines"));
+    assert.ok(post().body.includes("On the default machine it finished Fix and test in 92 s, 2nd of 15, and the build in 144 s, 2nd of 12; on 4 vCPU in 63 s and 104 s, the fastest of 20 at both"));
+  });
+
+  test("its five-at-once run is its own, after every other provider's", () => {
+    const p = realtaskBurst.providers.at(-1);
+    assert.ok(p?.provider === "tesser" && p.status === "ran");
+    assert.deepEqual(p.run, { id: "rtb-tesser-1205", sdkCommit: "f699bacb3ba938536fe179166f32724998112f8d", startedAt: "2026-12-05T04:56:24.105Z" });
+    assert.equal(p.completed, 10);
+    assert.equal(p.attempts, 10);
+  });
+
+  test("its JSON parse, SDK file transfer and environment isolation come from the rerun with the published versions of those tests", () => {
+    const runs = parseExpanded(expandedFile).providerRuns.tesser ?? [];
+    assert.deepEqual(runs.map((r) => [r.sdkCommit, r.metrics.length, r.reason !== null]), [["f699bac", 21, false], ["f699bac", 3, true]]);
+    assert.deepEqual(runs[1]?.metrics, ["cpu-json-parse", "fs-sdk-transfer-batch", "runtime-env-isolation"]);
+  });
+
+  test("its sustained CPU line matches the published run", () => {
+    const p = sustainedCpu.providers.find((x) => x.provider === "tesser");
+    assert.ok(p?.status === "completed");
+    const { ranked } = sustainedRanked(sustainedCpu);
+    const rank = ranked.findIndex((r) => r.provider === "tesser") + 1;
+    const ops = (p.last3MinOps / 1e6).toFixed(1);
+    const pct = Math.round((p.last3MinOps / p.first3MinOps) * 100);
+    assert.ok(post().body.includes(`it ran ${ops}M ops/s, ${pct}% of its first 3 minutes and ${ordinal(rank)} of ${ranked.length}`));
   });
 });
 

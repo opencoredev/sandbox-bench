@@ -168,15 +168,15 @@ describe("Agent 37's remaining suites, from its own Nov 30 runs", () => {
     assert.equal(ranked.at(-1)?.provider, "agent37");
     const ops = (p.last3MinOps / 1e6).toFixed(1);
     const pct = Math.round((p.last3MinOps / p.first3MinOps) * 100);
-    assert.ok(post().body.includes(`it ran ${ops}M ops/s, ${pct}% of its first 3 minutes and the lowest of ${ranked.length}`));
+    assert.ok(post().body.includes(`it ran ${ops}M ops/s, ${pct}% of its first 3 minutes and the lowest of ${ranked.filter((r) => r.provider !== "tesser").length}`), "its Nov 30 post counts the providers ranked before Tesser joined");
   });
 });
 
 describe("Agent 37's real tasks, from its own Nov 30 runs", () => {
   test("fix and test and build are ranked on both machines, with every run completed", () => {
     const expected = {
-      default: { "fix-and-test": ["239 s", 13, 14], build: ["367 s", 10, 11], reliability: "10/10", cost: "$0.52" },
-      "same-spec": { "fix-and-test": ["213 s", 19, 19], build: ["330 s", 19, 19], reliability: "20/20", cost: "$0.94" },
+      default: { "fix-and-test": ["239 s", 14, 15], build: ["367 s", 11, 12], reliability: "10/10", cost: "$0.52" },
+      "same-spec": { "fix-and-test": ["213 s", 20, 20], build: ["330 s", 20, 20], reliability: "20/20", cost: "$0.94" },
     } as const;
     for (const track of ["default", "same-spec"] as const) {
       for (const profile of ["fix-and-test", "build"] as const) {
@@ -193,7 +193,7 @@ describe("Agent 37's real tasks, from its own Nov 30 runs", () => {
   });
 
   test("its five-at-once run is its own, after Archil's", () => {
-    const p = realtaskBurst.providers.at(-1);
+    const p = realtaskBurst.providers.at(-2);
     assert.ok(p?.provider === "agent37" && p.status === "ran");
     assert.deepEqual(p.run, { id: "rtb-agent37-1130", sdkCommit: "82affc0dd5177ad874e92853eea051f81a911d4f", startedAt: "2026-11-30T05:16:27.072Z" });
     assert.equal(p.completed, 10);
