@@ -23,7 +23,8 @@
       "microsandbox",
       "microsandbox-shared",
       "archil",
-      "agent37"
+      "agent37",
+      "tesser"
     ],
     "profiles": [
       "fix-and-test",
@@ -106,6 +107,11 @@
         "provider": "microsandbox-shared",
         "reason": "its usage API reports running time only and leaves out the disk it charges for a stopped sandbox, so an idle run's cost couldn't be read from it",
         "short": "stopped disk not in its usage API"
+      },
+      {
+        "provider": "tesser",
+        "reason": "its usage API reports only an organization total, not each sandbox's, so an idle run's cost couldn't be tied to the sandbox",
+        "short": "account totals only"
       }
     ]
   }

@@ -26,7 +26,8 @@
         "microsandbox",
         "microsandbox-shared",
         "archil",
-        "agent37"
+        "agent37",
+        "tesser"
       ],
       "profiles": [
         "fix-and-test",
@@ -109,6 +110,11 @@
           "provider": "microsandbox-shared",
           "reason": "its usage API reports running time only and leaves out the disk it charges for a stopped sandbox, so an idle run's cost couldn't be read from it",
           "short": "stopped disk not in its usage API"
+        },
+        {
+          "provider": "tesser",
+          "reason": "its usage API reports only an organization total, not each sandbox's, so an idle run's cost couldn't be tied to the sandbox",
+          "short": "account totals only"
         }
       ]
     }
@@ -234,6 +240,13 @@
       "generatedAt": "2026-11-30T17:41:28.883Z",
       "providers": [
         "tenki"
+      ]
+    },
+    {
+      "name": "provider-runs/sbx-tesser-1205",
+      "generatedAt": "2026-12-05T04:54:32.914Z",
+      "providers": [
+        "tesser"
       ]
     }
   ],
@@ -3105,6 +3118,32 @@
       ]
     },
     {
+      "provider": "tesser",
+      "profile": "build",
+      "track": "default",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 5,
+      "incomplete": 0,
+      "notRun": 0,
+      "reasons": [],
+      "prepare": null,
+      "medianWallS": 144.231,
+      "medianCpuS": 194.806,
+      "cost": {
+        "kind": "estimate",
+        "usdPerCompleted": 0.00320889,
+        "wholeMachineUsdPerCompleted": 0.00320889,
+        "wholeMachineBound": "exact"
+      },
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": [
+        "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation"
+      ]
+    },
+    {
       "provider": "archil",
       "profile": "build",
       "track": "same-machine",
@@ -3155,6 +3194,33 @@
       "flags": [
         "unsettled (5 attempts)",
         "provisional: meter not reconciled with settled charges: no settled-charge reconciliation recorded for this provider"
+      ]
+    },
+    {
+      "provider": "tesser",
+      "profile": "build",
+      "track": "same-machine",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 5,
+      "incomplete": 0,
+      "notRun": 0,
+      "reasons": [],
+      "prepare": null,
+      "medianWallS": 103.731,
+      "medianCpuS": 214.325,
+      "cost": {
+        "kind": "estimate",
+        "usdPerCompleted": 0.00435833,
+        "wholeMachineUsdPerCompleted": 0.00435833,
+        "wholeMachineBound": "exact"
+      },
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": [
+        "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation",
+        "wrong machine size: 15.295143127441406 GiB memory, not within 10% of 8 GiB"
       ]
     },
     {
@@ -3211,6 +3277,32 @@
       ]
     },
     {
+      "provider": "tesser",
+      "profile": "fix-and-test",
+      "track": "default",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 5,
+      "incomplete": 0,
+      "notRun": 0,
+      "reasons": [],
+      "prepare": null,
+      "medianWallS": 92.282,
+      "medianCpuS": 147.084,
+      "cost": {
+        "kind": "estimate",
+        "usdPerCompleted": 0.00207556,
+        "wholeMachineUsdPerCompleted": 0.00207556,
+        "wholeMachineBound": "exact"
+      },
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": [
+        "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation"
+      ]
+    },
+    {
       "provider": "archil",
       "profile": "fix-and-test",
       "track": "same-machine",
@@ -3261,6 +3353,33 @@
       "flags": [
         "unsettled (5 attempts)",
         "provisional: meter not reconciled with settled charges: no settled-charge reconciliation recorded for this provider"
+      ]
+    },
+    {
+      "provider": "tesser",
+      "profile": "fix-and-test",
+      "track": "same-machine",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 5,
+      "incomplete": 0,
+      "notRun": 0,
+      "reasons": [],
+      "prepare": null,
+      "medianWallS": 62.986,
+      "medianCpuS": 154.736,
+      "cost": {
+        "kind": "estimate",
+        "usdPerCompleted": 0.00264167,
+        "wholeMachineUsdPerCompleted": 0.00264167,
+        "wholeMachineBound": "exact"
+      },
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": [
+        "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation",
+        "wrong machine size: 15.295143127441406 GiB memory, not within 10% of 8 GiB"
       ]
     },
     {

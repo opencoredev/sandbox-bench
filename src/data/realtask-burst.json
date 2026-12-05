@@ -2033,6 +2033,124 @@
         "sdkCommit": "82affc0dd5177ad874e92853eea051f81a911d4f",
         "startedAt": "2026-11-30T05:16:27.072Z"
       }
+    },
+    {
+      "provider": "tesser",
+      "tasks": [
+        {
+          "round": 1,
+          "wallS": 66.913,
+          "uploadS": 5.898,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 65.762,
+          "uploadS": 3.861,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 67.469,
+          "uploadS": 6.674,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 66.933,
+          "uploadS": 5.299,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 67.906,
+          "uploadS": 6.314,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 65.628,
+          "uploadS": 4.143,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 67.418,
+          "uploadS": 6.436,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 67.264,
+          "uploadS": 5.63,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 67.286,
+          "uploadS": 5.487,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 67.17,
+          "uploadS": 6.046,
+          "completed": true
+        }
+      ],
+      "medianWallS": 67.217,
+      "medianUploadS": 5.764,
+      "completed": 10,
+      "attempts": 10,
+      "roundAllDoneS": [
+        67.906,
+        67.419
+      ],
+      "burstRounds": [
+        {
+          "round": 1,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 67.906
+        },
+        {
+          "round": 2,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 67.419
+        }
+      ],
+      "skippedBurstRounds": [],
+      "harnessFailures": [],
+      "solo": {
+        "tasks": [
+          {
+            "round": 1,
+            "wallS": 63.596,
+            "uploadS": 3.145,
+            "completed": true
+          },
+          {
+            "round": 2,
+            "wallS": 62.837,
+            "uploadS": 2.817,
+            "completed": true
+          }
+        ],
+        "completed": 2,
+        "attempts": 2
+      },
+      "soloMedianWallS": 63.217,
+      "soloMedianUploadS": 2.981,
+      "slowdown": 1.063,
+      "slowdownWithoutUpload": 1.022,
+      "slowdownWithheld": null,
+      "status": "ran",
+      "run": {
+        "id": "rtb-tesser-1205",
+        "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
+        "startedAt": "2026-12-05T04:56:24.105Z"
+      }
     }
   ]
 }

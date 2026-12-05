@@ -17,6 +17,7 @@
  *     --add ~/agents/realtask-burst/runs/rtb-microsandbox-1124/realtask-burst-microsandbox-shared.json \
  *     --add ~/agents/realtask-burst/runs/rtb-archil-1126/realtask-burst-archil.json \
  *     --add ~/agents/realtask-burst/runs/rtb-agent37-1130/realtask-burst-agent37.json \
+ *     --add ~/agents/rerun-tesser-20261205/realtask-burst/realtask-burst-tesser.json \
  *     --out src/data/realtask-burst.json
  *
  * Maritime was added on 2026-11-24 from its own run (rtb-maritime-1123, started
@@ -51,6 +52,10 @@
  * sdkCommit field records. Its entry keeps its place in the main run's order;
  * the Nov 19 run's Luxor entry finished 2 of 10. Every other provider's entry
  * is unchanged.
+ *
+ * Tesser was added on 2026-12-05 the same way, from its own run
+ * (rtb-tesser-1205, started 04:56 UTC on Dec 5, sandbox-sdk f699bac, the same
+ * plan). Every other provider's entry is unchanged.
  *
  * What it changes on the way:
  * - Failure reasons become plain words: the harness's JSON detail is reduced to

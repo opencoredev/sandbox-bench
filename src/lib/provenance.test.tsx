@@ -27,6 +27,10 @@ const a37Batches = {
   eu: ["sbxa37-r1-eu-default-main-b1-agent37", "sbxa37-r1-eu-default-main-b2-agent37"],
   "us-east": ["sbxa37-r1-us-east-default-main-b1-agent37", "sbxa37-r1-us-east-default-main-b2-agent37"],
 };
+const tesBatches = {
+  eu: ["tes-r1-eu-default-main-b1-tesser", "tes-r1-eu-default-main-b2-tesser"],
+  "us-east": ["tes-r1-us-east-default-main-b1-tesser", "tes-r1-us-east-default-main-b2-tesser"],
+};
 
 describe("item 1: Archil's real-task cost bars carry the usage-cost tag", () => {
   const amounts = new Set<string>();
@@ -106,7 +110,7 @@ describe("item 3: Archil's own By location batches and SDK setup run", () => {
         { region: "us-east", runs: batches["us-east"] },
       ],
     });
-    assert.deepEqual(Object.keys(regional.providerBatches), ["archil", "agent37"]);
+    assert.deepEqual(Object.keys(regional.providerBatches), ["archil", "agent37", "tesser"]);
     assert.deepEqual(sdkSetupRuns, {
       archil: { runId: "sbx57-mwtux8wi", sdkCommit: "1f1de78", date: "Nov 23, 2026" },
       agent37: { runId: "sbx57-mx14frin", sdkCommit: "82affc0", date: "Nov 29, 2026" },
@@ -147,7 +151,7 @@ describe("item 3: Archil's own By location batches and SDK setup run", () => {
     assert.deepEqual(json.runProvenance, {
       archil: { byLocation: { commit: "1f1de78", batches }, sdkSetup: { runId: "sbx57-mwtux8wi", sdkCommit: "1f1de78", date: "Nov 23, 2026" } },
       agent37: { byLocation: { commit: "82affc0", batches: a37Batches }, sdkSetup: { runId: "sbx57-mx14frin", sdkCommit: "82affc0", date: "Nov 29, 2026" } },
-      tesser: { sdkSetup: { runId: "sbx57-mx6zo8jb", sdkCommit: "240be56", date: "Dec 3, 2026" } },
+      tesser: { byLocation: { commit: "f699bac", batches: tesBatches }, sdkSetup: { runId: "sbx57-mx6zo8jb", sdkCommit: "240be56", date: "Dec 3, 2026" } },
     });
     assert.ok(json.howToRead.includes("`runProvenance`, keyed by provider (Archil, Agent 37, Tesser)"));
     // Baseten, Instabox and Beam have their own SDK setup commits, and Instabox and boxd later By location batches: no shared-run claim.
@@ -172,7 +176,12 @@ describe("item 3: Archil's own By location batches and SDK setup run", () => {
         `- Agent 37: By location from its own batches, commit 82affc0: EU-Central ${a37Batches.eu.join(" and ")}; US-East ${a37Batches["us-east"].join(" and ")}. SDK setup from run sbx57-mx14frin (commit 82affc0, Nov 29, 2026).`,
       ),
     );
-    assert.equal(md.split("\n").filter((l) => l.startsWith("- ") && l.includes("By location from its own batches")).length, 2);
+    assert.ok(
+      md.includes(
+        `- Tesser: By location from its own batches, commit f699bac: EU-Central ${tesBatches.eu.join(" and ")}; US-East ${tesBatches["us-east"].join(" and ")}. SDK setup from run sbx57-mx6zo8jb (commit 240be56, Dec 3, 2026).`,
+      ),
+    );
+    assert.equal(md.split("\n").filter((l) => l.startsWith("- ") && l.includes("By location from its own batches")).length, 3);
     assert.ok(llmsTxt().includes("`runProvenance`"));
   });
 });

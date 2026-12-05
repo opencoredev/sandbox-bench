@@ -85,20 +85,20 @@ describe("real tasks at once", () => {
     assert.equal(earlyProvider?.status === "ran" && earlyProvider.run?.startedAt, "0099-12-31T04:21:00.000Z");
   });
 
-  test("the published data appends Maritime's, Buddy's, Microsandbox's, Archil's and Agent 37's own runs after the Nov 19 run's providers, and Luxor's rerun takes its place", () => {
-    const buddy = realtaskBurst.providers.at(-5);
+  test("the published data appends Maritime's, Buddy's, Microsandbox's, Archil's, Agent 37's and Tesser's own runs after the Nov 19 run's providers, and Luxor's rerun takes its place", () => {
+    const buddy = realtaskBurst.providers.at(-6);
     assert.ok(buddy?.provider === "buddy" && buddy.status === "ran");
     assert.deepEqual(buddy.run, { id: "rtb-buddy-1124", sdkCommit: "5afd423cd15668d7d6a4d9587ab55d7f6ae74925", startedAt: "2026-11-25T07:41:14.244Z" });
     assert.equal(buddy.completed, 10);
     assert.equal(buddy.attempts, 10);
     assert.equal(buddy.slowdown, 1.146);
-    for (const [p, id] of [[realtaskBurst.providers.at(-4), "rtb-msb-std-1124"], [realtaskBurst.providers.at(-3), "rtb-msb-shr-1124"]] as const) {
+    for (const [p, id] of [[realtaskBurst.providers.at(-5), "rtb-msb-std-1124"], [realtaskBurst.providers.at(-4), "rtb-msb-shr-1124"]] as const) {
       assert.ok(p?.status === "ran" && p.provider === (id === "rtb-msb-std-1124" ? "microsandbox" : "microsandbox-shared"));
       assert.equal(p.run?.id, id);
       assert.equal(p.run?.sdkCommit, "afdf664cd181e22239e075f72dc8ee125ba334e2");
       assert.equal(p.completed, 10);
     }
-    const archil = realtaskBurst.providers.at(-2);
+    const archil = realtaskBurst.providers.at(-3);
     assert.ok(archil?.provider === "archil" && archil.status === "ran");
     assert.equal(archil.run?.id, "rtb-archil-1126");
     assert.equal(archil.run?.sdkCommit, "28ac0a495cc237252784dd928d20b0bdfe3960f3");
@@ -108,9 +108,14 @@ describe("real tasks at once", () => {
     assert.deepEqual(luxor.run, { id: "rtb-tenki-1130", sdkCommit: "9015a95290ba29eb5302d48bdb078ba6646832ae", startedAt: "2026-11-30T16:18:02.912Z" });
     assert.equal(luxor.completed, 10);
     assert.equal(luxor.slowdown, 1.369);
-    assert.equal(realtaskBurst.providers.filter((p) => p.status === "ran" && p.run !== null).length, 7);
+    const tesser = realtaskBurst.providers.at(-1);
+    assert.ok(tesser?.provider === "tesser" && tesser.status === "ran");
+    assert.deepEqual(tesser.run, { id: "rtb-tesser-1205", sdkCommit: "f699bacb3ba938536fe179166f32724998112f8d", startedAt: "2026-12-05T04:56:24.105Z" });
+    assert.equal(tesser.completed, 10);
+    assert.equal(tesser.slowdown, 1.063);
+    assert.equal(realtaskBurst.providers.filter((p) => p.status === "ran" && p.run !== null).length, 8);
     const text = renderToStaticMarkup(<RealtaskBurstChart data={realtaskBurst} />).replace(/<[^>]+>/g, " ");
-    assert.match(text, /all on one day \(Nov 19; Luxor on Nov 30; Maritime on Nov 24; Buddy on Nov 25; Microsandbox on Nov 25; Microsandbox Shared on Nov 25; Archil on Nov 26; Agent 37 on Nov 30\)/);
-    assert.match(text, /Luxor(?:'|&#x27;)s 9015a95; Maritime(?:'|&#x27;)s 619307b; Buddy(?:'|&#x27;)s 5afd423; Microsandbox(?:'|&#x27;)s afdf664; Microsandbox Shared(?:'|&#x27;)s afdf664; Archil(?:'|&#x27;)s 28ac0a4; Agent 37(?:'|&#x27;)s 82affc0\)/);
+    assert.match(text, /all on one day \(Nov 19; Luxor on Nov 30; Maritime on Nov 24; Buddy on Nov 25; Microsandbox on Nov 25; Microsandbox Shared on Nov 25; Archil on Nov 26; Agent 37 on Nov 30; Tesser on Dec 5\)/);
+    assert.match(text, /Luxor(?:'|&#x27;)s 9015a95; Maritime(?:'|&#x27;)s 619307b; Buddy(?:'|&#x27;)s 5afd423; Microsandbox(?:'|&#x27;)s afdf664; Microsandbox Shared(?:'|&#x27;)s afdf664; Archil(?:'|&#x27;)s 28ac0a4; Agent 37(?:'|&#x27;)s 82affc0; Tesser(?:'|&#x27;)s f699bac\)/);
   });
 });
