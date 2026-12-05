@@ -1045,6 +1045,13 @@ describe("page", () => {
     assert.match(fix, /63s/);
     assert.match(fix, />Tesser</);
     assert.doesNotMatch(fix, /Tied with/);
+    // Tesser has no 4 vCPU, 8 GiB size, so its lead on this track names the machine it measured.
+    assert.match(fix, /Machine differs: 4 vCPU, 15 GiB/);
+    const build = html.slice(html.indexOf("Fastest build"), html.indexOf("Cheapest fix and test"));
+    assert.match(build, />Tesser</);
+    assert.match(build, /Machine differs: 4 vCPU, 15 GiB/);
+    assert.equal(html.match(/Machine differs/g)?.length, 2);
+    assert.doesNotMatch(renderToStaticMarkup(<StatStrip track={tracks.default} />), /Machine differs/);
   });
 
   test("the published winners all run on dedicated CPU, so no tile shows a CPU caveat, and the metered cheapest has none", () => {
