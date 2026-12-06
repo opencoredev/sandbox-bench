@@ -89,7 +89,7 @@ export function Agent37VmSection() {
           vm finished Fix and test {times(fix.d.medianWallS / fix.v.medianWallS)} as fast and Build {times(build.d.medianWallS / build.v.medianWallS)} as fast, but it cost {times(fix.v.usdPerCompleted / fix.d.usdPerCompleted)} as much per Fix and test and {times(build.v.usdPerCompleted / build.d.usdPerCompleted)} as much per Build. A vm minute costs {vmRateRatio.toFixed(1)} times a default minute at this size (${agent37Vm.perMinuteUsd.vm} against ${agent37Vm.perMinuteUsd.default}, metered), and Agent 37 bills whole minutes, so vm&apos;s shorter runs save fewer billed minutes than they save time: a Fix and test billed {minutes(averageBilledMinutes(fix.v))} on average on vm against {minutes(averageBilledMinutes(fix.d))} on default, and a Build {minutes(averageBilledMinutes(build.v))} against {minutes(averageBilledMinutes(build.d))}.
         </p>
         <p className="mt-s max-w-[80ch] text-s text-pretty text-neutral-7">
-          The ranked default figures above, {published("fix-and-test")} for Fix and test and {published("build")}{" "}for Build, come from the earlier published run. The unranked default rerun here gives vm a comparison from the same session. Costs are Agent 37&apos;s own per-minute meter, not yet settled, the same source as its ranked costs.
+          Agent 37&apos;s published same-machine figures, {published("fix-and-test")} for Fix and test and {published("build")}{" "}for Build, come from an earlier default-type run. The unranked default rerun here gives vm a comparison from the same session. Costs are Agent 37&apos;s own per-minute meter, not yet settled, the same source as its ranked costs.
         </p>
       </Card>
     </>
