@@ -22,7 +22,7 @@ import { cpuCaveat, providerBrand } from "@/lib/providers";
 import { publishedProviders, siteDescription } from "@/lib/seo/home";
 import { readExclusions } from "@/lib/data";
 import { iterationRanges, setAside, setAsideSentence } from "@/lib/exclusions";
-import { StatStrip, leaders } from "@/components/stat-strip";
+import { StatStrip, leaders, sustainedLeader } from "@/components/stat-strip";
 import { agentData, agentMarkdown, llmsTxt } from "@/lib/agent-data";
 import { billingBases, billingLabel, estimateNotCounted } from "@/lib/cost";
 import { tracks } from "@/lib/data";
@@ -1000,31 +1000,43 @@ describe("page", () => {
     assert.doesNotMatch(html, /min-w-\[4.5rem\] items-baseline/);
   });
 
-  test("the stat card shows the cheapest fix and test and the run count", () => {
+  test("the stat card shows the cheapest task and its per-1,000 run count", () => {
     const html = renderToStaticMarkup(<StatStrip track={tracks["same-spec"]} />);
-    assert.match(html, /Cheapest fix and test, per 1,000/);
+    assert.match(html, /Cheapest task/);
     // The run count sits on its own line at the foot of the tile, never cut by the provider's name.
     assert.match(html, />5 runs<\/span>/);
+    assert.match(html, />Per 1,000 · 5 runs<\/span>/);
     assert.doesNotMatch(html, /Pilot/);
     assert.doesNotMatch(html, /runs per provider/);
     assert.doesNotMatch(html, /verified/i);
   });
 
-  test("the stat tiles lead with the real tasks, then cold start, each from the data", () => {
+  test("the stat strip shows six distinct workload dimensions on both tracks, with Sustained CPU linked to Same machine", () => {
+    const expected = ["Cold start", "Real coding task", "Cheapest task", "Pause + resume", "Save snapshot", "Sustained CPU"];
     for (const track of Object.values(tracks)) {
       const html = renderToStaticMarkup(<StatStrip track={track} />);
       const labels = [...html.matchAll(/text-neutral-7">([^<]+)<svg/g)].map((m) => m[1]);
-      assert.deepEqual(labels, ["Fastest fix and test", "Fastest build", "Cheapest fix and test, per 1,000", "Cheapest build, per 1,000", "Fastest cold start"], track.id);
-      for (const profile of profileIds) {
-        const pick = pickFor(realistic, runTrackOf[track.id], profile);
-        assert.equal(pick.kind, "picked");
-        if (pick.kind === "picked") assert.ok(html.includes(perThousand(pick.pick.cost.usdPerCompleted)), `${track.id} ${profile} cheapest`);
+      assert.deepEqual(labels, expected, track.id);
+      const pick = pickFor(realistic, runTrackOf[track.id], "fix-and-test");
+      assert.equal(pick.kind, "picked");
+      if (pick.kind === "picked") assert.ok(html.includes(perThousand(pick.pick.cost.usdPerCompleted)), `${track.id} fix-and-test cheapest`);
+      for (const href of ["#startup/cold", "#real-tasks/fix-and-test", "#task-cost/fix-and-test", "#state/pause-resume", "#state/snapshot"]) {
+        assert.ok(html.includes(`href="${href}"`), `${track.id} missing ${href}`);
       }
-      assert.doesNotMatch(html, /snapshot|resume|tool calls/i);
+      if (track.id === "same-spec") {
+        assert.ok(html.includes('href="#sustained-cpu/steady"'), "same-spec links in-page to sustained-cpu");
+        assert.match(html, />15-min steady<\/span>/);
+        assert.doesNotMatch(html, /15-min steady · 4 vCPU/);
+      } else {
+        assert.ok(html.includes('href="/#sustained-cpu/steady"'), "default switches to same-spec for sustained-cpu");
+        assert.match(html, />15-min steady · 4 vCPU<\/span>/);
+      }
+      const text = html.replace(/<[^>]+>/g, "");
+      assert.match(text, /104M ops\/s/);
     }
   });
 
-  test("a tie at the shown time names every tied provider, fastest first", () => {
+  test("a tie at the shown value names every tied provider, and extra CPU tiers are excluded", () => {
     const lead = leaders([
       { provider: "instabox", seconds: 82.4 },
       { provider: "superserve", seconds: 81.9 },
@@ -1034,6 +1046,16 @@ describe("page", () => {
     ]);
     assert.deepEqual(lead, { provider: "superserve", tied: ["tenki", "instabox"], value: "82s" });
     assert.equal(leaders([]), null);
+    const steady = sustainedLeader({
+      providers: [
+        { provider: "beam-shared", run: null, guestVcpus: 4, durationS: 900, segments: [], status: "completed", stopReason: null, first3MinOps: 2e8, last3MinOps: 2e8, retention: 1 },
+        { provider: "archil", run: null, guestVcpus: 4, durationS: 900, segments: [], status: "completed", stopReason: null, first3MinOps: 1.04e8, last3MinOps: 104_100_000, retention: 1 },
+        { provider: "tenki", run: null, guestVcpus: 4, durationS: 900, segments: [], status: "completed", stopReason: null, first3MinOps: 1.04e8, last3MinOps: 103_800_000, retention: 1 },
+        { provider: "e2b", run: null, guestVcpus: 4, durationS: 900, segments: [], status: "completed", stopReason: null, first3MinOps: 8e7, last3MinOps: 80_000_000, retention: 1 },
+      ],
+    });
+    assert.deepEqual(steady, { provider: "archil", tied: ["tenki"], value: "104M" });
+    assert.equal(sustainedLeader({ providers: [] }), null);
     // On the published data Superserve and Instabox both print 82s for fix and test on Same machine,
     // behind Tesser's 63s and Archil's 67s: the tile crowns Tesser alone, and the two behind them still tie.
     const timed = taskTimes(tracks["same-spec"], "fix-and-test").timed.map((t) => ({ provider: t.provider, seconds: t.medianWallS }));
@@ -1041,15 +1063,16 @@ describe("page", () => {
     assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser")), { provider: "archil", tied: [], value: "67s" });
     assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser" && t.provider !== "archil")), { provider: "superserve", tied: ["instabox"], value: "82s" });
     const html = renderToStaticMarkup(<StatStrip track={tracks["same-spec"]} />);
-    const fix = html.slice(html.indexOf("Fastest fix and test"), html.indexOf("Fastest build"));
+    const fix = html.slice(html.indexOf("Real coding task"), html.indexOf("Cheapest task"));
     assert.match(fix, /63s/);
     assert.match(fix, />Tesser</);
     assert.doesNotMatch(fix, /Tied with/);
-    // Tesser has no 4 vCPU, 8 GiB size, so its lead on this track names the machine it measured.
+    // Tesser and boxd have no 4 vCPU, 8 GiB size, so their leads on Same machine name the machines they measured.
     assert.match(fix, /Machine differs: 4 vCPU, 15 GiB/);
-    const build = html.slice(html.indexOf("Fastest build"), html.indexOf("Cheapest fix and test"));
-    assert.match(build, />Tesser</);
-    assert.match(build, /Machine differs: 4 vCPU, 15 GiB/);
+    const pause = html.slice(html.indexOf("Pause + resume"), html.indexOf("Save snapshot"));
+    assert.match(pause, /0\.16s/);
+    assert.match(pause, />boxd</);
+    assert.match(pause, /Machine differs: 4 vCPU, 16 GiB/);
     assert.equal(html.match(/Machine differs/g)?.length, 2);
     assert.doesNotMatch(renderToStaticMarkup(<StatStrip track={tracks.default} />), /Machine differs/);
   });
@@ -1057,7 +1080,7 @@ describe("page", () => {
   test("the published winners all run on dedicated CPU, so no tile shows a CPU caveat, and the metered cheapest has none", () => {
     const html = renderToStaticMarkup(<StatStrip track={tracks["same-spec"]} />);
     const tiles = html.split("<li").slice(1);
-    assert.equal(tiles.length, 5);
+    assert.equal(tiles.length, 6);
     for (const id of ["beam-shared", "beam-spot", "microsandbox-shared"] as const) {
       const caveat = cpuCaveat(id);
       assert.ok(caveat, `${id} has a CPU caveat`);
@@ -1066,8 +1089,8 @@ describe("page", () => {
         assert.ok(!t.replace(/<[^>]+>/g, "").includes(caveat.short), t);
       }
     }
-    const cheapest = tiles.filter((t) => t.includes("Cheapest"));
-    assert.equal(cheapest.length, 2);
+    const cheapest = tiles.filter((t) => t.includes("Cheapest task"));
+    assert.equal(cheapest.length, 1);
     for (const t of cheapest) {
       assert.match(t, />Instabox</);
       assert.doesNotMatch(t, /Burstable/);

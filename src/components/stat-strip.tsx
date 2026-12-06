@@ -5,18 +5,27 @@ import { ProviderLogo } from "@/components/provider-logo";
 import { ProviderName } from "@/components/provider-name";
 import { realTasksSection, taskTimes } from "@/components/real-tasks";
 import { taskCostSection } from "@/components/realistic";
-import type { Track } from "@/lib/data";
+import { sustainedCpuSection } from "@/components/sustained-cpu";
+import { tracks } from "@/lib/data";
+import type { Track, TrackId } from "@/lib/data";
 import { formatShort } from "@/lib/format";
 import { measuredText } from "@/lib/notes";
+import { pauses } from "@/lib/pause";
 import { cpuCaveat, isExtraTier, providerColor } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
-import { perThousand, pickFor, profileInfo, runTrackOf } from "@/lib/realistic";
+import { headlineRows, perThousand, pickFor, runTrackOf } from "@/lib/realistic";
 import type { ProfileId } from "@/lib/realistic";
 import { realistic } from "@/lib/realistic-data";
+import { sustainedRanked } from "@/lib/sustained-cpu";
+import type { SustainedCpuData } from "@/lib/sustained-cpu";
+import { sustainedCpu } from "@/lib/sustained-cpu-data";
+import { linkedTrack } from "@/lib/tracks";
 
 interface Stat {
   label: string;
   value: string;
+  /** Optional unit shown beside the value at a smaller size so wide rates fit one line (e.g. "ops/s"). */
+  unit?: string;
   provider: ProviderId;
   /** Providers whose result prints the same as the leader's, so the tile names them too instead of crowning one. */
   tied: readonly ProviderId[];
@@ -24,10 +33,16 @@ interface Stat {
   caption?: string;
   section: string;
   tab: string;
+  /** The track the tile's chart lives on; a tile from another track links there instead of jumping in-place. */
+  from: TrackId;
 }
 
 /** Seconds as a tile prints them: "82s". */
 const tileSeconds = (s: number) => `${formatShort(s, "s")}s`;
+
+/** Steady-state ops/s as a tile prints the number: "104M", "84.7M". */
+const compactOps = new Intl.NumberFormat("en-US", { notation: "compact", maximumSignificantDigits: 3 });
+const tileOps = (v: number) => compactOps.format(v);
 
 /**
  * The fastest of some times and every provider that prints the same, fastest
@@ -42,15 +57,51 @@ export function leaders(times: readonly { provider: ProviderId; seconds: number 
   return { provider: best.provider, tied: rest.flatMap((t) => (tileSeconds(t.seconds) === value ? [t.provider] : [])), value };
 }
 
+/**
+ * The highest steady-state CPU rate in minutes 12–15 and every provider that
+ * prints the same, highest first. Ranks only the tier a new account gets.
+ */
+export function sustainedLeader(data: Pick<SustainedCpuData, "providers">): { provider: ProviderId; tied: ProviderId[]; value: string } | null {
+  const [best, ...rest] = sustainedRanked(data).ranked.filter((p) => !isExtraTier(p.provider));
+  if (!best) return null;
+  const value = tileOps(best.last3MinOps);
+  return { provider: best.provider, tied: rest.flatMap((p) => (tileOps(p.last3MinOps) === value ? [p.provider] : [])), value };
+}
+
 /** The provider with the lowest median for a metric, with any that print the same, or null when nobody has one. */
 const fastest = (track: Track, id: string) => leaders(track.metric(id).values.flatMap((v) => (v.p50 === null ? [] : [{ provider: v.provider, seconds: v.p50 }])));
+
+/**
+ * Pause + resume totals from pause.ts, matching the Pause + resume chart:
+ * standby-only providers (no pause call) and stop/start restarts are never ranked as a pause.
+ */
+function fastestPauseResume(track: Track) {
+  return leaders(
+    pauses(track).flatMap(({ p, r }) => {
+      switch (r.kind) {
+        case "split":
+          return [{ provider: p.id, seconds: r.pause + r.resume }];
+        case "total":
+          return [{ provider: p.id, seconds: r.total }];
+        case "standby":
+        case "restart":
+        case "none":
+          return [];
+        default: {
+          const _exhaustive: never = r;
+          return _exhaustive;
+        }
+      }
+    }),
+  );
+}
 
 const runs = `${realistic.coverage.headline.attempts} runs`;
 
 /** The provider that finished a real task fastest, by median time from create to confirmed delete, with any that print the same. */
-function fastestTask(track: Track, profile: ProfileId): Omit<Stat, "section" | "tab"> | null {
+function fastestTask(track: Track, profile: ProfileId, label: string): Omit<Stat, "section" | "tab" | "from"> | null {
   const lead = leaders(taskTimes(track, profile).timed.map((t) => ({ provider: t.provider, seconds: t.medianWallS })));
-  return lead ? { label: `Fastest ${profileInfo[profile].label.toLowerCase()}`, ...lead, caption: runs } : null;
+  return lead ? { label, ...lead, caption: runs } : null;
 }
 
 /**
@@ -58,11 +109,18 @@ function fastestTask(track: Track, profile: ProfileId): Omit<Stat, "section" | "
  * Same machine only a provider that measured 4 vCPU and 8 GB counts. Nothing
  * when none finished enough runs.
  */
-function costTile(track: Track, profile: ProfileId): Omit<Stat, "section" | "tab"> | null {
-  const p = pickFor(realistic, runTrackOf[track.id], profile);
+function costTile(track: Track, profile: ProfileId): Omit<Stat, "section" | "tab" | "from"> | null {
+  const runTrack = runTrackOf[track.id];
+  const p = pickFor(realistic, runTrack, profile);
   switch (p.kind) {
-    case "picked":
-      return { label: `Cheapest ${profileInfo[profile].label.toLowerCase()}, per 1,000`, provider: p.pick.provider, tied: [], value: perThousand(p.pick.cost.usdPerCompleted), caption: runs };
+    case "picked": {
+      const value = perThousand(p.pick.cost.usdPerCompleted);
+      const counted = new Set(p.counted);
+      const tied = headlineRows(realistic, runTrack, profile)
+        .costed.filter((r) => r.provider !== p.pick.provider && counted.has(r.provider) && perThousand(r.cost.usdPerCompleted) === value)
+        .map((r) => r.provider);
+      return { label: "Cheapest task", provider: p.pick.provider, tied, value, caption: `Per 1,000 · ${runs}` };
+    }
     case "none":
     case "empty":
       return null;
@@ -73,18 +131,40 @@ function costTile(track: Track, profile: ProfileId): Omit<Stat, "section" | "tab
   }
 }
 
-/** The real tasks lead, time then cost, then the wait before an agent can do anything. */
+/** Sustained CPU over 15 minutes ran only on Same machine; Default shows that leader and links to Same machine's chart. */
+function sustainedTile(track: Track): Omit<Stat, "section" | "tab" | "from"> | null {
+  const lead = sustainedLeader(sustainedCpu);
+  return lead
+    ? {
+        label: "Sustained CPU",
+        ...lead,
+        unit: "ops/s",
+        caption: track.id === "same-spec" ? "15-min steady" : "15-min steady · 4 vCPU",
+      }
+    : null;
+}
+
+/** Six distinct workload dimensions: start-up, real task speed, real task cost, pause + resume, snapshot save, sustained CPU. */
 function stats(track: Track): Stat[] {
-  const tile = (stat: Omit<Stat, "section" | "tab"> | null, section: string, tab: string): Stat[] => (stat ? [{ ...stat, section, tab }] : []);
+  const tile = (stat: Omit<Stat, "section" | "tab" | "from"> | null, section: string, tab: string, from: TrackId = track.id): Stat[] =>
+    stat ? [{ ...stat, section, tab, from }] : [];
   const cold = fastest(track, "cold");
+  const pauseResume = fastestPauseResume(track);
+  const snapshot = fastest(track, "snapshot");
   return [
-    ...tile(fastestTask(track, "fix-and-test"), realTasksSection, "fix-and-test"),
-    ...tile(fastestTask(track, "build"), realTasksSection, "build"),
+    ...tile(cold ? { label: "Cold start", ...cold } : null, "startup", "cold"),
+    ...tile(fastestTask(track, "fix-and-test", "Real coding task"), realTasksSection, "fix-and-test"),
     ...tile(costTile(track, "fix-and-test"), taskCostSection, "fix-and-test"),
-    ...tile(costTile(track, "build"), taskCostSection, "build"),
-    ...tile(cold ? { label: "Fastest cold start", ...cold } : null, "startup", "cold"),
+    ...tile(pauseResume ? { label: "Pause + resume", ...pauseResume } : null, "state", "pause-resume"),
+    ...tile(snapshot ? { label: "Save snapshot", ...snapshot } : null, "state", "snapshot"),
+    ...tile(sustainedTile(track), sustainedCpuSection, "steady", "same-spec"),
   ];
 }
+
+const tileClass = "surface surface-link group focus-ring flex h-full flex-col px-m py-s";
+
+/** Cross-track chart URL, matching use-cases.ts (`chartHref`): the landing track needs no query. */
+const crossTrackHref = (s: Pick<Stat, "from" | "section" | "tab">) => `/${s.from === linkedTrack ? `?track=${s.from}` : ""}#${s.section}/${s.tab}`;
 
 /**
  * The winners row under the title, one cell per headline result. Each cell
@@ -97,19 +177,22 @@ export function StatStrip({ track }: { track: Track }) {
   const cells = stats(track);
   if (cells.length === 0) return null;
   return (
-    <ul className="grid grid-cols-2 gap-s lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-s md:grid-cols-3 lg:grid-cols-6">
       {cells.map((s) => {
         const caveat = cpuCaveat(s.provider);
-        const p = track.providers.find((x) => x.id === s.provider);
-        const differs = track.id === "same-spec" && p && !p.equalSpec ? measuredText(p) : null;
-        return (
-        <li key={s.label} className="last:odd:col-span-2 lg:last:odd:col-span-1">
-          <JumpLink section={s.section} tab={s.tab} className="surface surface-link group focus-ring flex h-full flex-col px-m py-s">
+        const source = s.from === track.id ? track : tracks[s.from];
+        const p = source.providers.find((x) => x.id === s.provider);
+        const differs = s.from === "same-spec" && p && !p.equalSpec ? measuredText(p) : null;
+        const body = (
+          <>
             <span className="flex items-start justify-between gap-xs text-s text-neutral-7">
               {s.label}
               <ArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0 group-hover:text-neutral-10" />
             </span>
-            <span className="mt-xs font-mono text-l tabular-nums sm:text-xl">{s.value}</span>
+            <span className="mt-xs whitespace-nowrap font-mono text-l tabular-nums xl:text-xl">
+              {s.value}
+              {s.unit ? <span className="text-xs font-normal text-neutral-7 xl:text-s"> {s.unit}</span> : null}
+            </span>
             <span className="mt-xs flex min-w-0 items-center gap-xs text-s font-medium" style={{ color: providerColor(s.provider) }}>
               {/* Below 360 px a tile is too narrow for the logo and a long name such as Superserve. */}
               <span className="hidden shrink-0 min-[360px]:flex">
@@ -148,8 +231,20 @@ export function StatStrip({ track }: { track: Track }) {
             {differs !== null ? <span className="mt-xxs text-xs text-pretty text-neutral-8">Machine differs: {differs}</span> : null}
             {/* The qualifier sits on the tile's last line, so captions line up across the row. */}
             {s.caption ? <span className="mt-auto pt-xs text-xs text-pretty text-neutral-7">{s.caption}</span> : null}
-          </JumpLink>
-        </li>
+          </>
+        );
+        return (
+          <li key={s.label} className="min-w-0 last:odd:col-span-2 md:last:odd:col-span-1">
+            {s.from === track.id ? (
+              <JumpLink section={s.section} tab={s.tab} className={tileClass}>
+                {body}
+              </JumpLink>
+            ) : (
+              <a href={crossTrackHref(s)} className={tileClass}>
+                {body}
+              </a>
+            )}
+          </li>
         );
       })}
     </ul>
