@@ -19,8 +19,10 @@ import { ExpandedBenchmarks, expandedSection } from "@/components/expanded-bench
 import { FairnessSection, IsolationTable, fairnessSection } from "@/components/fairness";
 import { StressSection, stressSection } from "@/components/stress";
 import { SustainedCpuSection, sustainedCpuSection } from "@/components/sustained-cpu";
+import { Burst1000Chart, Burst100Chart } from "@/components/wave2-bursts";
 import { hasSustainedCpu } from "@/lib/sustained-cpu";
 import { sustainedCpu } from "@/lib/sustained-cpu-data";
+import { wave2 } from "@/lib/wave2-data";
 import { hasFairness, newScenarioCoverageText } from "@/lib/fairness";
 import { fairness } from "@/lib/fairness-data";
 import { hasExpanded } from "@/lib/expanded";
@@ -700,10 +702,10 @@ export default function Page() {
         <Section
           id={realTasksSection}
           title="Real tasks"
-          lede="Two real coding jobs, each in a fresh sandbox from create to confirmed delete: a Vue bug fixed and its tests run, and a Jitsi Meet production build. Time to finish, so CPU, disk and network all count."
+          lede="Real coding workflows in a fresh sandbox: fixing and testing Vue, building Jitsi Meet, pushing local edits for TypeScript checks, driving headless Chrome with Playwright, and running parallel Postgres and Redis integration tests."
         >
           <p role="note" className="-mt-xs mb-l max-w-[72ch] text-s text-pretty text-neutral-7">
-            {realistic.coverage.headline.attempts} runs per provider. What each task costs is under Cost.
+            {realistic.coverage.headline.attempts} runs per provider for Fix and test and Build (2 runs for the newer workflow tabs). What Fix and test and Build cost is under Cost.
           </p>
           <PerTrack>{(track) => <RealTasks track={track} />}</PerTrack>
           <div id={realtaskBurstSection} className="mt-l scroll-mt-24">
@@ -807,7 +809,7 @@ export default function Page() {
         <Section
           id="scale"
           title="Bursts"
-          lede="10 or 25 sandboxes started at once, as an agent fanning out would, timed until the last one runs a command."
+          lede="10, 25, 100 or 1,000 sandboxes started at once, as an agent fanning out would, timed until the wave finishes and verified alive."
         >
           <PerTrack>
             {(track) => [track.metric("burst-10"), track.metric("burst-25")].every((m) => m.values.length === 0) ? (
@@ -817,10 +819,14 @@ export default function Page() {
             ) : (
               <TabCard
                 label="Bursts" section="scale"
-                tabs={metricTabs(track, [
-                  { id: "burst-10", tab: "10 at once", what: "10 creates at once, until all 10 run a command", notes: mergeNotes(partialBursts(track, "burst-10"), notRunNotes(track, "burst-10")) },
-                  { id: "burst-25", tab: "25 at once", what: "25 creates at once, until all 25 run a command", notes: mergeNotes(partialBursts(track, "burst-25"), notRunNotes(track, "burst-25")), empty: "Our run was stopped before any provider finished three bursts of 25. Coming in the next update." },
-                ])}
+                tabs={[
+                  ...metricTabs(track, [
+                    { id: "burst-10", tab: "10 at once", what: "10 creates at once, until all 10 run a command", notes: mergeNotes(partialBursts(track, "burst-10"), notRunNotes(track, "burst-10")) },
+                    { id: "burst-25", tab: "25 at once", what: "25 creates at once, until all 25 run a command", notes: mergeNotes(partialBursts(track, "burst-25"), notRunNotes(track, "burst-25")), empty: "Our run was stopped before any provider finished three bursts of 25. Coming in the next update." },
+                  ]),
+                  { id: "burst-100", label: "100 at once", content: <Burst100Chart data={wave2} /> },
+                  { id: "burst-1000", label: "1,000 at once", content: <Burst1000Chart data={wave2} /> },
+                ]}
               />
             )}
           </PerTrack>

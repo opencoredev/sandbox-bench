@@ -102,6 +102,7 @@ const contentDates = {
   "/updates/luxor-rerun/": "2026-11-30",
   "/updates/tesser-added/": "2026-12-05",
   "/updates/agent37-vm-instance-type/": "2026-12-06",
+  "/updates/wave-2-scale-and-real-workflows/": "2026-12-06",
 } as const satisfies Record<SitePath, string>;
 
 /** Every published run window: both tracks' and the By location runs'. */

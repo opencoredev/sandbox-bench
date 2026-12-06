@@ -100,8 +100,9 @@ type Action = { kind: "trace"; trace: TraceKind } | { kind: "page"; href: Provid
 /** The provider whose page a column leads to: a CPU tier leads to its provider's page, which compares the tiers. */
 const pageId = (id: ProviderId) => (isExtraTier(id) ? providerBrand(id) : id);
 
-/** A tier row past a provider's first is hidden under "One per provider" (globals.css, components/tier-switch.tsx). */
-const tierAttrs = (column: Pick<Column, "provider">) => (isExtraTier(column.provider) ? { "data-tier-extra": "" } : {});
+/** A tier row past a provider's first is hidden under "One per provider" (globals.css, components/tier-switch.tsx), unless a chart opts in to showing every tier (e.g. when only an extra tier qualified). */
+const tierAttrs = (column: Pick<Column, "provider">, showAllTiers = false) =>
+  !showAllTiers && isExtraTier(column.provider) ? { "data-tier-extra": "" } : {};
 
 function actionOf(column: Column, still: boolean, linked: boolean): Action {
   if (!still && column.trace) return { kind: "trace", trace: column.trace };
@@ -182,15 +183,16 @@ const Card = ({ column, action, className, style }: { column: Column; action: Ac
  * second way in for the pointer only, so keyboards and screen readers meet the
  * link once; under a bar that opens a breakdown, it is the page's own link.
  */
-function ColumnLabel({ column, still, own, bar, tag }: { column: Column; still: boolean; own: boolean; bar: Action; tag: boolean }) {
+function ColumnLabel({ column, still, dense, own, bar, tag, showAllTiers }: { column: Column; still: boolean; dense: boolean; own: boolean; bar: Action; tag: boolean; showAllTiers: boolean }) {
   const page = providerPageOf(pageId(column.provider));
+  const markOnLogo = still || dense;
   const content = (
     <>
       {/* Each provider's mark over its name, as Artificial Analysis labels its columns. A compact chart has
           no room for 14 names side by side, so its names run diagonally down to the left from under the mark. */}
       <span className="col-logo">
         <ProviderLogo id={column.provider} size={still ? 16 : 14} />
-        {still ? <Mark column={column} /> : null}
+        {markOnLogo ? <Mark column={column} /> : null}
       </span>
       {still ? (
         <span className="col-name absolute top-6 right-1/2 origin-top-right -rotate-45 whitespace-nowrap">
@@ -201,14 +203,14 @@ function ColumnLabel({ column, still, own, bar, tag }: { column: Column; still: 
           <span className="col-name">
             <ProviderName id={column.provider} layout="centered" />
           </span>
-          <Mark column={column} />
+          {markOnLogo ? null : <Mark column={column} />}
         </>
       )}
     </>
   );
   const linkProps = bar.kind === "page" ? ({ "aria-hidden": true, tabIndex: -1 } as const) : { "aria-label": `Open ${providerName(pageId(column.provider))}'s page` };
   return (
-    <span {...tierAttrs(column)} className={`col-label ${own ? "font-bold text-neutral-10" : "text-neutral-8"} ${still ? "text-xxs" : "text-xs"}`}>
+    <span {...tierAttrs(column, showAllTiers)} className={`col-label ${own ? "font-bold text-neutral-10" : "text-neutral-8"} ${still || dense ? "text-xxs" : "text-xs"}`}>
       {page ? (
         <a
           href={page}
@@ -240,6 +242,7 @@ function Vertical({
   linked = false,
   highlight,
   tagNote,
+  showAllTiers = false,
 }: {
   columns: readonly Column[];
   max: number;
@@ -248,6 +251,7 @@ function Vertical({
   highlight?: ProviderId;
   /** Said under the chart in place of each column's tag (see Columns). */
   tagNote?: ReactNode;
+  showAllTiers?: boolean;
 }) {
   return (
     <>
@@ -268,7 +272,7 @@ function Vertical({
               aria-label={describe(column, bar, action)}
               {...target(column, action)}
               {...attrs}
-              {...tierAttrs(column)}
+              {...tierAttrs(column, showAllTiers)}
               className={`chart-col group col ${action.kind === "none" ? "" : "cursor-pointer"}`}
             >
               <span className={`col-value ${own ? "font-bold" : ""}`}>
@@ -302,7 +306,7 @@ function Vertical({
       </div>
       <div className={`flex pt-2.5 ${still ? "ml-8 h-[104px]" : ""}`}>
         {columns.map((column) => (
-          <ColumnLabel key={column.provider} column={column} still={still} own={emphasis(column, highlight).own} bar={actionOf(column, still, linked)} tag={tagNote === undefined} />
+          <ColumnLabel key={column.provider} column={column} still={still} dense={!still && columns.length >= 20} own={emphasis(column, highlight).own} bar={actionOf(column, still, linked)} tag={tagNote === undefined} showAllTiers={showAllTiers} />
         ))}
       </div>
       {tagNote}
@@ -316,7 +320,7 @@ function Vertical({
  * A row that opens a breakdown keeps its name inside the button; the panel
  * links to the provider's page.
  */
-function Horizontal({ columns, max, still = false, linked = false, highlight }: { columns: readonly Column[]; max: number; still?: boolean; linked?: boolean; highlight?: ProviderId }) {
+function Horizontal({ columns, max, still = false, linked = false, highlight, showAllTiers = false }: { columns: readonly Column[]; max: number; still?: boolean; linked?: boolean; highlight?: ProviderId; showAllTiers?: boolean }) {
   // Values sit in one right-aligned column wide enough for the longest label.
   const valueWidth = `${Math.max(...columns.map((c) => c.label.length), 3) + 0.5}ch`;
   return (
@@ -332,7 +336,7 @@ function Horizontal({ columns, max, still = false, linked = false, highlight }: 
             aria-label={describe(column, bar, action)}
             {...target(column, action)}
             {...attrs}
-            {...tierAttrs(column)}
+            {...tierAttrs(column, showAllTiers)}
             className={`chart-col group bar-row sm:min-h-[22px] ${still ? "min-h-6" : "min-h-8"}`}
           >
             <span aria-hidden className={`bar-name ${own ? "font-bold text-neutral-10" : "text-neutral-8"}`}>
@@ -395,6 +399,7 @@ export function Columns({
   highlight,
   max: fixedMax,
   tagNote,
+  showAllTiers = false,
 }: {
   columns: readonly Column[];
   label: string;
@@ -412,20 +417,22 @@ export function Columns({
    * tag beside its value. Unset, every chart draws as before.
    */
   tagNote?: ReactNode;
+  /** Render extra CPU tier rows unconditionally instead of gating behind "Every CPU tier". */
+  showAllTiers?: boolean;
 }) {
   // A chart with extra CPU tier rows draws twice, each on its own scale, so hidden tiers never flatten the default view.
-  if (columns.some((c) => isExtraTier(c.provider)))
+  if (!showAllTiers && columns.some((c) => isExtraTier(c.provider)))
     return (
       <>
         <div data-tier-view="one">
-          <Chart columns={columns.filter((c) => !isExtraTier(c.provider))} label={label} compact={compact} linked={linked} highlight={highlight} fixedMax={fixedMax} tagNote={tagNote} />
+          <Chart columns={columns.filter((c) => !isExtraTier(c.provider))} label={label} compact={compact} linked={linked} highlight={highlight} fixedMax={fixedMax} tagNote={tagNote} showAllTiers={false} />
         </div>
         <div data-tier-view="all">
-          <Chart columns={columns} label={label} compact={compact} linked={linked} highlight={highlight} fixedMax={fixedMax} tagNote={tagNote} />
+          <Chart columns={columns} label={label} compact={compact} linked={linked} highlight={highlight} fixedMax={fixedMax} tagNote={tagNote} showAllTiers={false} />
         </div>
       </>
     );
-  return <Chart columns={columns} label={label} compact={compact} linked={linked} highlight={highlight} fixedMax={fixedMax} tagNote={tagNote} />;
+  return <Chart columns={columns} label={label} compact={compact} linked={linked} highlight={highlight} fixedMax={fixedMax} tagNote={tagNote} showAllTiers={showAllTiers} />;
 }
 
 function Chart({
@@ -436,6 +443,7 @@ function Chart({
   highlight,
   fixedMax,
   tagNote,
+  showAllTiers,
 }: {
   columns: readonly Column[];
   label: string;
@@ -444,6 +452,7 @@ function Chart({
   highlight: ProviderId | undefined;
   fixedMax: number | undefined;
   tagNote: ReactNode | undefined;
+  showAllTiers: boolean;
 }) {
   const max = fixedMax ?? axisMax(columns);
   const cut = columns.some((c) => total(c) > max);
@@ -453,10 +462,10 @@ function Chart({
           566px gets bars: phones, the headline cards below 1280px, the Machines size charts.
           A compact chart's columns link to each provider's page and show their card on hover or focus. */}
       <div className="@min-[566px]:hidden">
-        <Horizontal columns={columns} max={max} still={compact} linked={linked} highlight={highlight} />
+        <Horizontal columns={columns} max={max} still={compact} linked={linked} highlight={highlight} showAllTiers={showAllTiers} />
       </div>
       <div className="hidden @min-[566px]:block">
-        <Vertical columns={columns} max={max} still={compact} linked={linked} highlight={highlight} tagNote={tagNote} />
+        <Vertical columns={columns} max={max} still={compact} linked={linked} highlight={highlight} tagNote={tagNote} showAllTiers={showAllTiers} />
       </div>
     </figure>
   );
