@@ -4,6 +4,7 @@ import { describe, test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { PauseChart, PausePart } from "@/components/pause-chart";
+import { StatStrip } from "@/components/stat-strip";
 import { agentData } from "@/lib/agent-data";
 import { parseProvider, trackIds, tracks } from "@/lib/data";
 import type { Metric, Track } from "@/lib/data";
@@ -55,6 +56,9 @@ describe("standby pause", () => {
       assert.ok(!bars(html).includes("Baseten"), "Baseten drawn as a pause");
       assert.match(html, /no pause call/);
     }
+    const html = renderToStaticMarkup(<StatStrip track={t} />);
+    const tile = html.slice(html.indexOf("Pause + resume"), html.indexOf("Save snapshot"));
+    assert.ok(!tile.includes("Baseten"), "Baseten never wins the Pause + resume hero tile");
   });
 
   test("is drawn on Resume, striped and marked, with what it measures", () => {
