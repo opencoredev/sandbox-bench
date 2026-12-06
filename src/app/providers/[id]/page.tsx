@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { Agent37VmSection } from "@/components/agent37-vm";
 import { Columns } from "@/components/columns";
 import type { Column } from "@/components/columns";
 import { TierTable, tieredWithData } from "@/components/cpu-tiers";
@@ -726,6 +727,13 @@ export default async function ProviderPage(props: Props) {
             {(t) => <Charts id={id} t={t} />}
           </ByTrack>
         </section>
+
+        {id === "agent37" ? (
+          <section aria-labelledby="vm-instance-type" className="pt-xxl">
+            <SectionTitle id="vm-instance-type">vm instance type</SectionTitle>
+            <Agent37VmSection />
+          </section>
+        ) : null}
 
         {isTiered(id) && tieredWithData(tracks["same-spec"]).includes(id) ? (
           <section aria-labelledby="tiers" className="pt-xxl">
