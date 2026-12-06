@@ -115,6 +115,16 @@
       "statusCode": 301
     },
     {
+      "source": "/methodology",
+      "destination": "/#method",
+      "statusCode": 301
+    },
+    {
+      "source": "/methodology/",
+      "destination": "/#method",
+      "statusCode": 301
+    },
+    {
       "source": "/compare",
       "destination": "/providers/",
       "permanent": true
