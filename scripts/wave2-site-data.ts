@@ -119,9 +119,9 @@ function burstNote(
     if (provider === "tesser") return "64 of 100 ready and survived; 36 failed setup or returned HTTP 503 overloaded, and 30 created boxes were left running after the wave and removed manually.";
     if (provider === "instabox") return "Account rate limit (HTTP 429) capped the burst at 50 of 100 live sandboxes; all 50 survived.";
     if (provider === "freestyle") return "Account concurrency limit (HTTP 429 LIMIT_EXCEEDED) capped the burst at 40 of 100 sandboxes; all 40 survived.";
-    if (provider === "beam") return "Account cap stopped creates at 30 of 100 sandboxes (70 provider errors); all 30 survived.";
+    if (provider === "beam") return "30 of 100 ready and survived; the other 70 creates returned unexpected provider errors (zero explicit quota refusals logged, suspected account cap).";
     if (provider === "maritime") return "Account concurrency limit (HTTP 429 concurrency_limit) capped the burst at 24 of 100 sandboxes (75 refusals, 1 timeout); all 24 survived.";
-    if (provider === "daytona") return "Account quota capped creates at 10 of 100 sandboxes (90 HTTP 400 errors); all 10 survived.";
+    if (provider === "daytona") return "10 of 100 ready and survived; the other 90 creates returned HTTP 400 from POST /sandbox (zero explicit quota refusals logged, suspected account quota).";
   }
   if (requested === 1000) {
     if (provider === "upstash") return "998 of 1,000 ready and survived (1 incomplete command output, 1 create timeout extending wave wall time to 180 s).";
@@ -324,7 +324,7 @@ function browserRowOf(raw: unknown): BrowserRow | null {
     let reason = "both attempts failed";
     if (id === "baseten") reason = "Chromium completed the actions, but 4 zombie Chromium processes outlived browser.close() because PID 1 does not reap zombies (unclean shutdown)";
     else if (id === "beam") reason = "every exec call failed with an unexpected error in our Beam adapter";
-    else if (id === "daytona") reason = "both sandbox creates returned HTTP 400 (transient concurrent quota hit while sibling suites ran; a later retry passed 1 of 1)";
+    else if (id === "daytona") reason = "both sandbox creates returned HTTP 400 (suspected concurrent limit while sibling suites ran; a later retry passed 1 of 1)";
     return { provider: id, status: "failed", completed: 0, attempts, reason };
   }
   const notes: string[] = [];
@@ -472,7 +472,7 @@ function main() {
 
   // Validate with the site's own boundary parser before writing.
   parseWave2(file);
-  writeFileSync(out, `${JSON.stringify(file, null, 2)}\n`);
+  writeFileSync(out, `${JSON.stringify(file)}\n`);
   process.stdout.write(
     `Wrote ${out}: burst100=${burst100.length}, burst1000=${burst1000.length}, worktree=${worktreeTypecheck.length}, browser=${browserPlaywright.length}, fullstack=${fullstackDb.length}\n`,
   );

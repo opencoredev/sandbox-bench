@@ -172,16 +172,16 @@ export function UpdateCharts({ charts }: { charts: Charts }) {
             <Burst1000Chart data={wave2} />
           </Card>
           <Card>
-            <Burst100Chart data={wave2} />
+            <Burst100Chart data={wave2} showAllTiers />
           </Card>
           <Card>
-            <WorktreeTypecheckChart data={wave2} />
+            <WorktreeTypecheckChart data={wave2} showAllTiers />
           </Card>
           <Card>
-            <BrowserPlaywrightChart data={wave2} />
+            <BrowserPlaywrightChart data={wave2} showAllTiers />
           </Card>
           <Card>
-            <FullstackDbChart data={wave2} />
+            <FullstackDbChart data={wave2} showAllTiers />
           </Card>
         </section>
       );

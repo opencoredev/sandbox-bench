@@ -137,11 +137,17 @@ describe("wave2 chart rendering", () => {
     const html1000 = renderToStaticMarkup(<Burst1000Chart data={wave2} />);
     const text1000 = textOf(html1000);
     assert.match(text1000, /1,000 sandboxes at once/);
+    assert.match(text1000, /up to 200 creates in flight at once/);
+    assert.match(text1000, /before the 3 s hold and survival check/);
     assert.match(text1000, /Superserve/);
     assert.match(text1000, /7\.2 s/);
     assert.match(text1000, /38 s/);
     assert.match(text1000, /Microsandbox/);
     assert.match(text1000, /Not run at 1,000:/);
+
+    assert.match(text100, /6 local Tesser adapter commits/);
+    assert.match(text100, /suspected account cap/);
+    assert.match(text100, /HTTP 400 from POST \/sandbox/);
   });
 
   test("Real tasks keeps Fix and test first and includes all three Wave-2 tabs with exact subtitles", () => {
@@ -159,10 +165,12 @@ describe("wave2 chart rendering", () => {
     assert.match(wtText, /From snapshot \(full tsc\)/);
     assert.match(wtText, /lost \/workspace/);
     assert.match(wtText, /curl/);
+    assert.match(wtText, /6 local Tesser adapter commits/);
 
     const chromeText = textOf(renderToStaticMarkup(<BrowserPlaywrightChart data={wave2} />));
     assert.match(chromeText, /Open real Chrome, click through an app, take screenshots &amp; PDF · Median seconds · Lower is better/);
     assert.match(chromeText, /zombie Chromium/);
+    assert.match(chromeText, /suspected concurrent limit/);
     assert.match(chromeText, /No result for/);
 
     const dbText = textOf(renderToStaticMarkup(<FullstackDbChart data={wave2} />));
@@ -171,16 +179,20 @@ describe("wave2 chart rendering", () => {
     assert.match(dbText, /4,491 tx\/s/);
   });
 
-  test("Wave-2 update entry is newest and its update page renders Wave-2 charts", () => {
+  test("Wave-2 update entry is newest and its update page shows all tiers without broken toggle copy", () => {
     const [latest] = updates;
     assert.equal(latest?.slug, "wave-2-scale-and-real-workflows");
     assert.equal(latest?.date, "2026-12-06");
     assert.equal(latest?.charts.kind, "wave2");
+    assert.match(latest?.body.join(" ") ?? "", /6 local Tesser adapter commits/);
+    assert.match(latest?.body.join(" ") ?? "", /up to 200 creates in flight at once/);
     const html = renderToStaticMarkup(<UpdateCharts charts={{ kind: "wave2" }} />);
     const text = textOf(html);
     assert.match(text, /1,000 sandboxes at once/);
     assert.match(text, /Push code &amp; typecheck/);
     assert.match(text, /Run Chrome \(Playwright\)/);
     assert.match(text, /App \+ database tests/);
+    assert.doesNotMatch(html, /data-tier-extra/);
+    assert.doesNotMatch(text, /toggle Every CPU tier below/);
   });
 });

@@ -809,7 +809,7 @@ export default function Page() {
         <Section
           id="scale"
           title="Bursts"
-          lede="10, 25, 100 or 1,000 sandboxes started at once, as an agent fanning out would, timed until the wave finishes and verified alive."
+          lede="10, 25, or 100 sandboxes started at once, plus a 1,000-sandbox wave (up to 200 creates in flight at once), timed until the wave settles and verified alive."
         >
           <PerTrack>
             {(track) => [track.metric("burst-10"), track.metric("burst-25")].every((m) => m.values.length === 0) ? (

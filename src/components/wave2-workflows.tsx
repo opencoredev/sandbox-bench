@@ -12,18 +12,18 @@ const sec = (ms: number) => ms / 1000;
 const secText = (ms: number) => formatValue(ms / 1000, "s");
 const runDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-function marksForNotes(rows: readonly { provider: ProviderId; note: string | null }[]) {
+function marksForNotes(rows: readonly { provider: ProviderId; note: string | null }[], includeExtra = false) {
   let next = 0;
   const marks = new Map<ProviderId, { mark: number; note: string }>();
   for (const r of rows) {
-    if (!r.note || isExtraTier(r.provider)) continue;
+    if (!r.note || (!includeExtra && isExtraTier(r.provider))) continue;
     marks.set(r.provider, { mark: ++next, note: sentence(r.note) });
   }
   return marks;
 }
 
 /** Push code & typecheck: warm incremental edit AND cold-from-snapshot stacked breakdown. */
-export function WorktreeTypecheckChart({ data }: { data: Wave2Data }) {
+export function WorktreeTypecheckChart({ data, showAllTiers = false }: { data: Wave2Data; showAllTiers?: boolean }) {
   const phaseB = rankWorktreePhaseB(data.worktreeTypecheck);
   const phaseA = rankWorktreePhaseA(data.worktreeTypecheck);
 
@@ -32,7 +32,7 @@ export function WorktreeTypecheckChart({ data }: { data: Wave2Data }) {
     ...phaseA.measured
       .filter((r) => !phaseB.measured.some((b) => b.provider === r.provider))
       .map((r) => ({ provider: r.provider, note: r.machineNote })),
-  ]);
+  ], showAllTiers);
 
   const columnsB: Column[] = phaseB.measured.map((r) => ({
     provider: r.provider,
@@ -89,7 +89,7 @@ export function WorktreeTypecheckChart({ data }: { data: Wave2Data }) {
           Incremental tsc
         </span>
       </div>
-      <Columns columns={columnsB} label="Push code and typecheck, warm edit: median seconds by provider" />
+      <Columns columns={columnsB} showAllTiers={showAllTiers} label="Push code and typecheck, warm edit: median seconds by provider" />
       <NotOnChart ids={phaseB.failed.map((f) => f.provider)} />
 
       <div className="mt-xl">
@@ -111,20 +111,20 @@ export function WorktreeTypecheckChart({ data }: { data: Wave2Data }) {
             Full tsc
           </span>
         </div>
-        <Columns columns={columnsA} label="Push code and typecheck, from snapshot: median seconds by provider" />
+        <Columns columns={columnsA} showAllTiers={showAllTiers} label="Push code and typecheck, from snapshot: median seconds by provider" />
         <NotOnChart ids={phaseA.failed.map((f) => f.provider)} />
-        <NotOnChart ids={phaseA.unsupported.filter((u) => !isExtraTier(u.provider)).map((u) => u.provider)} lead="No snapshot flow in this suite:" />
+        <NotOnChart ids={phaseA.unsupported.filter((u) => showAllTiers || !isExtraTier(u.provider)).map((u) => u.provider)} lead="No snapshot flow in this suite:" />
       </div>
 
       <Footnotes
         items={[
-          ...[...marks].map(([id, m]) => ({ mark: m.mark, about: id, text: <><Who id={id} />: {m.note}</> })),
+          ...[...marks].map(([id, m]) => ({ mark: m.mark, about: showAllTiers ? undefined : id, text: <><Who id={id} />: {m.note}</> })),
           ...phaseB.failed.map((f) => ({ text: <><Who id={f.provider} />: no result ({f.reason}).</> })),
           ...phaseA.unsupported
-            .filter((u) => !isExtraTier(u.provider))
+            .filter((u) => showAllTiers || !isExtraTier(u.provider))
             .map((u) => ({ text: <><Who id={u.provider} />: From snapshot not run ({u.reason}).</> })),
           { lead: "Work", text: "A 746-file TypeScript monorepo. Warm edit sends an incremental edit to a live sandbox and runs incremental tsc. From snapshot boots a fresh sandbox from a saved repo snapshot, syncs a dirty worktree diff, and runs a full tsc check. Every run verifies a per-attempt type-check witness." },
-          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}). Few runs, so read small gaps as noise.` },
+          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Few runs, so read small gaps as noise.` },
         ]}
       />
     </>
@@ -132,9 +132,9 @@ export function WorktreeTypecheckChart({ data }: { data: Wave2Data }) {
 }
 
 /** Run Chrome (Playwright): headless Chromium launch + 20 DOM, screenshot and PDF actions. */
-export function BrowserPlaywrightChart({ data }: { data: Wave2Data }) {
+export function BrowserPlaywrightChart({ data, showAllTiers = false }: { data: Wave2Data; showAllTiers?: boolean }) {
   const { completed, failed } = rankBrowser(data.browserPlaywright);
-  const marks = marksForNotes(completed.map((r) => ({ provider: r.provider, note: r.note })));
+  const marks = marksForNotes(completed.map((r) => ({ provider: r.provider, note: r.note })), showAllTiers);
   const columns: Column[] = completed.map((r) => ({
     provider: r.provider,
     label: formatShort(sec(r.totalWorkMs), "s"),
@@ -159,16 +159,16 @@ export function BrowserPlaywrightChart({ data }: { data: Wave2Data }) {
         sub="Open real Chrome, click through an app, take screenshots & PDF · Median seconds · Lower is better"
         meta="Same-machine track (4 vCPU, 8 GiB requested; boxd and Tesser ran 4 vCPU, 16 GiB)"
       />
-      <Columns columns={columns} label="Run Chrome with Playwright: median total browser work seconds by provider" />
+      <Columns columns={columns} showAllTiers={showAllTiers} label="Run Chrome with Playwright: median total browser work seconds by provider" />
       <NotOnChart ids={failed.map((f) => f.provider)} />
       <Footnotes
         items={[
-          ...[...marks].map(([id, m]) => ({ mark: m.mark, about: id, text: <><Who id={id} />: {m.note}</> })),
+          ...[...marks].map(([id, m]) => ({ mark: m.mark, about: showAllTiers ? undefined : id, text: <><Who id={id} />: {m.note}</> })),
           ...failed.map((f) => ({ text: <><Who id={f.provider} />: no result ({f.reason}).</> })),
           { lead: "Work", text: "A self-contained fixture app served on 127.0.0.1 inside the sandbox (500 rows, filter, pagination, modal, 3-step form, canvas chart, per-attempt watermark). Headless Chromium runs 20 Playwright actions including 3 full-page PNG screenshots and 1 PDF export, all verified on the host. No external network during the timed span." },
           { lead: "Setup", text: "None of the providers shipped a preinstalled Playwright with working Chromium, so each sandbox installed playwright-core 1.65.1 and Chromium before the timer started; setup time appears in the hover card." },
           { lead: "/dev/shm", text: "Each run started without --disable-dev-shm-usage so Chromium used /dev/shm. Zero /dev/shm crashes occurred across completed runs, including Upstash at 256 MB." },
-          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}). Fresh sandbox per attempt; all created sandboxes were confirmed deleted.` },
+          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Fresh sandbox per attempt; all created sandboxes were confirmed deleted.` },
         ]}
       />
     </>
@@ -176,9 +176,9 @@ export function BrowserPlaywrightChart({ data }: { data: Wave2Data }) {
 }
 
 /** App + database tests: native Postgres & Redis boot, 100k-row seed, and 50 parallel tests. */
-export function FullstackDbChart({ data }: { data: Wave2Data }) {
+export function FullstackDbChart({ data, showAllTiers = false }: { data: Wave2Data; showAllTiers?: boolean }) {
   const { completed, failed } = rankFullstackDb(data.fullstackDb);
-  const marks = marksForNotes(completed.map((r) => ({ provider: r.provider, note: r.note })));
+  const marks = marksForNotes(completed.map((r) => ({ provider: r.provider, note: r.note })), showAllTiers);
   const columns: Column[] = completed.map((r) => ({
     provider: r.provider,
     label: formatShort(sec(r.totalWorkMs), "s"),
@@ -204,15 +204,15 @@ export function FullstackDbChart({ data }: { data: Wave2Data }) {
         sub="Start Postgres & Redis, seed 100k rows, run 50 parallel tests · Median seconds · Lower is better"
         meta="Same-machine track (4 vCPU, 8 GiB requested; boxd and Tesser ran 4 vCPU, 16 GiB)"
       />
-      <Columns columns={columns} label="App and database tests: median seconds by provider" />
+      <Columns columns={columns} showAllTiers={showAllTiers} label="App and database tests: median seconds by provider" />
       <NotOnChart ids={failed.map((f) => f.provider)} />
       <Footnotes
         items={[
-          ...[...marks].map(([id, m]) => ({ mark: m.mark, about: id, text: <><Who id={id} />: {m.note}</> })),
+          ...[...marks].map(([id, m]) => ({ mark: m.mark, about: showAllTiers ? undefined : id, text: <><Who id={id} />: {m.note}</> })),
           ...failed.map((f) => ({ text: <><Who id={f.provider} />: no result ({f.reason}).</> })),
           { lead: "Work", text: "Starts native Postgres (fsync on, non-tmpfs data directory) and Redis inside the sandbox, seeds 100,000 rows, and runs 50 parallel integration tests (2,250 commits, 2,800 assertions). The bar is total work time (boot + seed + tests); hover or focus any bar for the phase breakdown and transaction throughput (tx/s)." },
           { lead: "Throughput", text: "Transaction throughput (tx/s) during the 50 parallel tests ranged from 1,020 tx/s (Buddy) to 4,491 tx/s (Tesser, 16 GiB) and 4,216 tx/s (Archil, 8 GiB)." },
-          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}). Few runs, so read small gaps as noise.` },
+          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Few runs, so read small gaps as noise.` },
         ]}
       />
     </>
