@@ -136,8 +136,8 @@ describe("wave2 chart rendering", () => {
 
     const html1000 = renderToStaticMarkup(<Burst1000Chart data={wave2} />);
     const text1000 = textOf(html1000);
-    assert.match(text1000, /1,000 sandboxes at once/);
-    assert.match(text1000, /up to 200 creates in flight at once/);
+    assert.match(text1000, /1,000-sandbox wave/);
+    assert.match(text1000, /Up to 1,000 slots queued with up to 200 creates in flight at once/);
     assert.match(text1000, /before the 3 s hold and survival check/);
     assert.match(text1000, /Superserve/);
     assert.match(text1000, /7\.2 s/);
@@ -188,7 +188,7 @@ describe("wave2 chart rendering", () => {
     assert.match(latest?.body.join(" ") ?? "", /up to 200 creates in flight at once/);
     const html = renderToStaticMarkup(<UpdateCharts charts={{ kind: "wave2" }} />);
     const text = textOf(html);
-    assert.match(text, /1,000 sandboxes at once/);
+    assert.match(text, /1,000-sandbox wave/);
     assert.match(text, /Push code &amp; typecheck/);
     assert.match(text, /Run Chrome \(Playwright\)/);
     assert.match(text, /App \+ database tests/);

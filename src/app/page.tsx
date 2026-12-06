@@ -825,7 +825,7 @@ export default function Page() {
                     { id: "burst-25", tab: "25 at once", what: "25 creates at once, until all 25 run a command", notes: mergeNotes(partialBursts(track, "burst-25"), notRunNotes(track, "burst-25")), empty: "Our run was stopped before any provider finished three bursts of 25. Coming in the next update." },
                   ]),
                   { id: "burst-100", label: "100 at once", content: <Burst100Chart data={wave2} /> },
-                  { id: "burst-1000", label: "1,000 at once", content: <Burst1000Chart data={wave2} /> },
+                  { id: "burst-1000", label: "1,000 wave", content: <Burst1000Chart data={wave2} /> },
                 ]}
               />
             )}

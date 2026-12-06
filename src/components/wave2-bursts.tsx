@@ -117,19 +117,19 @@ export function Burst1000Chart({ data }: { data: Wave2Data }) {
   return (
     <>
       <ChartHead
-        title="1,000 sandboxes at once"
-        sub="1,000-sandbox wave (up to 200 creates in flight at once) on each provider's default sandbox, held 3 s after the wave settles · Sandboxes survived of 1,000 · Tag: wave settle time or why it stopped · Higher is better"
+        title="1,000-sandbox wave"
+        sub="Up to 1,000 creates queued (up to 200 in flight at once) on each provider's default sandbox, held 3 s after the wave settles · Sandboxes survived of 1,000 · Tag: wave settle time or why it stopped · Higher is better"
       />
       <BurstLegend size={1000} />
-      <Columns columns={burstColumns(ran, marks)} max={1000} showAllTiers label="1,000 sandboxes at once: survived out of 1,000 by provider" />
+      <Columns columns={burstColumns(ran, marks)} max={1000} showAllTiers label="1,000-sandbox wave: survived out of 1,000 by provider" />
       <NotOnChart ids={[...skipped.map((s) => s.provider), ...data.burst1000NotRun.map((n) => n.provider)]} lead="Not run at 1,000:" />
       <Footnotes
         items={[
           ...[...marks].map(([id, m]) => ({ mark: m.mark, text: <><Who id={id} />: {m.note}</> })),
           ...skipped.map((s) => ({ text: <><Who id={s.provider} />: not run ({s.reason}).</> })),
           ...data.burst1000NotRun.map((n) => ({ text: <><Who id={n.provider} />: did not run 1,000 ({n.reason}).</> })),
-          { lead: "Work", text: "1,000 slots dispatched with up to 200 creates in flight at once (zero stagger). Each ready sandbox runs uname and stays live until the wave settles, then holds for 3 s before a survival check and teardown. Wave wall time measures until the wave settles, before the 3 s hold and survival check. Sorted by survived count, then fastest wave wall time." },
-          { lead: "Eligibility", text: "Only providers that reached at least 90 of 100 ready with zero quota refusals in 100 at once advanced to 1,000 at once. Microsandbox Shared qualified (100 of 100) while Microsandbox Standard did not (75 of 100), so Microsandbox Shared is shown directly here." },
+          { lead: "Work", text: "Up to 1,000 slots queued with up to 200 creates in flight at once (zero stagger), stopping early if the circuit breaker trips. Each ready sandbox runs uname and stays live until the wave settles, then holds for 3 s before a survival check and teardown. Wave wall time measures until the wave settles, before the 3 s hold and survival check. Sorted by survived count, then fastest wave wall time." },
+          { lead: "Eligibility", text: "Only providers that reached at least 90 of 100 ready with zero quota refusals in 100 at once advanced to the 1,000-sandbox wave. Microsandbox Shared qualified (100 of 100) while Microsandbox Standard did not (75 of 100), so Microsandbox Shared is shown directly here." },
           { lead: "Circuit breaker", text: "After 30 consecutive quota refusals the runner stops dispatching remaining slots so we don't hammer rate-limited APIs; skipped slots appear in the hover card." },
           { lead: "Run", text: `One wave per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}). Every created sandbox was confirmed destroyed after the wave.` },
         ]}

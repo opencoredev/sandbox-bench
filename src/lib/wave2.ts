@@ -2,7 +2,7 @@ import { isProviderId } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 
 /**
- * Wave-2 live benchmark suites: burst scale (100 and 1,000 at once), push code
+ * Wave-2 live benchmark suites: burst scale (100 at once and 1,000-sandbox wave), push code
  * and typecheck, headless Chrome (Playwright), and full-stack Postgres + Redis
  * integration tests.
  *
