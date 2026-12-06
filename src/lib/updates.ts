@@ -64,7 +64,7 @@ export const updates = [
     body: [
       "On Nov 30 (UTC) we ran Fix and test and Build 5 times each on Agent 37's vm instance type, a full virtual machine it sells beside its default type, at the same 4x8 size with a 6 GB disk, right after 5 more of each on the default type in the same session, on sandbox-sdk 82affc0. All 20 runs finished. Costs are Agent 37's own per-minute meter, not yet settled.",
       "Fix and test took 136 s on vm against 184 s on the default type, and Build 230 s against 321 s. Per 1,000 tasks, vm cost $1.54 against $0.77 for Fix and test and $2.16 against $1.24 for Build. A vm minute costs $0.000515 at this size against $0.000213, 2.4 times as much, and Agent 37 bills whole minutes: every vm Fix and test billed 3 minutes, against 3 or 4 on the default type, and every vm Build 4 or 5, against 5 to 7.",
-      "These runs aren't ranked. Agent 37's ranks and figures everywhere else still come from its published default-type run, 213 s and $0.94 for Fix and test and 330 s and $1.41 for Build; the default rerun differs from them by run-to-run spread on shared CPU. The full comparison is on Agent 37's page, under vm instance type.",
+      "These runs aren't ranked. Agent 37's ranks and figures everywhere else still come from its published default-type run, 213 s and $0.94 for Fix and test and 330 s and $1.41 for Build. The unranked default rerun gives vm a comparison from the same session. The full comparison is on Agent 37's page, under vm instance type.",
     ],
     charts: { kind: "provider", provider: "agent37" },
     home: { section: "real-tasks", tab: "fix-and-test", label: "Real tasks" },
