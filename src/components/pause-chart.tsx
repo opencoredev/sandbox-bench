@@ -28,8 +28,8 @@ const list = (ps: readonly { id: ProviderId }[]) =>
  * pause, or absent. See pause.ts.
  */
 function classify(track: Track) {
-  // A CPU tier past a provider's first skips pause by design (lib/providers.ts), so it is neither timed nor missing here.
-  const all = pauses(track).filter(({ p }) => !isExtraTier(p.id));
+  // A CPU tier past a provider's first is drawn when it ran pause (Agent 37 VM), and skipped when it did not so it never reads as "no pause support".
+  const all = pauses(track).filter(({ p, r }) => !isExtraTier(p.id) || r.kind === "split" || r.kind === "total" || r.kind === "standby");
   return {
     split: all.flatMap(({ p, r }) => (r.kind === "split" ? [{ p, split: r }] : [])),
     whole: all.flatMap(({ p, r }) => (r.kind === "total" ? [{ p, total: r.total }] : [])),

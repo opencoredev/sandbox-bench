@@ -90,4 +90,16 @@ describe("published data", () => {
         assert.match(r.status, /first command after standby took/);
       }
   });
+
+  test("extra CPU tiers with measured pause data (Agent 37 VM) render on all three pause charts while tiers without pause stay excluded", () => {
+    for (const html of [
+      renderToStaticMarkup(<PauseChart track={base} />),
+      renderToStaticMarkup(<PausePart track={base} part="pause" />),
+      renderToStaticMarkup(<PausePart track={base} part="resume" />),
+    ]) {
+      assert.ok(bars(html).includes("Agent 37 VM"), "Agent 37 VM drawn under Every CPU tier");
+      assert.ok(!html.includes("Beam Shared"), "Beam Shared skipped pause and stays out");
+      assert.ok(!html.includes("Microsandbox Shared"), "Microsandbox Shared skipped pause and stays out");
+    }
+  });
 });
