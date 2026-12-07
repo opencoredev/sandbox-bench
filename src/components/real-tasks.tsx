@@ -2,6 +2,7 @@ import { Columns } from "@/components/columns";
 import type { Column } from "@/components/columns";
 import { ChartHead, CompactNotes, Footnotes, NotOnChart, Who, sentence } from "@/components/metric-chart";
 import { TabCard } from "@/components/tabs";
+import { BrowserPlaywrightChart, FullstackDbChart, WorktreeTypecheckChart } from "@/components/wave2-workflows";
 import type { Track } from "@/lib/data";
 import { formatShort } from "@/lib/format";
 import { allocationNotes } from "@/lib/notes";
@@ -10,6 +11,7 @@ import type { ProviderId } from "@/lib/providers";
 import { completedText, noCostReason, profileFootprintNote, profileIds, profileInfo, profileWhat, runTrackOf, runNotes, wallText } from "@/lib/realistic";
 import type { ProfileId, RealisticRow } from "@/lib/realistic";
 import { realistic } from "@/lib/realistic-data";
+import { wave2 } from "@/lib/wave2-data";
 
 /** The section id, shared with the nav and the headline cards that link here. */
 export const realTasksSection = "real-tasks";
@@ -87,13 +89,18 @@ function TaskTime({ track, profile }: { track: Track; profile: ProfileId }) {
   );
 }
 
-/** One card per track, a tab per workload. */
+/** One card per track, a tab per workload (Fix and test stays default first). */
 export function RealTasks({ track }: { track: Track }) {
   return (
     <TabCard
       label="Real tasks"
       section={realTasksSection}
-      tabs={profileIds.map((profile) => ({ id: profile, label: profileInfo[profile].label, content: <TaskTime track={track} profile={profile} /> }))}
+      tabs={[
+        ...profileIds.map((profile) => ({ id: profile, label: profileInfo[profile].label, content: <TaskTime track={track} profile={profile} /> })),
+        { id: "worktree-typecheck", label: "Push code & typecheck", content: <WorktreeTypecheckChart data={wave2} /> },
+        { id: "browser-playwright", label: "Run Chrome (Playwright)", content: <BrowserPlaywrightChart data={wave2} /> },
+        { id: "fullstack-db", label: "App + database tests", content: <FullstackDbChart data={wave2} /> },
+      ]}
     />
   );
 }

@@ -5,6 +5,9 @@ import { MetricChart } from "@/components/metric-chart";
 import { RealTaskHeadline, taskTimes } from "@/components/real-tasks";
 import { FairnessSection, IsolationTable } from "@/components/fairness";
 import { RealtaskBurstChart } from "@/components/realtask-burst";
+import { Card } from "@/components/tabs";
+import { Burst1000Chart, Burst100Chart } from "@/components/wave2-bursts";
+import { BrowserPlaywrightChart, FullstackDbChart, WorktreeTypecheckChart } from "@/components/wave2-workflows";
 import { ordinal, SectionTitle } from "@/components/seo/page-parts";
 import { trackIds, trackInfo, tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
@@ -18,6 +21,7 @@ import { realtaskBurst } from "@/lib/realtask-burst-data";
 import { fairness } from "@/lib/fairness-data";
 import { providerTrack } from "@/lib/seo/provider";
 import type { UpdateCharts as Charts } from "@/lib/updates";
+import { wave2 } from "@/lib/wave2-data";
 
 /** The charts an update page shows: the home page's compact headline charts, every one in view at once. */
 
@@ -159,6 +163,26 @@ export function UpdateCharts({ charts }: { charts: Charts }) {
           <div className="surface p-m sm:p-l">
             <IsolationTable data={fairness} />
           </div>
+        </section>
+      );
+    case "wave2":
+      return (
+        <section className="flex flex-col gap-m pt-xxl">
+          <Card>
+            <Burst1000Chart data={wave2} />
+          </Card>
+          <Card>
+            <Burst100Chart data={wave2} showAllTiers />
+          </Card>
+          <Card>
+            <WorktreeTypecheckChart data={wave2} showAllTiers />
+          </Card>
+          <Card>
+            <BrowserPlaywrightChart data={wave2} showAllTiers />
+          </Card>
+          <Card>
+            <FullstackDbChart data={wave2} showAllTiers />
+          </Card>
         </section>
       );
     default: {

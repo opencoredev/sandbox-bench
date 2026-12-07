@@ -75,8 +75,8 @@ const rawProvider = (track: TrackId): { kernel: string; fingerprints: number; ne
 };
 
 describe("Tesser's update", () => {
-  test("is the newest post, dated the day its runs finished", () => {
-    assert.equal(updates[0]?.slug, "tesser-added");
+  test("is published and dated the day its runs finished", () => {
+    assert.ok(updates.some((u) => u.slug === "tesser-added"));
     assert.equal(post().date, "2026-12-03");
     for (const p of [post().text, post().body]) assert.doesNotMatch(p, /[—–]/);
   });
