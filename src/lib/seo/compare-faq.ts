@@ -2,9 +2,11 @@ import { trackInfo } from "@/lib/data";
 import { formatCount, formatPercent, ordinal } from "@/lib/format";
 import { providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
+import { replacedSentence } from "@/lib/replaced-runs";
 import { compareResults, costKindsDiffer, costLowerBound, rowOf } from "@/lib/seo/compare";
 import type { CompareTrack } from "@/lib/seo/compare";
-import { pauseText, realTaskTime, taskCostText } from "@/lib/seo/provider";
+import { costCalculatorData } from "@/lib/seo/cost-calculator";
+import { failureDetail, pauseText, realTaskTime } from "@/lib/seo/provider";
 import type { Faq, ProviderTrack } from "@/lib/seo/provider";
 
 /**
@@ -17,6 +19,7 @@ import type { Faq, ProviderTrack } from "@/lib/seo/provider";
 type Pair = { a: ProviderId; b: ProviderId };
 
 const sentence = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
+const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** "E2B is ahead on 9 of the 22 tests both finished, Daytona on 10, and 3 are tied within their 95% intervals". */
 export function tallyText({ a, b }: Pair, t: CompareTrack) {
@@ -69,16 +72,32 @@ function quickCostText({ a, b }: Pair, t: CompareTrack) {
   const base = `1,000 quick tasks (create, 100 tool calls, delete) cost ${side(a, x)} and ${side(b, y)}`;
   if (costLowerBound(x, y)) return `${base}; a cost marked "at least" is a lower bound, so the two aren't directly comparable`;
   if (costKindsDiffer(x, y) && x.cost.kind === "priced" && y.cost.kind === "priced")
-    return `${base}; ${providerName(a)}'s cost is ${x.cost.label.toLowerCase()} and ${providerName(b)}'s is ${y.cost.label.toLowerCase()}, two different kinds of figure`;
+    return `${base}, two different kinds of figure`;
   return base;
 }
 
-function costAnswer(pair: Pair, tracks: readonly CompareTrack[]) {
-  const { a, b } = pair;
-  return perTrack(pair, tracks, (t) => {
-    const task = `for ${providerName(a)}, ${taskCostText(t.sides.a, a)}; for ${providerName(b)}, ${taskCostText(t.sides.b, b, "a fix and test task")}`;
-    return `${task}; ${quickCostText(pair, t)}`;
+/**
+ * The fix and test task's cost per 1,000 on both sides, from the same published
+ * rows as the cost calculator: each with its kind and billing status, any part
+ * that is an estimate, and whether the cheapest pick counts it.
+ */
+function taskCostText({ a, b }: Pair, t: CompareTrack) {
+  const rows = costCalculatorData().cases.find((c) => c.track === t.id && c.workload === "fix-and-test")?.rows ?? [];
+  const sides = ([a, b] as const).map((id) => ({ id, name: providerName(id), row: rows.find((r) => r.id === id) ?? null }));
+  const priced = sides.flatMap(({ name, row }) => (row !== null && row.per1000Text !== null && row.kind !== null ? [{ name, row, text: row.per1000Text, kind: row.kind }] : []));
+  const lead = priced.length ? [`a fix and test task (an agent fixes a real Vue bug and runs its tests) costs ${priced.map((p) => `${p.text} per 1,000 completed on ${p.name}`).join(" and ")}`] : [];
+  const status = priced.map(({ name, row, kind }) => {
+    const counted = row.counted ? "" : `, and the cheapest pick doesn't count it (${row.whyNotCounted.join("; ")})`;
+    return [`${name}'s figure is ${row.status ?? kind.toLowerCase()}${counted}`, ...row.notes.map(clause)];
   });
+  const unpriced = sides.flatMap(({ name, row }) => (row !== null && row.per1000Text !== null ? [] : [`${name} has no fix and test cost (${row?.noCost ?? "not in the realistic pilot"})`]));
+  const [x, y] = priced;
+  const kinds = x && y && x.kind !== y.kind ? [`${x.kind} and ${y.kind.toLowerCase()} are two different kinds of figure`] : [];
+  return [...lead, ...status.flat(), ...unpriced, ...kinds].map(sentence).join(" ");
+}
+
+function costAnswer(pair: Pair, tracks: readonly CompareTrack[]) {
+  return perTrack(pair, tracks, (t) => `${taskCostText(pair, t)} ${capitalise(quickCostText(pair, t))}`);
 }
 
 function pauseAnswer(pair: Pair, tracks: readonly CompareTrack[]) {
@@ -90,14 +109,19 @@ function pauseAnswer(pair: Pair, tracks: readonly CompareTrack[]) {
   return perTrack(pair, tracks, (t) => `${side(pair.a, t.sides.a)}; ${side(pair.b, t.sides.b)}`);
 }
 
+/** One side's success rate and failures in the provider page's words, with any replaced run named beside it so 100% never reads as nothing failed. */
+function reliabilityText(id: ProviderId, s: ProviderTrack) {
+  const rel = s.reliability;
+  if (rel.successRate === null || rel.attempts === 0) return sentence(`${providerName(id)} has no recorded attempts`);
+  const replaced = replacedSentence(id, s.id);
+  const scope = replaced ? " in the published runs" : "";
+  const counts = sentence(`${formatCount(rel.succeeded)} of ${formatCount(rel.attempts)} attempts on ${providerName(id)}${scope} succeeded (${formatPercent(rel.successRate, 2)}), ${failureDetail(s.failures, s.otherErrors)}`);
+  return replaced ? `${counts} ${replaced}` : counts;
+}
+
 function reliabilityAnswer(pair: Pair, tracks: readonly CompareTrack[]) {
-  const side = (id: ProviderId, s: ProviderTrack) => {
-    const rel = s.reliability;
-    if (rel.successRate === null || rel.attempts === 0) return `${providerName(id)} has no recorded attempts`;
-    return `${formatCount(rel.succeeded)} of ${formatCount(rel.attempts)} attempts succeeded on ${providerName(id)} (${formatPercent(rel.successRate, 2)})`;
-  };
-  const lead = perTrack(pair, tracks, (t) => `${side(pair.a, t.sides.a)} and ${side(pair.b, t.sides.b)}`);
-  return `${lead} Attempts traced to our own code are set aside; every other failure counts, including one whose cause is unconfirmed.`;
+  const lead = perTrack(pair, tracks, (t) => `${reliabilityText(pair.a, t.sides.a)} ${reliabilityText(pair.b, t.sides.b)}`);
+  return `${lead} Attempts we traced to our own code, or that a test's policy excludes, are set aside; every other failure counts, including one whose cause is unconfirmed.`;
 }
 
 /** Four questions about a pair, answered from its measured results; none when neither track has both. */

@@ -466,10 +466,11 @@ function coldAnswer(r: ReturnType<typeof providerResults>): string {
   return `${lead} Cold start is the provider's own time, from create() until the first command runs in the new sandbox.`;
 }
 
-/** The fix and test cost in words, ranked as the scorecard ranks it, or why it has no rank. `what` names the task, shorter where a sentence already described it. */
-export function taskCostText(t: ProviderTrack, id: ProviderId, what = "a fix and test task (an agent fixes a real Vue bug and runs its tests)"): string {
+/** The fix and test cost in words, ranked as the scorecard ranks it, or why it has no rank. */
+function taskCostText(t: ProviderTrack, id: ProviderId): string {
   const e = entryOf(scorecard(t.id, id), "cost");
   const row = realTaskCost(t.id, id, "fix-and-test");
+  const what = "a fix and test task (an agent fixes a real Vue bug and runs its tests)";
   if (e?.cell.kind === "valued" && e.rank) {
     // Ranked with everyone, but a list-price estimate or a row on the wrong machine size still can't be the chart's "Cheapest" pick.
     const caveat = row.kind === "ranked" && row.notCounted.length > 0 ? `, though it can't be the cheapest pick (${row.notCounted.join("; ")})` : "";

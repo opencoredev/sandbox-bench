@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import { providerName } from "@/lib/providers";
+import { replacedSentence } from "@/lib/replaced-runs";
 import { compareResults, rowOf } from "@/lib/seo/compare";
 import { compareFaqs } from "@/lib/seo/compare-faq";
+import { costCalculatorData } from "@/lib/seo/cost-calculator";
 import { comparePages } from "@/lib/seo/pages";
 import { faqJsonLd } from "@/lib/seo/provider";
 
@@ -34,6 +36,32 @@ describe("compareFaqs", () => {
         const verdict = cold.verdict.kind === "ahead" ? `${providerName(cold.verdict.leader)} ahead` : "tied within their 95% intervals";
         assert.ok(faster.answer.includes(`median cold start is ${cold.a.median} on ${providerName(p.a)} and ${cold.b.median} on ${providerName(p.b)}, ${verdict}`), t.id);
       }
+    });
+
+    test(`${p.slug}: the cost answer gives each fix and test cost with its published status and estimate notes`, () => {
+      const cost = compareFaqs(p)[1];
+      assert.ok(cost);
+      for (const t of compareResults(p.a, p.b).tracks) {
+        const rows = costCalculatorData().cases.find((c) => c.track === t.id && c.workload === "fix-and-test")?.rows ?? [];
+        for (const id of [p.a, p.b]) {
+          const row = rows.find((r) => r.id === id);
+          if (!row || row.per1000Text === null) continue;
+          assert.ok(cost.answer.includes(`${row.per1000Text} per 1,000 completed on ${providerName(id)}`), `${t.id} ${id} amount`);
+          assert.ok(cost.answer.includes(`${providerName(id)}'s figure is ${row.status ?? row.kind?.toLowerCase()}`), `${t.id} ${id} status`);
+          for (const n of row.notes) assert.ok(cost.answer.includes(n.replace(/\.$/, "")), `${t.id} ${id} note`);
+        }
+      }
+    });
+
+    test(`${p.slug}: the reliability answer names a replaced run beside the counts`, () => {
+      const reliability = compareFaqs(p)[3];
+      assert.ok(reliability);
+      for (const t of compareResults(p.a, p.b).tracks)
+        for (const id of [p.a, p.b]) {
+          const replaced = replacedSentence(id, t.id);
+          if (replaced) assert.ok(reliability.answer.includes(replaced), `${t.id} ${id}`);
+        }
+      assert.match(reliability.answer, /a test's policy excludes/);
     });
 
     test(`${p.slug}: FAQPage JSON-LD mirrors the questions and serialises cleanly`, () => {
