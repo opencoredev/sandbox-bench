@@ -160,12 +160,15 @@ describe("wave2 chart rendering", () => {
     const dbIdx = text.indexOf("App + database tests");
     assert.ok(fixIdx >= 0 && buildIdx > fixIdx && wtIdx > buildIdx && chromeIdx > wtIdx && dbIdx > chromeIdx, "tab order");
 
-    const wtText = textOf(renderToStaticMarkup(<WorktreeTypecheckChart data={wave2} />));
+    const wtHtml = renderToStaticMarkup(<WorktreeTypecheckChart data={wave2} />);
+    const wtText = textOf(wtHtml);
     assert.match(wtText, /Send local edits to a warm sandbox and run TypeScript checks · Median seconds · Lower is better/);
     assert.match(wtText, /From snapshot \(full tsc\)/);
     assert.match(wtText, /lost \/workspace/);
     assert.match(wtText, /curl/);
     assert.match(wtText, /6 local Tesser adapter commits/);
+    // Extra-tier unsupported snapshot note stays mounted with data-tier-extra for the home page tier toggle.
+    assert.match(wtHtml, /data-tier-extra=""[^>]*>.*Microsandbox.*Shared.*From snapshot not run/);
 
     const chromeText = textOf(renderToStaticMarkup(<BrowserPlaywrightChart data={wave2} />));
     assert.match(chromeText, /Open real Chrome, click through an app, take screenshots &amp; PDF · Median seconds · Lower is better/);

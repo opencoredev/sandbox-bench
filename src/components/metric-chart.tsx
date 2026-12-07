@@ -215,15 +215,20 @@ export function MetricChart({
  * oversight. The reasons stay in the notes. `lead` replaces "No result for" where the
  * providers weren't run at all, so a run we didn't start never reads as theirs.
  */
-export function NotOnChart({ ids, lead = "No result for" }: { ids: readonly ProviderId[]; lead?: string }) {
+export function NotOnChart({ ids, lead = "No result for", showAllTiers = false }: { ids: readonly ProviderId[]; lead?: string; showAllTiers?: boolean }) {
   const unique = [...new Set(ids)];
   if (unique.length === 0) return null;
+  const base = unique.filter((id) => showAllTiers || !isExtraTier(id));
+  const extra = showAllTiers ? [] : unique.filter((id) => isExtraTier(id));
+  // Place hidden extra-tier entries right before the final visible entry (when 2+ exist)
+  // so hiding them with CSS leaves natural ", " and " and " punctuation in both tier modes.
+  const ordered = extra.length > 0 && base.length >= 2 ? [...base.slice(0, -1), ...extra, base[base.length - 1]!] : [...base, ...extra];
   return (
     <p className="mt-s text-xs text-neutral-7">
       {lead}{" "}
-      {unique.map((id, i) => (
-        <span key={id}>
-          {i === 0 ? "" : i === unique.length - 1 ? " and " : ", "}
+      {ordered.map((id, i) => (
+        <span key={id} {...(!showAllTiers && isExtraTier(id) ? { "data-tier-extra": "" } : {})}>
+          {i === 0 ? "" : i === ordered.length - 1 ? " and " : ", "}
           <Who id={id} />
         </span>
       ))}

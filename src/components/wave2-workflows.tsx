@@ -112,17 +112,15 @@ export function WorktreeTypecheckChart({ data, showAllTiers = false }: { data: W
           </span>
         </div>
         <Columns columns={columnsA} showAllTiers={showAllTiers} label="Push code and typecheck, from snapshot: median seconds by provider" />
-        <NotOnChart ids={phaseA.failed.map((f) => f.provider)} />
-        <NotOnChart ids={phaseA.unsupported.filter((u) => showAllTiers || !isExtraTier(u.provider)).map((u) => u.provider)} lead="No snapshot flow in this suite:" />
+        <NotOnChart ids={phaseA.failed.map((f) => f.provider)} showAllTiers={showAllTiers} />
+        <NotOnChart ids={phaseA.unsupported.map((u) => u.provider)} lead="No snapshot flow in this suite:" showAllTiers={showAllTiers} />
       </div>
 
       <Footnotes
         items={[
           ...[...marks].map(([id, m]) => ({ mark: m.mark, about: showAllTiers ? undefined : id, text: <><Who id={id} />: {m.note}</> })),
-          ...phaseB.failed.map((f) => ({ text: <><Who id={f.provider} />: no result ({f.reason}).</> })),
-          ...phaseA.unsupported
-            .filter((u) => showAllTiers || !isExtraTier(u.provider))
-            .map((u) => ({ text: <><Who id={u.provider} />: From snapshot not run ({u.reason}).</> })),
+          ...phaseB.failed.map((f) => ({ about: showAllTiers ? undefined : f.provider, text: <><Who id={f.provider} />: no result ({f.reason}).</> })),
+          ...phaseA.unsupported.map((u) => ({ about: showAllTiers ? undefined : u.provider, text: <><Who id={u.provider} />: From snapshot not run ({u.reason}).</> })),
           { lead: "Work", text: "A 746-file TypeScript monorepo. Warm edit sends an incremental edit to a live sandbox and runs incremental tsc. From snapshot boots a fresh sandbox from a saved repo snapshot, syncs a dirty worktree diff, and runs a full tsc check. Every run verifies a per-attempt type-check witness." },
           { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Few runs, so read small gaps as noise.` },
         ]}
