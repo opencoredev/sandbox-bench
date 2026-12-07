@@ -133,3 +133,17 @@ export const RawData = () => (
     </a>
   </li>
 );
+
+/** A page's questions and answers, as a list a reader scans; the same text goes in its FAQPage JSON-LD. */
+export function FaqList({ faqs }: { faqs: readonly { question: string; answer: string }[] }) {
+  return (
+    <div className="flex flex-col">
+      {faqs.map((f) => (
+        <div key={f.question} className="border-t border-neutral-3 py-m first:border-t-0 first:pt-0 last:pb-0">
+          <h3 className="text-m font-medium text-pretty text-neutral-10">{f.question}</h3>
+          <p className="mt-xs max-w-[80ch] text-s text-pretty text-neutral-8">{f.answer}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
