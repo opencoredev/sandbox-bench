@@ -41,6 +41,20 @@ export interface Update {
 
 export const updates = [
   {
+    slug: "agent37-vm",
+    date: "2026-12-06",
+    title: "Agent 37 VM added as a CPU tier",
+    text: "Agent 37's full VM instance type joins CPU tiers on 4 vCPU and 8 GiB beside its default gVisor container. VM ran Fix and test in 136 s at $1.54 per 1,000 (against Default's 184 s / $0.77 same-day rerun and 213 s / $0.94 published run), Build in 230 s at $2.16 (against 321 s / $1.24 and 330 s / $1.41), 100 tool calls in 29.9 s (against 52 s) and snapshots in 2.66 s (against 24.3 s).",
+    body: [
+      "Agent 37 sells its 4 vCPU, 8 GiB, 6 GiB disk sandbox (4x8) on two instance types: Default, a gVisor container on shared CPU ($9.34 a month, $0.013 an hour), and VM, a full virtual machine on cloud-hypervisor with dedicated vCPUs and reserved RAM at 2.5x the compute rate ($22.54 a month, $0.031 an hour; $2.00 per vCPU-month, $1.75 per GB-month of memory and $0.09 per GB-month of disk). We ran VM through the 4 vCPU quick tests, snapshots, bursts, quick-task cost and Fix and test 5 at once on Dec 6 and 7 UTC (commit 49eb965), and both real tasks on Nov 30 UTC (commit 19b1a1a).",
+      "On 4 vCPU, VM started in 2.22 s (100 of 100) against Default's 2.08 s, ran a command in 0.32 s against 0.46 s, and ran 100 tool calls in 29.9 s against 52 s. Snapshots were about nine times faster: 2.66 s to save and 2.59 s to start from one, against 24.3 s and 24.8 s on Default. Pause and resume was slower on VM at 11.6 s (8.46 s to pause, 2.73 s to resume) against Default's 3.14 s. Ten at once were ready in 2.74 s (against 3.00 s) and 25 at once in 5.11 s (against 3.23 s). One of 100 10 MB write-and-read runs aborted on an exec call; every other attempt succeeded.",
+      "Both real tasks finished 5 of 5 on VM: Fix and test in 136 s at $1.54 per 1,000 (provisional meter) against Default's 184 s ($0.77) in the same-day Nov 30 rerun and 213 s ($0.94) in its published Nov 30 run, and Build in 230 s at $2.16 against 321 s ($1.24) in the same-day rerun and 330 s ($1.41) in the published run. Because nothing changed on Agent 37's Default tier between those two 5-run batches, we kept Default's published Nov 30 rows unchanged rather than swapping in a luckier batch. On the quick task, all 10 VM runs metered one whole minute at $0.52 per 1,000 (settled), against Default's $0.21. Five Fix and test tasks at once finished 10 of 10 on VM in 137 s against 115 s for one alone (1.20 times as long), compared with Default's 382 s (1.84 times).",
+      "All 130 fingerprinted VM sandboxes ran Linux 7.0.0-38-generic under cloud-hypervisor with 7.75 GiB of visible memory: 79 on Intel Xeon Platinum 8488C, 31 on AMD Ryzen 7 3800X, 11 on Intel Xeon E-2386G and 9 on Intel Xeon E-2388G, with outbound IPs from Amazon (Ashburn, Boardman and Columbus) and OVH (Warrenton and Hillsboro). The site keeps each provider once by default on the tier a new account gets (Default for Agent 37); Every CPU tier adds Agent 37 VM to the 4 vCPU charts, and CPU tiers compares both side by side.",
+    ],
+    charts: { kind: "tiers", provider: "agent37" },
+    home: { section: "tiers", label: "CPU tiers" },
+  },
+  {
     slug: "wave-2-scale-and-real-workflows",
     date: "2026-12-06",
     title: "1,000-sandbox bursts, typecheck, Chrome and database tests",

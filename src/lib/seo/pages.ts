@@ -62,7 +62,7 @@ export type SitePath = "/" | typeof providersPath | typeof forProvidersPath | Pr
 const contentDates = {
   "/": "2026-12-06",
   "/providers/e2b/": "2026-11-30",
-  "/providers/": "2026-12-03",
+  "/providers/": "2026-12-06",
   "/providers/daytona/": "2026-11-30",
   "/providers/superserve/": "2026-11-30",
   "/providers/upstash/": "2026-11-30",
@@ -103,6 +103,7 @@ const contentDates = {
   "/updates/tesser-added/": "2026-12-05",
   "/updates/agent37-vm-instance-type/": "2026-12-06",
   "/updates/wave-2-scale-and-real-workflows/": "2026-12-06",
+  "/updates/agent37-vm/": "2026-12-06",
 } as const satisfies Record<SitePath, string>;
 
 /** Every published run window: both tracks' and the By location runs'. */

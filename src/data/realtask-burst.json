@@ -2151,6 +2151,124 @@
         "sdkCommit": "f699bacb3ba938536fe179166f32724998112f8d",
         "startedAt": "2026-12-05T04:56:24.105Z"
       }
+    },
+    {
+      "provider": "agent37-vm",
+      "tasks": [
+        {
+          "round": 1,
+          "wallS": 117.432,
+          "uploadS": 12.983,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 134.358,
+          "uploadS": 17.906,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 139.705,
+          "uploadS": 18.584,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 134.959,
+          "uploadS": 14.54,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 117.109,
+          "uploadS": 13.154,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 171,
+          "uploadS": 18.256,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 155.73,
+          "uploadS": 15.399,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 130.611,
+          "uploadS": 17.547,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 156.906,
+          "uploadS": 21.707,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 171.606,
+          "uploadS": 18.748,
+          "completed": true
+        }
+      ],
+      "medianWallS": 137.332,
+      "medianUploadS": 17.727,
+      "completed": 10,
+      "attempts": 10,
+      "roundAllDoneS": [
+        139.706,
+        171.607
+      ],
+      "burstRounds": [
+        {
+          "round": 1,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 139.706
+        },
+        {
+          "round": 2,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 171.607
+        }
+      ],
+      "skippedBurstRounds": [],
+      "harnessFailures": [],
+      "solo": {
+        "tasks": [
+          {
+            "round": 1,
+            "wallS": 108.272,
+            "uploadS": 16.081,
+            "completed": true
+          },
+          {
+            "round": 2,
+            "wallS": 121.24,
+            "uploadS": 17.761,
+            "completed": true
+          }
+        ],
+        "completed": 2,
+        "attempts": 2
+      },
+      "soloMedianWallS": 114.756,
+      "soloMedianUploadS": 16.921,
+      "slowdown": 1.197,
+      "slowdownWithoutUpload": 1.234,
+      "slowdownWithheld": null,
+      "status": "ran",
+      "run": {
+        "id": "rtb-agent37-vm-1206",
+        "sdkCommit": "49eb965294cc15028f09b5f89de16bbd129f6855",
+        "startedAt": "2026-12-07T00:48:10.823Z"
+      }
     }
   ]
 }
