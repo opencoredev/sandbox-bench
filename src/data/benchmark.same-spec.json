@@ -657,14 +657,54 @@
     "verified": true,
     "mismatches": []
    }
+  },
+  {
+   "provider": "agent37-vm",
+   "track": "same-spec",
+   "requested": {
+    "size": "medium",
+    "template": null,
+    "compute": {
+     "cpu": 4,
+     "memoryGiB": 8
+    },
+    "provisioned": null
+   },
+   "measured": [
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750148773193359,
+     "diskGiB": 9.745380401611328
+    },
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750144958496094,
+     "diskGiB": 9.745380401611328
+    },
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750141143798828,
+     "diskGiB": 9.745380401611328
+    },
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750152587890625,
+     "diskGiB": 9.745380401611328
+    }
+   ],
+   "equalSpec": true,
+   "verification": {
+    "verified": true,
+    "mismatches": []
+   }
   }
  ],
  "generatedFrom": "m",
  "window": {
   "start": "2026-10-22T18:05:53.912Z",
-  "end": "2026-12-03T03:19:03.290Z"
+  "end": "2026-12-07T00:48:09.979Z"
  },
- "observations": 67209,
+ "observations": 70198,
  "runs": [
   {
    "id": "sbx53-same-spec-burst-r8b2",
@@ -1230,6 +1270,26 @@
    "id": "tesser-pub3-samespec-burst",
    "suite": "burst",
    "samples": 426
+  },
+  {
+   "id": "a37vm-ss-main",
+   "suite": "main",
+   "samples": 2183
+  },
+  {
+   "id": "a37vm-ss-snap",
+   "suite": "snapshot",
+   "samples": 330
+  },
+  {
+   "id": "a37vm-ss-cost",
+   "suite": "cost",
+   "samples": 50
+  },
+  {
+   "id": "a37vm-ss-burst",
+   "suite": "burst",
+   "samples": 426
   }
  ],
  "excluded": [
@@ -1444,6 +1504,12 @@
     }
    ],
    "replacements": []
+  },
+  "agent37-vm": {
+   "removed": {},
+   "superseded": [],
+   "notRun": [],
+   "replacements": []
   }
  },
  "providers": [
@@ -1503,8 +1569,8 @@
    "reliability": {
     "successes": 2766,
     "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "raw": 1,
+    "adjusted": 1,
     "accountLimit": 0,
     "clientNetwork": 0,
     "provider": 0
@@ -1713,8 +1779,8 @@
    "reliability": {
     "successes": 2889,
     "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "raw": 1,
+    "adjusted": 1,
     "accountLimit": 0,
     "clientNetwork": 0,
     "provider": 0
@@ -1934,8 +2000,8 @@
    "reliability": {
     "successes": 2989,
     "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "raw": 1,
+    "adjusted": 1,
     "accountLimit": 0,
     "clientNetwork": 0,
     "provider": 0
@@ -2047,12 +2113,12 @@
     "offeredSizes": null
    },
    "pricingSource": "https://upstash.com/pricing/box",
-   "pricingNotes": "PAYG ACTIVE CPU billing: Small $0.10, Medium $0.20, Large $0.40 per active box-hour; tier price \u00d7 wall time is an upper-bound estimate, not metered usage. Disk allocated capacity is an upper bound for written data. 30-day month. No RAM fee listed. Increment/minimum unspecified.",
+   "pricingNotes": "PAYG ACTIVE CPU billing: Small $0.10, Medium $0.20, Large $0.40 per active box-hour; tier price × wall time is an upper-bound estimate, not metered usage. Disk allocated capacity is an upper bound for written data. 30-day month. No RAM fee listed. Increment/minimum unspecified.",
    "reliability": {
     "successes": 2889,
     "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "raw": 1,
+    "adjusted": 1,
     "accountLimit": 0,
     "clientNetwork": 0,
     "provider": 0
@@ -2151,8 +2217,8 @@
    "reliability": {
     "successes": 2885,
     "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "raw": 1,
+    "adjusted": 1,
     "accountLimit": 0,
     "clientNetwork": 0,
     "provider": 0
@@ -2263,12 +2329,12 @@
     "offeredSizes": null
    },
    "pricingSource": "https://upstash.com/pricing/box",
-   "pricingNotes": "PAYG ACTIVE CPU billing: Small $0.10, Medium $0.20, Large $0.40 per active box-hour; tier price \u00d7 wall time is an upper-bound estimate, not metered usage. Disk allocated capacity is an upper bound for written data. 30-day month. No RAM fee listed. Increment/minimum unspecified.",
+   "pricingNotes": "PAYG ACTIVE CPU billing: Small $0.10, Medium $0.20, Large $0.40 per active box-hour; tier price × wall time is an upper-bound estimate, not metered usage. Disk allocated capacity is an upper bound for written data. 30-day month. No RAM fee listed. Increment/minimum unspecified.",
    "reliability": {
     "successes": 2886,
     "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "raw": 1,
+    "adjusted": 1,
     "accountLimit": 0,
     "clientNetwork": 0,
     "provider": 0
@@ -2409,8 +2475,8 @@
    "reliability": {
     "successes": 2558,
     "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "raw": 1,
+    "adjusted": 1,
     "accountLimit": 0,
     "clientNetwork": 0,
     "provider": 0
@@ -3650,7 +3716,7 @@
    "rates": {
     "vcpuHour": 0.048,
     "memoryGiBHour": 0.003,
-    "diskGiBHour": 6.25e-05,
+    "diskGiBHour": 0.0000625,
     "fixed": null,
     "fixedHour": null,
     "tiers": null,
@@ -3794,7 +3860,7 @@
    "rates": {
     "vcpuHour": 0.007,
     "memoryGiBHour": 0.000375,
-    "diskGiBHour": 6.25e-05,
+    "diskGiBHour": 0.0000625,
     "fixed": null,
     "fixedHour": null,
     "tiers": null,
@@ -4346,6 +4412,195 @@
     "n": 85
    },
    "standbyResume": null
+  },
+  {
+   "id": "agent37-vm",
+   "costPerTask": {
+    "usd": 0.000515,
+    "kind": "metered",
+    "source": "https://api.agent37.com/v1/usage?from={day}&to={day} (instances[].compute_micros)",
+    "confidence": "medium",
+    "n": 10,
+    "settled": true,
+    "bound": null
+   },
+   "track": "same-spec",
+   "requestedAllocation": {
+    "size": "medium",
+    "template": null,
+    "compute": {
+     "cpu": 4,
+     "memoryGiB": 8
+    },
+    "provisioned": null
+   },
+   "measuredAllocations": [
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750148773193359,
+     "diskGiB": 9.745380401611328
+    },
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750144958496094,
+     "diskGiB": 9.745380401611328
+    },
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750141143798828,
+     "diskGiB": 9.745380401611328
+    },
+    {
+     "cpu": 4,
+     "memoryGiB": 7.750152587890625,
+     "diskGiB": 9.745380401611328
+    }
+   ],
+   "equalSpec": true,
+   "currency": "USD",
+   "hourly": 0.030136986301369864,
+   "pricingBound": "exact",
+   "pricingRegion": null,
+   "regionMultiplier": 1,
+   "commonHourly": 0.030136986301369864,
+   "perVcpuHour": 0.007534246575342466,
+   "pricingAllocation": {
+    "cpu": 4,
+    "memoryGiB": 8
+   },
+   "allocationVerification": {
+    "verified": true,
+    "mismatches": []
+   },
+   "rates": {
+    "vcpuHour": 0.0027397260273972603,
+    "memoryGiBHour": 0.002397260273972603,
+    "diskGiBHour": 0.0001232876712328767,
+    "fixed": null,
+    "fixedHour": null,
+    "tiers": null,
+    "offeredSizes": [
+     {
+      "cpu": 2,
+      "memoryGiB": 4
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 8
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 16
+     },
+     {
+      "cpu": 4,
+      "memoryGiB": 32
+     },
+     {
+      "cpu": 8,
+      "memoryGiB": 64
+     }
+    ]
+   },
+   "pricingSource": "https://www.agent37.com/docs/agents-api/vm-instances",
+   "pricingNotes": "Published VM-instance rates (2.5x default compute; dedicated vCPUs and reserved RAM, full virtual machine): $2.00/vCPU-month, $1.75/GB-month of memory and $0.09/GB-month of disk, metered per minute (monthly / 730 hours / 60) while running or starting, stopping, restarting or updating; at each size's default disk, 2/4/4 GB is $11.36/month ($0.01556/hour) and 4/8/6 GB $22.54/month ($0.03088/hour). Billed in whole minutes: GET /v1/usage on 2026-12-06 showed 4/8 VM instances at 515 micro-dollars per awake minute. A stopped or sleeping instance, and each adapter snapshot (a stopped fork), bills its disk alone until deleted. No plan fee; the workspace runs on prepaid credit.",
+   "reliability": {
+    "successes": 2988,
+    "failures": 1,
+    "raw": 0.9996654399464704,
+    "adjusted": 0.9996654399464704,
+    "accountLimit": 0,
+    "clientNetwork": 0,
+    "provider": 1
+   },
+   "hardware": {
+    "fingerprints": 130,
+    "vcpu": 4,
+    "visibleCpus": [
+     4
+    ],
+    "cpuQuota": null,
+    "memoryGiB": 7.750148773193359,
+    "diskGiB": 9.745380401611328,
+    "cpuModels": [
+     {
+      "value": "Intel Xeon Platinum 8488C",
+      "count": 79
+     },
+     {
+      "value": "AMD Ryzen 7 3800X 8-Core Processor",
+      "count": 31
+     },
+     {
+      "value": "Intel Xeon E-2386G CPU @ 3.50GHz",
+      "count": 11
+     },
+     {
+      "value": "Intel Xeon E-2388G CPU @ 3.20GHz",
+      "count": 9
+     }
+    ],
+    "vendor": "Intel",
+    "arch": "x86_64",
+    "isolation": "VM",
+    "hypervisor": true,
+    "host": "cloud-hypervisor",
+    "kernel": "7.0.0-38-generic",
+    "location": [
+     {
+      "value": "Ashburn, US",
+      "count": 46
+     },
+     {
+      "value": "Boardman, US",
+      "count": 30
+     },
+     {
+      "value": "Warrenton, US",
+      "count": 29
+     },
+     {
+      "value": "Hillsboro, US",
+      "count": 22
+     },
+     {
+      "value": "Columbus, US",
+      "count": 3
+     }
+    ],
+    "network": [
+     {
+      "value": "AS16276 OVH SAS",
+      "count": 51
+     },
+     {
+      "value": "AS14618 Amazon.com, Inc.",
+      "count": 46
+     },
+     {
+      "value": "AS16509 Amazon.com, Inc.",
+      "count": 33
+     }
+    ]
+   },
+   "failureReasons": [
+    {
+     "kind": "provider-operation",
+     "reason": "Agent 37 POST /instances/{id}/exec failed: the signal was cancelled. (aborted)",
+     "count": 1,
+     "runs": 1,
+     "tests": [
+      "Write + read 10 MB"
+     ]
+    }
+   ],
+   "ourFailures": [],
+   "pauseSplit": {
+    "pause": 8.455880375000183,
+    "resume": 2.73369965799991,
+    "n": 100
+   },
+   "standbyResume": null
   }
  ],
  "metrics": [
@@ -4653,6 +4908,19 @@
      "min": 2.047963374000159,
      "ciLow": 2.5596528979998547,
      "ciHigh": 2.6182119330000133,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 2.2240719159995206,
+     "p95": 4.04333814800065,
+     "min": 1.3400595160000959,
+     "ciLow": 2.148093624001369,
+     "ciHigh": 2.318287239999976,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -4968,6 +5236,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 0.3186525979998987,
+     "p95": 0.6941696899998934,
+     "min": 0.17455007899994962,
+     "ciLow": 0.2774014669996686,
+     "ciHigh": 0.35282558200042696,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -5276,6 +5557,19 @@
      "ciLow": 0.16168622800009325,
      "ciHigh": 0.16359864699991886,
      "successes": 90,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 0.5892657469999977,
+     "p95": 1.048481959999539,
+     "min": 0.3462774960002862,
+     "ciLow": 0.5019843270001002,
+     "ciHigh": 0.6465156109994278,
+     "successes": 100,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -5590,6 +5884,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 99,
+     "p50": 7.006826718000229,
+     "p95": 12.492487612999977,
+     "min": 4.500547087000218,
+     "ciLow": 6.0144651420000015,
+     "ciHigh": 7.6256925570000895,
+     "successes": 99,
+     "failures": 1,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -5901,6 +6208,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 0.7234017660003156,
+     "p95": 1.0698665110000876,
+     "min": 0.43915545200000633,
+     "ciLow": 0.6508750419998541,
+     "ciHigh": 0.8061454590000212,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6132,6 +6452,19 @@
      "ciHigh": 8.233262152000098,
      "successes": 85,
      "failures": 15,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 11.572553237000015,
+     "p95": 16.03567111200001,
+     "min": 6.607377098000143,
+     "ciLow": 11.083339734000154,
+     "ciHigh": 12.434101156000049,
+     "successes": 100,
+     "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
     }
@@ -6454,6 +6787,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 0.24246038299985231,
+     "p95": 0.34492358599975703,
+     "min": 0.20769236500002444,
+     "ciLow": 0.2374081310001202,
+     "ciHigh": 0.2493571359999478,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6687,6 +7033,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 2.6595893799999906,
+     "p95": 23.261390831000025,
+     "min": 1.8258995129999822,
+     "ciLow": 2.4381529749999755,
+     "ciHigh": 2.743221729000041,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -6916,6 +7275,19 @@
      "min": 3.051667759999982,
      "ciLow": 3.79837857599993,
      "ciHigh": 3.858587824999995,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 2.594097281000024,
+     "p95": 3.4881062079999827,
+     "min": 1.8076435879999773,
+     "ciLow": 2.49170023700007,
+     "ciHigh": 2.750646538000001,
      "successes": 30,
      "failures": 0,
      "ourFailures": 0,
@@ -7231,6 +7603,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 0.8401318939998746,
+     "p95": 2.912399252000032,
+     "min": 0.5205684940000065,
+     "ciLow": 0.752117762000009,
+     "ciHigh": 0.9634133800000418,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -7539,6 +7924,19 @@
      "ciLow": 0.6639030140000396,
      "ciHigh": 0.7018376810000045,
      "successes": 28,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 1.451612473000074,
+     "p95": 13.92404212,
+     "min": 1.0933533759999554,
+     "ciLow": 1.2973399819999467,
+     "ciHigh": 1.7173510059998371,
+     "successes": 30,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -7853,6 +8251,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 6.342423470000038,
+     "p95": 23.426345695999917,
+     "min": 4.072631895000115,
+     "ciLow": 5.787270083000185,
+     "ciHigh": 7.206748661999998,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -8161,6 +8572,19 @@
      "ciLow": null,
      "ciHigh": null,
      "successes": 0,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 2.0163965950000566,
+     "p95": 2.403481582000037,
+     "min": 1.5441769089996815,
+     "ciLow": 1.9414727260000073,
+     "ciHigh": 2.092738665999961,
+     "successes": 30,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -8475,6 +8899,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 0.3952909209999998,
+     "p95": 0.5039129170000087,
+     "min": 0.2980135470000096,
+     "ciLow": 0.33732764700008555,
+     "ciHigh": 0.45771191399986855,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -8783,6 +9220,19 @@
      "ciLow": null,
      "ciHigh": null,
      "successes": 0,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 0.75977170199994,
+     "p95": 1.1410264550000428,
+     "min": 0.5823060739999928,
+     "ciLow": 0.704159218000248,
+     "ciHigh": 0.8441850760000525,
+     "successes": 30,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -9097,6 +9547,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 30,
+     "p50": 29.948044163000013,
+     "p95": 45.668059805000084,
+     "min": 24.690450681000016,
+     "ciLow": 27.987763852000004,
+     "ciHigh": 39.24737192700012,
+     "successes": 30,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -9369,6 +9832,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 3,
+     "p50": 2.739077981999995,
+     "p95": 7.432625268000001,
+     "min": 2.736000938999998,
+     "ciLow": 2.736000938999998,
+     "ciHigh": 7.432625268000001,
+     "successes": 3,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -9637,6 +10113,19 @@
      "min": 3.5623925799999925,
      "ciLow": 3.5623925799999925,
      "ciHigh": 13.913106835999999,
+     "successes": 3,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 3,
+     "p50": 5.1068933350000005,
+     "p95": 23.941664285999998,
+     "min": 4.488312118999994,
+     "ciLow": 4.488312118999994,
+     "ciHigh": 23.941664285999998,
      "successes": 3,
      "failures": 0,
      "ourFailures": 0,
@@ -9952,6 +10441,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 14729846.947462462,
+     "p95": 17969064.781515405,
+     "min": 3365852.7893256405,
+     "ciLow": 12936259.672231065,
+     "ciHigh": 15837260.868445933,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -10260,6 +10762,19 @@
      "ciLow": 53048269.61517794,
      "ciHigh": 56548167.531183995,
      "successes": 95,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 23267955.361986626,
+     "p95": 41054796.24709899,
+     "min": 2171745.683776529,
+     "ciLow": 20619543.25051781,
+     "ciHigh": 24912470.502000082,
+     "successes": 100,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -10574,6 +11089,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 13544.95912387201,
+     "p95": 16552.300751096733,
+     "min": 3475.4002001949216,
+     "ciLow": 12401.403030638447,
+     "ciHigh": 14277.196564580636,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -10882,6 +11410,19 @@
      "ciLow": 532.0166094417399,
      "ciHigh": 577.4571754390306,
      "successes": 95,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 713.0201121399572,
+     "p95": 910.3168987356305,
+     "min": 15.80881204365888,
+     "ciLow": 678.1790288740381,
+     "ciHigh": 751.3008971172703,
+     "successes": 100,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -11196,6 +11737,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 7080.545389534166,
+     "p95": 13952.875035344954,
+     "min": 486.48340147586885,
+     "ciLow": 6681.53508452832,
+     "ciHigh": 7436.488366701782,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -11504,6 +12058,19 @@
      "ciLow": 29056.60578664949,
      "ciHigh": 30635.242088421182,
      "successes": 95,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 59.79560654093349,
+     "p95": 3100.0744478034785,
+     "min": 27.0055996831444,
+     "ciLow": 52.649007609004464,
+     "ciHigh": 441.8010780291462,
+     "successes": 100,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -11818,6 +12385,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 529910.9915128244,
+     "p95": 684290.7166323484,
+     "min": 220357.7887438015,
+     "ciLow": 514166.6984651351,
+     "ciHigh": 547027.248794663,
+     "successes": 100,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -12111,6 +12691,19 @@
      "ciLow": 1.5490800000000249,
      "ciHigh": 1.6347618000004616,
      "successes": 95,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
+    },
+    {
+     "provider": "agent37-vm",
+     "n": 100,
+     "p50": 3.2766289999997866,
+     "p95": 6.999316200003136,
+     "min": 1.8797754000001277,
+     "ciLow": 2.78838059999984,
+     "ciHigh": 4.759654599999941,
+     "successes": 100,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -14464,6 +15057,108 @@
    3.281,
    3.648,
    3.755
+  ],
+  "agent37-vm": [
+   1.34,
+   1.368,
+   1.468,
+   1.487,
+   1.538,
+   1.542,
+   1.542,
+   1.575,
+   1.627,
+   1.631,
+   1.635,
+   1.664,
+   1.684,
+   1.691,
+   1.701,
+   1.719,
+   1.725,
+   1.81,
+   1.817,
+   1.82,
+   1.896,
+   1.9,
+   1.917,
+   1.93,
+   1.942,
+   1.989,
+   1.994,
+   2.019,
+   2.026,
+   2.028,
+   2.05,
+   2.05,
+   2.076,
+   2.096,
+   2.103,
+   2.113,
+   2.113,
+   2.126,
+   2.137,
+   2.148,
+   2.152,
+   2.155,
+   2.169,
+   2.17,
+   2.17,
+   2.178,
+   2.183,
+   2.206,
+   2.221,
+   2.224,
+   2.239,
+   2.243,
+   2.266,
+   2.273,
+   2.284,
+   2.292,
+   2.304,
+   2.305,
+   2.318,
+   2.324,
+   2.326,
+   2.336,
+   2.342,
+   2.352,
+   2.362,
+   2.371,
+   2.371,
+   2.383,
+   2.383,
+   2.387,
+   2.395,
+   2.406,
+   2.411,
+   2.411,
+   2.413,
+   2.415,
+   2.417,
+   2.43,
+   2.448,
+   2.463,
+   2.48,
+   2.504,
+   2.521,
+   2.543,
+   2.549,
+   2.619,
+   2.642,
+   2.687,
+   2.692,
+   2.699,
+   2.837,
+   3.101,
+   3.181,
+   3.521,
+   4.043,
+   12.658,
+   12.725,
+   16.489,
+   17.333,
+   22.309
   ]
  },
  "missing": {},

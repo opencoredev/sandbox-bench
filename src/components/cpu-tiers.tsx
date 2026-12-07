@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
 import { Footnotes } from "@/components/metric-chart";
+import { wholeMachine } from "@/lib/cost";
 import type { Track } from "@/lib/data";
 import { formatMoney, formatValue } from "@/lib/format";
 import type { Unit } from "@/lib/format";
@@ -164,9 +165,17 @@ export function TierTable({ brand, track, realistic, burst }: { brand: TieredPro
   const tiers: readonly CpuTier[] = cpuTiers[brand];
   const lines = tierLines({ track, tiers, realistic, burst });
   // Priced on the size every tier asked for, not what one sandbox reported inside.
-  const requested = track.providers.find((p) => p.id === brand)?.requestedAllocation;
+  const brandProvider = track.providers.find((p) => p.id === brand);
+  const requested = brandProvider?.requestedAllocation;
   const size = requested?.size;
-  const machine = requested?.compute ? { ...requested.compute, diskGiB: typeof size === "object" && size !== null ? size.diskGb : undefined } : undefined;
+  const billedDiskGiB = brandProvider ? wholeMachine(brandProvider) : null;
+  const diskGiB =
+    typeof size === "object" && size !== null
+      ? size.diskGb
+      : billedDiskGiB?.kind === "hourly" && billedDiskGiB.diskGiB !== null
+        ? billedDiskGiB.diskGiB
+        : undefined;
+  const machine = requested?.compute ? { ...requested.compute, diskGiB } : undefined;
   const groups = [...new Set(lines.map((l) => l.group))];
   const source = tierSources[brand];
   const first = tiers[0];
@@ -203,6 +212,9 @@ export function TierTable({ brand, track, realistic, burst }: { brand: TieredPro
                       <span className="text-xs text-neutral-7">/h</span>
                     </span>
                     {saving !== null && saving > 0 ? <span className="text-xxs whitespace-nowrap text-success">{saving}% less</span> : null}
+                    {i > 0 && price !== null && base !== null && base > 0 && price > base * 1.05 ? (
+                      <span className="text-xxs whitespace-nowrap text-error">{(price / base).toFixed(1)}× more</span>
+                    ) : null}
                   </span>
                 )}
                 <span className="hidden text-xxs leading-tight text-pretty text-neutral-7 sm:block">{t.promise}</span>

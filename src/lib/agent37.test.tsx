@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { TierTable, tieredWithData } from "@/components/cpu-tiers";
 import expandedFile from "@/data/expanded.json";
 import { agentData } from "@/lib/agent-data";
 import { costPick, wholeMachine, wholeMachineText } from "@/lib/cost";
@@ -9,7 +12,7 @@ import { tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
 import { parseExpanded } from "@/lib/expanded";
 import { ordinal } from "@/lib/format";
-import { cpuCaveat } from "@/lib/providers";
+import { cpuCaveat, isExtraTier, isProviderId } from "@/lib/providers";
 import { hardware, locationLabel } from "@/lib/hardware";
 import { realistic } from "@/lib/realistic-data";
 import { realtaskBurst } from "@/lib/realtask-burst-data";
@@ -78,8 +81,8 @@ describe("Agent 37's update", () => {
   test("its quick-task cost is the second lowest drawn on both machines, behind boxd, and settled", () => {
     const { body } = post();
     for (const [track, words] of [["default", "on the default machine"], ["same-spec", "on 4 vCPU"]] as const) {
-      // As the field stood when the post went out: Tesser, added on Dec 3, is left out.
-      const costs = Object.entries(tracks[track].costs).flatMap(([id, c]) => (c && c.kind !== "none" && id !== "tesser" ? [{ id, c }] : []));
+      // As the field stood when the post went out: Tesser (Dec 3) and extra CPU tiers (Agent 37 VM, Dec 6) are left out.
+      const costs = Object.entries(tracks[track].costs).flatMap(([id, c]) => (c && c.kind !== "none" && id !== "tesser" && (!isProviderId(id) || !isExtraTier(id)) ? [{ id, c }] : []));
       costs.sort((a, b) => a.c.usd - b.c.usd);
       const at = costs.findIndex((x) => x.id === "agent37");
       const own = costs[at]?.c;
@@ -193,7 +196,7 @@ describe("Agent 37's real tasks, from its own Nov 30 runs", () => {
   });
 
   test("its five-at-once run is its own, after Archil's", () => {
-    const p = realtaskBurst.providers.at(-2);
+    const p = realtaskBurst.providers.at(-3);
     assert.ok(p?.provider === "agent37" && p.status === "ran");
     assert.deepEqual(p.run, { id: "rtb-agent37-1130", sdkCommit: "82affc0dd5177ad874e92853eea051f81a911d4f", startedAt: "2026-11-30T05:16:27.072Z" });
     assert.equal(p.completed, 10);
@@ -230,5 +233,44 @@ describe("Agent 37's location and hardware", () => {
       assert.equal(rawProvider(track).hardware.kernel, "4.19.0-gvisor");
     }
     assert.match(hardware.agent37?.region ?? "", /417 of the 530 sandboxes fingerprinted on both machines and Warrenton, Virginia for 113/);
+  });
+});
+
+describe("Agent 37 VM CPU tier", () => {
+  test("update post is newest, has no em or en dashes, and matches live VM figures", () => {
+    const u = updates[0];
+    assert.ok(u && u.slug === "agent37-vm");
+    const body = u.body.join(" ");
+    for (const text of [u.text, body]) assert.doesNotMatch(text, /[—–]/);
+    assert.ok(body.includes("2.22 s (100 of 100)"));
+    assert.ok(body.includes("0.32 s against 0.46 s"));
+    assert.ok(body.includes("29.9 s against 52 s"));
+    assert.ok(body.includes("2.66 s to save and 2.59 s to start from one"));
+    assert.ok(body.includes("11.6 s (8.46 s to pause, 2.73 s to resume)"));
+    assert.ok(body.includes("Fix and test in 136 s at $1.54 per 1,000"));
+    assert.ok(body.includes("Build in 230 s at $2.16"));
+    assert.ok(body.includes("$0.52 per 1,000 (settled)"));
+  });
+
+  test("VM is an extra dedicated tier on Same machine with disk included in whole-machine price and outbound IP only", () => {
+    assert.equal(isExtraTier("agent37-vm"), true);
+    assert.equal(cpuCaveat("agent37-vm"), null);
+    assert.ok(tieredWithData(tracks["same-spec"]).includes("agent37"));
+    const vm = tracks["same-spec"].providers.find((x) => x.id === "agent37-vm");
+    assert.ok(vm);
+    const w = wholeMachine(vm);
+    assert.ok(w.kind === "hourly");
+    assert.equal(w.diskGiB, 6);
+    assert.ok(Math.abs(w.usdPerHour - 22.54 / 730) < 1e-9);
+    const agentVm = agentData().tracks["same-spec"].providers.find((p) => p.id === "agent37-vm");
+    assert.ok(agentVm);
+    assert.equal(agentVm.ranIn, null);
+    assert.equal(agentVm.outboundIpLocation, "Ashburn, US");
+    assert.equal(tracks["same-spec"].costs["agent37-vm"]?.kind, "metered");
+    const html = renderToStaticMarkup(<TierTable brand="agent37" track={tracks["same-spec"]} realistic={realistic} burst={realtaskBurst} />);
+    assert.ok(html.includes("6 GiB disk"), "tier header includes the 6 GiB disk");
+    assert.ok(html.includes("$0.013") && html.includes("$0.031"), "tier header shows Default and VM hourly prices");
+    assert.ok(html.includes("2.4× more"), "tier header shows VM multiplier");
+    assert.ok(html.includes("Fix and test, 5 at once"), "tier table includes 5-at-once row");
   });
 });

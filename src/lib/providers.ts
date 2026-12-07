@@ -51,6 +51,7 @@ export const providerInfo = {
   "microsandbox-shared": { name: "Microsandbox Shared", color: "oklch(0.7 0.23 142)", short: "Microsandbox", tag: "Shared", brand: "microsandbox" },
   archil: { name: "Archil", color: "oklch(0.7 0.19 302)" },
   agent37: { name: "Agent 37", color: "oklch(0.76 0.05 136)" },
+  "agent37-vm": { name: "Agent 37 VM", color: "oklch(0.76 0.05 136)", short: "Agent 37", tag: "VM", brand: "agent37" },
   tesser: { name: "Tesser", color: "oklch(0.905 0.11 104)" },
 } as const satisfies Record<string, { name: string; color: string; short?: string; tag?: string; brand?: string; formerly?: string }>;
 
@@ -156,6 +157,10 @@ export const cpuTiers = {
     { id: "microsandbox", name: "Standard", cpu: "dedicated", preemptible: false, rates: { vcpuHour: 0.048, memoryGiBHour: 0.003, diskGiBHour: 0.0000625 }, promise: "Reserved vCPUs" },
     { id: "microsandbox-shared", name: "Shared", cpu: "shared", preemptible: false, rates: { vcpuHour: 0.007, memoryGiBHour: 0.000375, diskGiBHour: 0.0000625 }, promise: "Shared vCPUs with dedicated memory and disk" },
   ],
+  agent37: [
+    { id: "agent37", name: "Default", cpu: "shared", preemptible: false, rates: { vcpuHour: 0.8 / 730, memoryGiBHour: 0.7 / 730, diskGiBHour: 0.09 / 730 }, promise: "gVisor container on shared CPU" },
+    { id: "agent37-vm", name: "VM", cpu: "dedicated", preemptible: false, rates: { vcpuHour: 2.0 / 730, memoryGiBHour: 1.75 / 730, diskGiBHour: 0.09 / 730 }, promise: "Full VM, dedicated vCPUs and reserved RAM" },
+  ],
 } as const satisfies Partial<Record<ProviderId, readonly [CpuTier, ...CpuTier[]]>>;
 
 export type TieredProvider = keyof typeof cpuTiers;
@@ -171,6 +176,11 @@ export const tierSources = {
     url: "https://microsandbox.dev/pricing",
     checked: "Nov 24, 2026",
     note: "Both tiers ran on Nov 25, one tier at a time, on the same 4 vCPU, 8 GiB, 64 GiB machine: Standard's quick tests from 09:02 to 11:44 UTC and Shared's from 15:19 to 18:00 UTC. Shared's cold start (6.5 s against 6.8 s) and a command (1.1 s on both) came within 5% of Standard's, and its Fix and test runs took 141 s against 130 s at about a sixth of the metered cost ($1.30 against $7.75 per 1,000, provisional usage meters). In bursts of 25 at once, 33 of Shared's 75 creates failed with no answer from the guest agent; all of Standard's succeeded. Five Fix and test runs at once, against the same task alone that day, took 1.49 times as long on Standard and 1.45 on Shared.",
+  },
+  agent37: {
+    url: "https://www.agent37.com/docs/agents-api/vm-instances",
+    checked: "Dec 6, 2026",
+    note: "Both tiers ran on Agent 37's 4x8 size: 4 vCPU, 8 GiB and a 6 GiB disk. Default is a gVisor container on shared CPU (quick tests Nov 28 and 29 on commit 82affc0, published real tasks and 5 at once Nov 30); VM is a full virtual machine on cloud-hypervisor with dedicated vCPUs and reserved RAM at 2.5x the compute rate (real tasks Nov 30 on commit 19b1a1a alongside a same-day Default rerun that ran Fix and test in 184 s at $0.77 per 1,000 and Build in 321 s at $1.24, compared with the published Default run's 213 s / $0.94 and 330 s / $1.41; quick tests, snapshots, bursts and 5 at once Dec 6 and 7 on commit 49eb965). VM was faster on commands (0.32 s against 0.46 s), 100 tool calls (29.9 s against 52 s), snapshots (2.66 s against 24.3 s), restores (2.59 s against 24.8 s), both real tasks (136 s and 230 s against 184 s / 321 s same-day and 213 s / 330 s published) and 5 at once (137 s against 382 s, 1.20x against 1.84x slower than alone), at about twice the metered cost ($1.54 and $2.16 against $0.77 / $1.24 same-day and $0.94 / $1.41 published per 1,000, provisional meters; quick task $0.52 against $0.21, settled). Pause and resume was slower on VM (11.6 s against 3.14 s), and 1 of 100 10 MB write-and-read runs aborted.",
   },
 } as const satisfies Record<TieredProvider, { url: string; checked: string; note: string }>;
 

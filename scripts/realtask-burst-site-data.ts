@@ -18,6 +18,7 @@
  *     --add ~/agents/realtask-burst/runs/rtb-archil-1126/realtask-burst-archil.json \
  *     --add ~/agents/realtask-burst/runs/rtb-agent37-1130/realtask-burst-agent37.json \
  *     --add ~/agents/rerun-tesser-20261205/realtask-burst/realtask-burst-tesser.json \
+ *     --add ~/agents/rerun-agent37-vm-suite-20261206/results/rtb-agent37-vm/realtask-burst-agent37-vm.json \
  *     --out src/data/realtask-burst.json
  *
  * Maritime was added on 2026-11-24 from its own run (rtb-maritime-1123, started

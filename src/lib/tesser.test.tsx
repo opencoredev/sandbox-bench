@@ -10,7 +10,7 @@ import type { TrackId } from "@/lib/data";
 import { parseExpanded } from "@/lib/expanded";
 import { ordinal } from "@/lib/format";
 import { hardware, locationLabel } from "@/lib/hardware";
-import { providerColor } from "@/lib/providers";
+import { isExtraTier, isProviderId, providerColor } from "@/lib/providers";
 import { realtaskBurst } from "@/lib/realtask-burst-data";
 import { sdkSetup, sdkSetupRuns } from "@/lib/sdk-setup";
 import { providerFaqs, providerResults, realTaskTime, scorecard } from "@/lib/seo/provider";
@@ -167,7 +167,7 @@ describe("Tesser's update", () => {
     const usd = (x: number) => `$${(x * 1000).toFixed(2)}`;
     const lead = { default: "per 1,000 quick tasks ", "same-spec": "" } as const;
     for (const t of tracksBoth) {
-      const costs = Object.entries(tracks[t].costs).flatMap(([id, c]) => (c && c.kind !== "none" ? [{ id, c }] : []));
+      const costs = Object.entries(tracks[t].costs).flatMap(([id, c]) => (c && c.kind !== "none" && (!isProviderId(id) || !isExtraTier(id)) ? [{ id, c }] : []));
       costs.sort((a, b) => a.c.usd - b.c.usd);
       const at = costs.findIndex((x) => x.id === "tesser");
       const own = costs[at]?.c;
@@ -233,8 +233,8 @@ describe("Tesser's remaining suites, from its own Dec 5 runs", () => {
     assert.ok(post().body.includes("On the default machine it finished Fix and test in 92 s, 2nd of 15, and the build in 144 s, 2nd of 12; on 4 vCPU in 63 s and 104 s, the fastest of 20 at both"));
   });
 
-  test("its five-at-once run is its own, after every other provider's", () => {
-    const p = realtaskBurst.providers.at(-1);
+  test("its five-at-once run is its own, after Agent 37's", () => {
+    const p = realtaskBurst.providers.at(-2);
     assert.ok(p?.provider === "tesser" && p.status === "ran");
     assert.deepEqual(p.run, { id: "rtb-tesser-1205", sdkCommit: "f699bacb3ba938536fe179166f32724998112f8d", startedAt: "2026-12-05T04:56:24.105Z" });
     assert.equal(p.completed, 10);

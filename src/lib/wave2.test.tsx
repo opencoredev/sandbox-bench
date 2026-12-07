@@ -182,13 +182,13 @@ describe("wave2 chart rendering", () => {
     assert.match(dbText, /4,491 tx\/s/);
   });
 
-  test("Wave-2 update entry is newest and its update page shows all tiers without broken toggle copy", () => {
-    const [latest] = updates;
-    assert.equal(latest?.slug, "wave-2-scale-and-real-workflows");
-    assert.equal(latest?.date, "2026-12-06");
-    assert.equal(latest?.charts.kind, "wave2");
-    assert.match(latest?.body.join(" ") ?? "", /6 local Tesser adapter commits/);
-    assert.match(latest?.body.join(" ") ?? "", /up to 200 creates in flight at once/);
+  test("Wave-2 update entry is published and its update page shows all tiers without broken toggle copy", () => {
+    const wave2 = updates.find((u) => u.slug === "wave-2-scale-and-real-workflows");
+    assert.ok(wave2);
+    assert.equal(wave2.date, "2026-12-06");
+    assert.equal(wave2.charts.kind, "wave2");
+    assert.match(wave2.body.join(" "), /6 local Tesser adapter commits/);
+    assert.match(wave2.body.join(" "), /up to 200 creates in flight at once/);
     const html = renderToStaticMarkup(<UpdateCharts charts={{ kind: "wave2" }} />);
     const text = textOf(html);
     assert.match(text, /1,000-sandbox wave/);

@@ -27,6 +27,7 @@
         "microsandbox-shared",
         "archil",
         "agent37",
+        "agent37-vm",
         "tesser"
       ],
       "profiles": [
@@ -115,6 +116,11 @@
           "provider": "tesser",
           "reason": "its usage API reports only an organization total, not each sandbox's, so an idle run's cost couldn't be tied to the sandbox",
           "short": "account totals only"
+        },
+        {
+          "provider": "agent37-vm",
+          "reason": "CPU tiers ran on the same-machine headline workloads only; the held-open test ran on Agent 37's default instance type",
+          "short": "CPU tier, headline only"
         }
       ]
     }
@@ -247,6 +253,13 @@
       "generatedAt": "2026-12-05T04:54:32.914Z",
       "providers": [
         "tesser"
+      ]
+    },
+    {
+      "name": "home-1396/sbx-agent37-vm",
+      "generatedAt": "2026-11-30T23:53:11.766Z",
+      "providers": [
+        "agent37-vm"
       ]
     }
   ],
@@ -1174,7 +1187,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 6.71296e-05,
+        "usd": 0.0000671296,
         "labels": [
           "disk at list price"
         ]
@@ -1203,7 +1216,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 6.59722e-05,
+        "usd": 0.0000659722,
         "labels": [
           "disk at list price"
         ]
@@ -1633,7 +1646,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 5.25463e-05,
+        "usd": 0.0000525463,
         "labels": [
           "disk at list price"
         ]
@@ -1662,7 +1675,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 5.16975e-05,
+        "usd": 0.0000516975,
         "labels": [
           "disk at list price"
         ]
@@ -2107,7 +2120,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 3.64198e-05,
+        "usd": 0.0000364198,
         "labels": [
           "disk at list price"
         ]
@@ -2136,7 +2149,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 3.47222e-05,
+        "usd": 0.0000347222,
         "labels": [
           "disk at list price"
         ]
@@ -2797,7 +2810,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 4.55247e-05,
+        "usd": 0.0000455247,
         "labels": [
           "disk at list price"
         ]
@@ -2826,7 +2839,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 4.39815e-05,
+        "usd": 0.0000439815,
         "labels": [
           "disk at list price"
         ]
@@ -3144,6 +3157,30 @@
       ]
     },
     {
+      "provider": "agent37-vm",
+      "profile": "build",
+      "track": "default",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 0,
+      "incomplete": 0,
+      "notRun": 5,
+      "reasons": [
+        {
+          "reason": "tier-same-machine-only",
+          "runs": 5
+        }
+      ],
+      "prepare": null,
+      "medianWallS": null,
+      "medianCpuS": null,
+      "cost": null,
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": []
+    },
+    {
       "provider": "archil",
       "profile": "build",
       "track": "same-machine",
@@ -3221,6 +3258,33 @@
       "flags": [
         "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation",
         "wrong machine size: 15.295143127441406 GiB memory, not within 10% of 8 GiB"
+      ]
+    },
+    {
+      "provider": "agent37-vm",
+      "profile": "build",
+      "track": "same-machine",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 5,
+      "incomplete": 0,
+      "notRun": 0,
+      "reasons": [],
+      "prepare": null,
+      "medianWallS": 230.263,
+      "medianCpuS": 407.584,
+      "cost": {
+        "kind": "metered",
+        "usdPerCompleted": 0.002161,
+        "wholeMachineUsdPerCompleted": 0.00216137,
+        "wholeMachineBound": "exact"
+      },
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": [
+        "unsettled (5 attempts)",
+        "provisional: meter not reconciled with settled charges: no settled-charge reconciliation recorded for this provider"
       ]
     },
     {
@@ -3303,6 +3367,30 @@
       ]
     },
     {
+      "provider": "agent37-vm",
+      "profile": "fix-and-test",
+      "track": "default",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 0,
+      "incomplete": 0,
+      "notRun": 5,
+      "reasons": [
+        {
+          "reason": "tier-same-machine-only",
+          "runs": 5
+        }
+      ],
+      "prepare": null,
+      "medianWallS": null,
+      "medianCpuS": null,
+      "cost": null,
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": []
+    },
+    {
       "provider": "archil",
       "profile": "fix-and-test",
       "track": "same-machine",
@@ -3380,6 +3468,33 @@
       "flags": [
         "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation",
         "wrong machine size: 15.295143127441406 GiB memory, not within 10% of 8 GiB"
+      ]
+    },
+    {
+      "provider": "agent37-vm",
+      "profile": "fix-and-test",
+      "track": "same-machine",
+      "variant": "headline",
+      "attempts": 5,
+      "completed": 5,
+      "incomplete": 0,
+      "notRun": 0,
+      "reasons": [],
+      "prepare": null,
+      "medianWallS": 135.795,
+      "medianCpuS": 287.044,
+      "cost": {
+        "kind": "metered",
+        "usdPerCompleted": 0.001544,
+        "wholeMachineUsdPerCompleted": 0.00154384,
+        "wholeMachineBound": "exact"
+      },
+      "costNote": null,
+      "estimatedPart": null,
+      "eligible": false,
+      "flags": [
+        "unsettled (5 attempts)",
+        "provisional: meter not reconciled with settled charges: no settled-charge reconciliation recorded for this provider"
       ]
     },
     {
@@ -3932,7 +4047,7 @@
       "status": "settled",
       "statuses": [],
       "estimatedPart": {
-        "usd": 4.32099e-05,
+        "usd": 0.0000432099,
         "labels": [
           "disk at list price"
         ]
@@ -3989,7 +4104,7 @@
       "status": "settled",
       "statuses": [],
       "estimatedPart": {
-        "usd": 4.55247e-05,
+        "usd": 0.0000455247,
         "labels": [
           "disk at list price"
         ]

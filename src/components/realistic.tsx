@@ -132,7 +132,13 @@ const notRun = (row: RealisticRow) => row.notRun === row.attempts;
 
 /** "Not run" or "default too small": a word or two for the row; the full reason is in its details. */
 const shortReason = (row: RealisticRow) =>
-  row.reasons.some((r) => r.reason === "default-size-too-small") ? "default machine too small, not run" : row.prepare?.kind === "insufficient-disk" ? "out of disk, no run completed" : "no run completed";
+  row.reasons.some((r) => r.reason === "default-size-too-small")
+    ? "default machine too small, not run"
+    : row.reasons.some((r) => r.reason === "tier-same-machine-only")
+      ? "CPU tier, 4 vCPU track only"
+      : row.prepare?.kind === "insufficient-disk"
+        ? "out of disk, no run completed"
+        : "no run completed";
 
 /** The whole machine at list price per 1,000, "at least" where the comparator is a lower bound, and whether it is a counterfactual. */
 function wholeLine(row: RealisticRow) {

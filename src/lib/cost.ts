@@ -326,6 +326,12 @@ export const billingBases: Record<ProviderId, BillingBasis> = {
     evidence:
       "agent37.com/docs/agents-api/billing (checked Nov 28, 2026): $0.80 per vCPU-month, $0.70 per GB-month of memory and $0.09 per GB-month of disk (730 hours a month), metered per minute while an instance runs or is starting, stopping, restarting or updating; a sleeping or stopped instance, and a snapshot, which is a stopped copy, bills its disk alone until deleted. Its usage API (GET /v1/usage) reports spend per instance and UTC day, settled hourly. The runs used its default instance type, on shared CPU.",
   },
+  "agent37-vm": {
+    kind: "machine",
+    label: "bills the whole machine while it runs, and its disk alone while it sleeps or is stopped",
+    evidence:
+      "agent37.com/docs/agents-api/vm-instances (checked Dec 6, 2026): on the VM instance type (2.5x default compute, dedicated vCPUs and reserved RAM), $2.00 per vCPU-month, $1.75 per GB-month of memory and $0.09 per GB-month of disk (730 hours a month), metered per whole minute while an instance runs or is starting, stopping, restarting or updating; a sleeping or stopped instance, and a snapshot (a stopped fork), bills its disk alone until deleted. Its usage API (GET /v1/usage) reports spend per instance and UTC day, settled hourly.",
+  },
   tesser: {
     kind: "machine",
     label: "bills the whole machine while it is awake, and nothing while it sleeps",
@@ -431,6 +437,13 @@ export const perTaskLifetimeNote =
  */
 const sizedDisks: Partial<Record<ProviderId, { rateGiBHour: number; sizes: readonly { cpu: number; memoryGiB: number; diskGiB: number }[] }>> = {
   agent37: {
+    rateGiBHour: 0.09 / 730,
+    sizes: [
+      { cpu: 2, memoryGiB: 4, diskGiB: 4 },
+      { cpu: 4, memoryGiB: 8, diskGiB: 6 },
+    ],
+  },
+  "agent37-vm": {
     rateGiBHour: 0.09 / 730,
     sizes: [
       { cpu: 2, memoryGiB: 4, diskGiB: 4 },

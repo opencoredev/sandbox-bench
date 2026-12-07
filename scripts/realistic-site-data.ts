@@ -40,11 +40,14 @@
  *     --parts scripts/realistic-parts/sbx-tenki.json \
  *     --summary ~/agents/rerun-tesser-20261205/provider-runs/sbx-tesser-1205/summary.json \
  *     --parts scripts/realistic-parts/sbx-tesser.json \
+ *     --summary ~/agents/rerun-agent37-vm-suite-20261206/home-1396/sbx-agent37-vm/summary.json \
+ *     --parts scripts/realistic-parts/sbx-agent37-vm.json \
  *     --attempts ~/agents/realistic-workloads/provider-runs/sbx-verify/sbx100-headline/attempts.jsonl \
  *     --manifest ~/agents/realistic-workloads/manifest.json
  *
- * Agent 37's rows (added Nov 30) and Tesser's (added Dec 5) match this command's output exactly, but were placed last in each profile, track
- * and variant group, so every other provider's rows stay byte-identical to the file before it.
+ * Agent 37's rows (added Nov 30), Tesser's (added Dec 5) and Agent 37 VM's (added Dec 6 from its Nov 30
+ * same-machine run in HOME-1396) match this command's output exactly, but were placed last in each profile,
+ * track and variant group, so every other provider's rows stay byte-identical to the file before it.
  *
  * sbx-verify/merged (2026-11-16) is the sbx103-vercel/merged summary rebuilt
  * after settlement: copies of sbx100-headline, sbx100-daytona-makeup and

@@ -40,6 +40,8 @@ describe("CPU tiers", () => {
     assert.equal(rowFill("beam-shared", "solid"), "light");
     assert.equal(rowFill("beam-spot", "solid"), "hatched");
     assert.equal(rowFill("beam-shared", "striped"), "striped", "a striped part stays striped");
+    assert.equal(rowFill("agent37", "solid"), "light");
+    assert.equal(rowFill("agent37-vm", "solid"), "solid");
     assert.equal(rowFill("e2b", "solid"), "solid");
   });
 
@@ -57,6 +59,10 @@ describe("CPU tiers", () => {
     assert.equal(tierHourly(standard, m).toFixed(3), "0.220");
     assert.equal(tierHourly(shared, m).toFixed(3), "0.035");
     assert.equal(tierHourly(cpuTiers.beam[0], m).toFixed(3), "0.280", "a tier with no disk rate ignores the disk");
+    const [a37Default, a37Vm] = cpuTiers.agent37;
+    const a37Machine = { cpu: 4, memoryGiB: 8, diskGiB: 6 };
+    assert.equal(tierHourly(a37Default, a37Machine).toFixed(3), "0.013");
+    assert.equal(tierHourly(a37Vm, a37Machine).toFixed(3), "0.031");
   });
 
   test("a provider is picked on its first tier; spot says it can be stopped", () => {
