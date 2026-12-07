@@ -3,19 +3,20 @@ import { notFound } from "next/navigation";
 
 import { ProviderLogo } from "@/components/provider-logo";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Breadcrumb, Fact, link, ordinal, RawData, SectionTitle, SiteFooter, SiteHeader } from "@/components/seo/page-parts";
+import { Breadcrumb, Fact, FaqList, link, ordinal, RawData, SectionTitle, SiteFooter, SiteHeader } from "@/components/seo/page-parts";
 import { Card } from "@/components/tabs";
 import { trackInfo } from "@/lib/data";
 import { providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { compareResults, costKindsDiffer, costLowerBound, rowOf } from "@/lib/seo/compare";
+import { compareFaqs, tallyText } from "@/lib/seo/compare-faq";
 import type { CompareRow, CompareTrack, Side } from "@/lib/seo/compare";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
 import { caveats, disclosure } from "@/lib/seo/copy";
 import { alternativesPath, comparePage, comparePages, comparePath, isAlternativesPage, isProviderPage, lastModified, providerPath, providersPath, site } from "@/lib/seo/pages";
 import type { ComparePage } from "@/lib/seo/pages";
-import { pauseText, providerNotes, taskText } from "@/lib/seo/provider";
+import { faqJsonLd, pauseText, providerNotes, taskText } from "@/lib/seo/provider";
 import type { ProviderTrack } from "@/lib/seo/provider";
 
 export const dynamicParams = false;
@@ -37,12 +38,6 @@ const pairName = (p: ComparePage) => `${providerName(p.a)} vs ${providerName(p.b
 const titleOf = (p: ComparePage) => `${pairName(p)}: sandbox benchmark, cold start, agent tasks and cost`;
 
 const machineOf = (trackId: CompareTrack["id"]) => (trackId === "same-spec" ? `the same ${trackInfo["same-spec"].short} machine` : "each one's default machine");
-
-/** "E2B is ahead on 9 of 22 tests, Daytona on 10, and 3 are tied": the track's tally in words. */
-function tallyText(p: ComparePage, t: CompareTrack) {
-  const { compared, a, b, tied } = t.tally;
-  return `${providerName(p.a)} is ahead on ${a} of the ${compared} tests both finished, ${providerName(p.b)} on ${b}, and ${tied} ${tied === 1 ? "is" : "are"} tied within their 95% intervals`;
-}
 
 /** "cold start: E2B 0.79 s vs Daytona 0.60 s, Daytona ahead": one row in a few words. */
 function rowText(p: ComparePage, r: CompareRow) {
@@ -253,6 +248,7 @@ export default async function ComparePageView(props: Props) {
   // One note can name both providers; show it once.
   const notes = [...new Set([...providerNotes(p.a), ...providerNotes(p.b)])];
   const related = comparePages.filter((c) => c.slug !== p.slug);
+  const faqs = compareFaqs(p);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -277,6 +273,7 @@ export default async function ComparePageView(props: Props) {
           { "@type": "ListItem", position: 3, name, item: url },
         ],
       },
+      ...(faqs.length ? [{ "@id": `${url}#faq`, ...faqJsonLd(faqs) }] : []),
     ],
   };
 
@@ -325,6 +322,15 @@ export default async function ComparePageView(props: Props) {
         {r.tracks.map((t) => (
           <TrackSection key={t.id} p={p} t={t} />
         ))}
+
+        {faqs.length ? (
+          <section aria-labelledby="faq" className="pt-xxl">
+            <SectionTitle id="faq">Frequently asked questions</SectionTitle>
+            <Card className="mt-l">
+              <FaqList faqs={faqs} />
+            </Card>
+          </section>
+        ) : null}
 
         <section aria-labelledby="caveats" className="pt-xxl">
           <SectionTitle id="caveats">How to read these numbers</SectionTitle>
