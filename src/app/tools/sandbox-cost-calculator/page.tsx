@@ -9,6 +9,7 @@ import type { CalculatorData } from "@/lib/seo/cost-calculator";
 import { caveats, disclosure, untested } from "@/lib/seo/copy";
 import { comparePath, comparePages, providersPath, site } from "@/lib/seo/pages";
 import { isExtraTier, providerName } from "@/lib/providers";
+import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
 
 const data = costCalculatorData();
@@ -167,6 +168,11 @@ export default function SandboxCostCalculatorPage() {
               <li>
                 <a className={link} href={providersPath}>
                   Every sandbox provider we benchmark
+                </a>
+              </li>
+              <li>
+                <a className={link} href={sandboxPickerPath}>
+                  Pick a sandbox by what your agent does
                 </a>
               </li>
               {comparePages.map((c) => (

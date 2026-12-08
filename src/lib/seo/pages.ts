@@ -60,9 +60,9 @@ export type SitePath = "/" | typeof providersPath | typeof forProvidersPath | Pr
  * picked up on their own: see lastModified.
  */
 const contentDates = {
-  "/": "2026-12-06",
+  "/": "2026-12-08",
   "/providers/e2b/": "2026-11-30",
-  "/providers/": "2026-12-06",
+  "/providers/": "2026-12-08",
   "/providers/daytona/": "2026-11-30",
   "/providers/superserve/": "2026-11-30",
   "/providers/upstash/": "2026-11-30",

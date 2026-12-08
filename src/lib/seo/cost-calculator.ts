@@ -11,7 +11,7 @@ import type { TrackId } from "@/lib/tracks";
 export const costCalculatorPath = "/tools/sandbox-cost-calculator/";
 
 /** The last day the calculator's own words or layout changed; bump it with the page. */
-const contentDate = "2026-12-01";
+const contentDate = "2026-12-08";
 
 export const costCalculatorLastModified = contentDate > dataDate ? contentDate : dataDate;
 
