@@ -21,6 +21,18 @@ describe("sandbox picker", () => {
     }
   });
 
+  test("a pick keeps its machine size, CPU caveat and the one-track note of its second measure", () => {
+    for (const track of trackIds)
+      for (const u of published.tracks[track].useCases) {
+        const c = data.cards[track].find((x) => x.id === u.id);
+        assert.ok(c, u.id);
+        if (!u.pick || !c.pick) continue;
+        assert.equal(c.pick.machine !== null, u.machineNotes.some((m) => m.provider === u.pick?.provider), `${track} ${u.id} machine`);
+        assert.equal(c.pick.caveat !== null, u.cpuCaveats.some((x) => x.provider === u.pick?.provider), `${track} ${u.id} caveat`);
+        if (u.second?.pick && u.second.onlyOn && u.second.onlyOn !== track) assert.match(c.second ?? "", / only\)/, `${track} ${u.id} second`);
+      }
+  });
+
   test("offers one need per use case", () => {
     assert.deepEqual(
       data.needs.map((n) => n.id),

@@ -16,6 +16,9 @@ const data = sandboxPickerData();
 const url = `${site}${sandboxPickerPath}`;
 const sameMachine = data.cards["same-spec"];
 const leaders = new Set(sameMachine.flatMap((c) => (c.pick ? [c.pick.id] : [])));
+/** Leaders that ran their nearest size on the same-machine track rather than 4 vCPU, 8 GiB. */
+const otherSize = [...new Set(sameMachine.flatMap((c) => (c.pick?.machine ? [c.pick.name] : [])))];
+const otherSizeText = otherSize.length ? ` (${otherSize.join(" and ")} ran ${otherSize.length === 1 ? "its" : "their"} nearest size there, as each card says)` : "";
 const needCount = data.needs.length;
 
 const title = "Sandbox picker: how to choose a cloud sandbox for your AI agent";
@@ -31,7 +34,7 @@ export const metadata: Metadata = {
 
 const pickText = (c: PickerCard | undefined) => {
   if (!c?.pick) return "No eligible result";
-  const extra = [c.pick.note, c.pick.machineDiffers ? "machine differs" : null, c.tiedWith.length ? `tied with ${c.tiedWith.map((t) => t.name).join(", ")}` : null].filter((x) => x !== null);
+  const extra = [c.pick.note, c.pick.machine, c.pick.caveat, c.tiedWith.length ? `tied with ${c.tiedWith.map((t) => t.name).join(", ")}` : null].filter((x) => x !== null);
   return `${c.pick.name} (${[c.pick.display, ...extra].join("; ")})${c.onlyOn ? `, ${c.onlyOn.charAt(0).toLowerCase()}${c.onlyOn.slice(1, -1)}` : ""}`;
 };
 
@@ -75,7 +78,7 @@ export default function SandboxPickerPage() {
         <div className="flex flex-col gap-s pt-s pb-l">
           <h1 className="font-brand text-xl font-medium text-balance sm:text-xxl">{heading}: choose a cloud sandbox for your AI agent</h1>
           <p className="max-w-[72ch] text-m text-pretty text-neutral-8">
-            {`How do you choose a cloud sandbox for an AI agent? Start from what your agent spends its time on: waiting for a fresh sandbox, starting many at once, keeping the CPU busy for minutes, making hundreds of small tool calls, running builds, sleeping between steps, starting from a prepared snapshot, or keeping cost per task low. No single provider leads every one of these here: on the same machine, ${leaders.size} different providers lead the ${needCount} use cases. Tick the ones that matter for your agent and the picker shows the benchmark's own pick for each, with any ties, the measure behind it, the next provider and where the pick ranks lowest elsewhere.`}
+            {`How do you choose a cloud sandbox for an AI agent? Start from what your agent spends its time on: waiting for a fresh sandbox, starting many at once, keeping the CPU busy for minutes, making hundreds of small tool calls, running builds, sleeping between steps, starting from a prepared snapshot, or keeping cost per task low. No single provider leads every one of these here: on the same-machine track, ${leaders.size} different providers lead the ${needCount} use cases${otherSizeText}. Tick the ones that matter for your agent and the picker shows the benchmark's own pick for each, with any ties, the measure behind it, the next provider and where the pick ranks lowest elsewhere.`}
           </p>
           <p className="max-w-[72ch] text-s text-pretty text-neutral-7">
             These are the same picks as Best for on the{" "}
@@ -131,10 +134,10 @@ export default function SandboxPickerPage() {
           <SectionTitle id="how">How the picks are made</SectionTitle>
           <Card className="mt-l">
             <ul className="flex max-w-[80ch] list-disc flex-col gap-xs pl-m text-s text-pretty text-neutral-8">
-              <li>Each pick is the best median on one measure, among providers on the CPU tier a new account gets. Cheaper or spot tiers are compared on the results page instead.</li>
-              <li>Medians inside each other&apos;s 95% intervals tie. Real tasks, resume and cost have no interval, so only equal printed values tie.</li>
-              <li>A real task pick allows at most one incomplete run, and the cheapest pick needs the provider&apos;s own bill or usage meter; list-price estimates are never picked.</li>
-              <li>A provider whose machine differed from the track&apos;s is named on its card. No provider paid for or chose a pick.</li>
+              <li>Each pick is the best reading on one measure, among providers on the CPU tier a new account gets: a median time, a sustained CPU rate, or for cost the cost of every attempt divided by the tasks that completed. Cheaper or spot tiers are compared on the results page instead.</li>
+              <li>Where both readings have a 95% interval, medians inside each other&apos;s intervals tie. Otherwise only equal printed values tie, which covers real tasks, resume, sustained CPU and cost.</li>
+              <li>A real task pick allows at most one incomplete run. The cheapest pick also needs a cost from the provider&apos;s own bill or usage meter, so list-price estimates are never picked, and on the same-machine track it needs the 4 vCPU, 8 GiB machine the track asks for. Billed, metered and estimated costs aren&apos;t directly comparable, so each cost says its kind.</li>
+              <li>A provider whose machine differed from the track&apos;s is named on its card with the size it ran. No provider paid for or chose a pick.</li>
               <li>
                 To weigh cost at your own volume, use the{" "}
                 <a className={link} href={costCalculatorPath}>
