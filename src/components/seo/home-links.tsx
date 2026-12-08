@@ -1,5 +1,6 @@
 import { providerName } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
+import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { alternativesPages, alternativesPath, comparePages, comparePath, providerPages, providerPath, providersPath } from "@/lib/seo/pages";
 
 const link = "focus-ring -my-xs inline-block rounded-xs py-xs underline decoration-dotted underline-offset-4 hover:text-neutral-10";
@@ -12,6 +13,7 @@ const comparePageLinks: readonly PageLink[] = [
   ...comparePages.map((p) => ({ href: comparePath(p.slug), label: `${providerName(p.a)} vs ${providerName(p.b)}` })),
   ...alternativesPages.map((id) => ({ href: alternativesPath(id), label: `${providerName(id)} alternatives` })),
   { href: costCalculatorPath, label: "Sandbox cost calculator" },
+  { href: sandboxPickerPath, label: "Sandbox picker" },
 ];
 
 /** One link per provider page, so every page is a click from the homepage. */

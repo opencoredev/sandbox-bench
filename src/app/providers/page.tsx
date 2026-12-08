@@ -10,6 +10,7 @@ import type { TrackId } from "@/lib/data";
 import { isExtraTier, providerBrand, providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
+import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
 import { caveats, disclosure, untested } from "@/lib/seo/copy";
 import { alternativesPages, alternativesPath, comparePages, comparePath, dataDate, isProviderPage, lastModified, providerPages, providerPath, providersPath, site, updatePath } from "@/lib/seo/pages";
@@ -271,6 +272,11 @@ export default function ProvidersPage() {
               <li>
                 <a className={link} href={costCalculatorPath}>
                   Sandbox cost calculator
+                </a>
+              </li>
+              <li>
+                <a className={link} href={sandboxPickerPath}>
+                  Which sandbox fits your agent: the sandbox picker
                 </a>
               </li>
               <RawData />
