@@ -1,5 +1,6 @@
 import { providerName } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
+import { methodologyPath } from "@/lib/seo/methodology";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { alternativesPages, alternativesPath, comparePages, comparePath, providerPages, providerPath, providersPath } from "@/lib/seo/pages";
 
@@ -43,6 +44,12 @@ export function HomeLinks() {
         ·
       </span>
       <LinkList heading="Results by provider:" pages={providerPageLinks} />
+      <span aria-hidden className="hidden sm:inline">
+        ·
+      </span>
+      <a className={link} href={methodologyPath}>
+        How we benchmark
+      </a>
     </>
   );
 }

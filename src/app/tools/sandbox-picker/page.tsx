@@ -7,6 +7,7 @@ import { Card } from "@/components/tabs";
 import { caveats, disclosure, untested } from "@/lib/seo/copy";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { comparePages, comparePath, providersPath, site } from "@/lib/seo/pages";
+import { methodologyPath } from "@/lib/seo/methodology";
 import { sandboxPickerData, sandboxPickerLastModified, sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import type { PickerCard } from "@/lib/seo/sandbox-picker";
 import { providerName } from "@/lib/providers";
@@ -135,7 +136,13 @@ export default function SandboxPickerPage() {
           <Card className="mt-l">
             <ul className="flex max-w-[80ch] list-disc flex-col gap-xs pl-m text-s text-pretty text-neutral-8">
               <li>Each pick is the best reading on one measure, among providers on the CPU tier a new account gets: a median time, a sustained CPU rate, or for cost the cost of every attempt divided by the tasks that completed. Cheaper or spot tiers are compared on the results page instead.</li>
-              <li>Where both readings have a 95% interval, medians inside each other&apos;s intervals tie. Otherwise only equal printed values tie, which covers real tasks, resume, sustained CPU and cost.</li>
+              <li>
+                {`Where both readings have a 95% interval, medians inside each other's intervals tie, as on every page (see `}
+                <a className={link} href={methodologyPath}>
+                  how we benchmark
+                </a>
+                {`). Otherwise only equal printed values tie, which covers real tasks, resume, sustained CPU and cost.`}
+              </li>
               <li>A real task pick allows at most one incomplete run. The cheapest pick also needs a cost from the provider&apos;s own bill or usage meter, so list-price estimates are never picked, and on the same-machine track it needs the 4 vCPU, 8 GiB machine the track asks for. Billed, metered and estimated costs aren&apos;t directly comparable, so each cost says its kind.</li>
               <li>A provider whose machine differed from the track&apos;s is named on its card with the size it ran. No provider paid for or chose a pick.</li>
               <li>
