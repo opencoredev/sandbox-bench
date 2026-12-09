@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 
 import { agentData } from "@/lib/agent-data";
 import { isExtraTier, providerName } from "@/lib/providers";
+import { caveats } from "@/lib/seo/copy";
 import { attemptsOf, coldLeaderText, coldStartTable, methodologyFaqs } from "@/lib/seo/methodology";
 import { trackIds } from "@/lib/tracks";
 
@@ -43,6 +44,16 @@ describe("methodology page", () => {
       assert.match(f.answer, /[.!?]$/);
       assert.doesNotMatch(f.answer, /\b(is|are) (an )?independent\b/i);
       assert.doesNotMatch(f.answer, /\d[A-Za-z]{3,}/, `glued words in: ${f.answer}`);
+    }
+  });
+});
+
+describe("shared caveats", () => {
+  test("Tesser's stuck wakes come from the published pause and resume counts", () => {
+    const pause = caveats.find((c) => c.startsWith("Pause and resume")) ?? "";
+    for (const id of trackIds) {
+      const r = data.tracks[id].metrics.find((m) => m.id === "pause-resume")?.results.find((x) => x.provider === "tesser");
+      if (r) assert.ok(pause.includes(`${r.failed} of ${r.attempts}`), `${id}: ${r.failed} of ${r.attempts}`);
     }
   });
 });

@@ -54,7 +54,7 @@ const timingSteps = [
   "The clock starts when the bench server calls create() and stops when a first command, a bare true, has run inside the new sandbox. That is the provider's own time, including the round trip from Florida, US, to its API.",
   "Our SDK's own setup after create() is never part of cold start; it is timed separately and shown on the full results.",
   "Cold start is the first test in every sandbox's run, before anything else touches the sandbox. No warmup runs and no outliers are thrown away.",
-  `Each provider gets ${cold} cold starts on each track. A failed or timed-out start stays in the attempt count; the median, p95 and confidence interval come from the starts that succeeded.`,
+  `Each provider gets ${cold} cold starts on each track. A failed or timed-out start counts against the provider, including one whose cause we couldn't confirm; a failure we classified as our own, or as caused by our account's limits, is set aside. The median, p95 and confidence interval come from the starts that succeeded.`,
   "The harness records the CPU and memory seen inside each sandbox, so a provider that ran a different machine from the one asked for is marked as machine differs.",
 ];
 
@@ -64,7 +64,7 @@ const yourOwn = [
   "Ask every provider for the same machine size, then check inside the sandbox what you got.",
   "Take many samples per provider and report the median and p95, not the mean: a few slow starts move a mean a long way.",
   "Treat close results as ties. Here, two medians inside each other's 95% intervals count as tied.",
-  "Keep every failure and timeout in the count, skip warmups and don't drop outliers.",
+  "Count every provider-side failure and timeout, set aside only failures you can trace to your own code or account limits and say so, skip warmups and don't drop outliers.",
   "Publish the raw numbers and the code, so others can check them.",
 ];
 
@@ -97,7 +97,7 @@ function ColdTableView({ t }: { t: ColdTable }) {
                   r.name
                 )}
                 {r.machineDiffers ? <span className="block text-xs text-neutral-7">machine differs</span> : null}
-                {r.tiedWithFirst ? <span className="block text-xs text-neutral-7">tied with rank 1</span> : null}
+                {r.tiedWith.length ? <span className="block text-xs text-neutral-7">{`tied with ${andList(r.tiedWith)}`}</span> : null}
               </th>
               <td className="py-xxs pr-m text-neutral-10">{r.median}</td>
               <td className="py-xxs pr-m text-neutral-8">{r.p95}</td>
@@ -221,7 +221,7 @@ export default function MethodologyPage() {
         <section aria-labelledby="tracks" className="pt-xxl">
           <SectionTitle id="tracks">How do we compare sandboxes on the same machine size?</SectionTitle>
           <Card className="mt-l">
-            <p className="max-w-[80ch] text-s text-pretty text-neutral-10">Every result comes in two tracks: one machine size for everyone, and each provider&apos;s default.</p>
+            <p className="max-w-[80ch] text-s text-pretty text-neutral-10">The main suite runs on two tracks: one machine size for everyone, and each provider&apos;s default.</p>
             <ul className="mt-s flex max-w-[80ch] list-disc flex-col gap-xs pl-m text-s text-pretty text-neutral-8">
               <li>{`${trackInfo["same-spec"].tab}: ${trackInfo["same-spec"].description} It is the fair comparison and the track the results page opens on.${differs.length ? ` ${andList(differs)} ran ${differs.length === 1 ? "its" : "their"} nearest size and ${differs.length === 1 ? "is" : "are"} marked machine differs.` : ""}`}</li>
               <li>{`${trackInfo.default.tab}: ${trackInfo.default.description} It shows what you get without choosing a size.`}</li>
@@ -232,11 +232,11 @@ export default function MethodologyPage() {
         <section aria-labelledby="runs" className="pt-xxl">
           <SectionTitle id="runs">How many runs, and when is a result a tie?</SectionTitle>
           <Card className="mt-l">
-            <p className="max-w-[80ch] text-s text-pretty text-neutral-10">{`${cold} attempts per provider for quick tests such as cold start, ${attemptsText(workloadAttempts)} for agent and snapshot tests, and ${attemptsText(burstRuns)} bursts per size.`}</p>
+            <p className="max-w-[80ch] text-s text-pretty text-neutral-10">{`The main suite aims for ${coldAttempts.most} attempts per provider on quick tests such as cold start, ${workloadAttempts.most} on agent and snapshot tests, and ${burstRuns.most} bursts of each size. Some providers have fewer on a test, for example where a stuck sandbox left its later tests unrun; every table shows its attempt count.`}</p>
             <ul className="mt-s flex max-w-[80ch] list-disc flex-col gap-xs pl-m text-s text-pretty text-neutral-8">
-              <li>Each result is a median with its p95 and a 95% confidence interval, bootstrapped from the successful samples.</li>
+              <li>Each main-suite result is a median with its p95 and a 95% confidence interval, bootstrapped from the successful samples.</li>
               <li>Two medians inside each other&apos;s 95% intervals count as tied, so a close rank can be noise.</li>
-              <li>A burst size is published only when all of its bursts finished, each timed until every sandbox in it runs a command.</li>
+              <li>In the main suite, a burst size (10 or 25 at once) is published only when all of its bursts finished, each timed until every sandbox in it runs a command. The larger waves on the full results follow their own rules, given beside each chart.</li>
               <li>Ranks compare each provider on the CPU tier a new account gets; cheaper or spot tiers are compared on the results page.</li>
             </ul>
           </Card>

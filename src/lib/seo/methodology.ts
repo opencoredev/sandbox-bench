@@ -73,6 +73,8 @@ export interface ColdRow {
   machineDiffers: boolean;
   /** Inside the lowest median's 95% interval, and it inside this one's: the site's tie rule. */
   tiedWithFirst: boolean;
+  /** Every other ranked product this one ties with under the same rule. */
+  tiedWith: string[];
 }
 
 export interface ColdTable {
@@ -107,6 +109,7 @@ export function coldStartTable(trackId: TrackId): ColdTable {
       failed: r.failed,
       machineDiffers: trackId === "same-spec" && r.equalSpec === false,
       tiedWithFirst: first !== undefined && r.provider !== first.provider && tied(r, first),
+      tiedWith: ranked.filter((o) => o.provider !== r.provider && tied(o, r)).map((o) => providerName(o.provider)),
     };
   });
   const notRanked = m.results.filter((r) => !isExtraTier(r.provider) && !isRanked(r)).map((r) => ({ name: providerName(r.provider), why: blankWhy(r.status) }));
@@ -139,7 +142,7 @@ export function methodologyFaqs(): Faq[] {
   return [
     {
       question: "How do you benchmark sandbox cold start time?",
-      answer: `Time it from the create() call until a first command runs inside the new sandbox, from one fixed location, many times per provider. This benchmark runs a bare true command, takes ${attemptsText(coldAttempts)} cold starts per provider on each of its two machine tracks from one server in Florida, US for its main tables, and publishes the median, p95 and a 95% confidence interval. Failed starts stay in the attempt count, nothing is warmed up first, and our own SDK's setup after create() isn't counted.`,
+      answer: `Time it from the create() call until a first command runs inside the new sandbox, from one fixed location, many times per provider. This benchmark runs a bare true command, takes ${attemptsText(coldAttempts)} cold starts per provider on each of its two machine tracks from one server in Florida, US for its main tables, and publishes the median, p95 and a 95% confidence interval. A failed start counts against the provider unless we classified it as ours or as an account limit, nothing is warmed up first, and our own SDK's setup after create() isn't counted.`,
     },
     {
       question: "Which sandbox has the lowest cold start in this benchmark?",
