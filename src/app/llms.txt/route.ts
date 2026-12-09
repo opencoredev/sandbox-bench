@@ -2,6 +2,7 @@ import { llmsTxt } from "@/lib/agent-data";
 import { providerName } from "@/lib/providers";
 import { useCasesMarkdown } from "@/lib/use-cases";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
+import { methodologyPath } from "@/lib/seo/methodology";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { alternativesPages, alternativesPath, comparePages, comparePath, forProvidersPath, providerPages, providerPath, providersPath, updatePath, updatesPath } from "@/lib/seo/pages";
 import { updateDate, updates } from "@/lib/updates";
@@ -27,6 +28,10 @@ ${alternativesPages.map((id) => `- [${providerName(id)} alternatives](${alternat
 
 - [Sandbox cost calculator](${costCalculatorPath}): enter a monthly task count and get each provider's monthly cost from its measured cost per 1,000 completed tasks (fix and test, or build; same machine or default machine), with the cost kind (billed, metered or estimate) and the cheapest counted pick. Same numbers as \`whatATaskCosts\` in /results.json.
 - [Sandbox picker](${sandboxPickerPath}): how to choose a cloud sandbox for an AI agent. Tick the jobs your agent does (cold start, many sandboxes at once, long CPU runs, tool loops, builds, pause and resume, snapshots, cost per task) and see the Best for pick for each on both tracks, with ties and the measure behind it. Same picks as /use-cases.json.
+
+## Method
+
+- [How we benchmark cloud sandboxes](${methodologyPath}): how cold start is timed (create() until a first command runs), how many runs each test gets, the two machine tracks, the tie rule, how failures count, how to benchmark cold start yourself, and the cold start table for both tracks.
 
 ## Updates
 

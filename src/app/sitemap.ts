@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { costCalculatorLastModified, costCalculatorPath } from "@/lib/seo/cost-calculator";
+import { methodologyLastModified, methodologyPath } from "@/lib/seo/methodology";
 import { lastModified, site, sitePaths } from "@/lib/seo/pages";
 import { sandboxPickerLastModified, sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 
@@ -11,5 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...sitePaths.map((path) => ({ url: `${site}${path}`, lastModified: lastModified(path), changeFrequency: "weekly" as const })),
     { url: `${site}${costCalculatorPath}`, lastModified: costCalculatorLastModified, changeFrequency: "weekly" as const },
     { url: `${site}${sandboxPickerPath}`, lastModified: sandboxPickerLastModified, changeFrequency: "weekly" as const },
+    { url: `${site}${methodologyPath}`, lastModified: methodologyLastModified, changeFrequency: "weekly" as const },
   ];
 }
