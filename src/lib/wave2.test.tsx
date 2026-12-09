@@ -164,7 +164,8 @@ describe("wave2 chart rendering", () => {
     const wtText = textOf(wtHtml);
     assert.match(wtText, /Send local edits to a warm sandbox and run TypeScript checks · Median seconds · Lower is better/);
     assert.match(wtText, /From snapshot \(full tsc\)/);
-    assert.match(wtText, /lost \/workspace/);
+    assert.match(wtText, /reported ready after create-from-snapshot before restored files were in place/);
+    assert.doesNotMatch(wtText, /lost \/workspace/);
     assert.match(wtText, /curl/);
     assert.match(wtText, /6 local Tesser adapter commits/);
     // Extra-tier unsupported snapshot note stays mounted with data-tier-extra for the home page tier toggle.
@@ -180,6 +181,8 @@ describe("wave2 chart rendering", () => {
     assert.match(dbText, /Start Postgres &amp; Redis, seed 100k rows, run 50 parallel tests · Median seconds · Lower is better/);
     assert.match(dbText, /tx\/s/);
     assert.match(dbText, /4,491 tx\/s/);
+    assert.match(dbText, /file upload to \/var\/tmp returned HTTP 500/);
+    assert.doesNotMatch(dbText, /transient Upstash API outage/);
   });
 
   test("Wave-2 update entry is published and its update page shows all tiers without broken toggle copy", () => {
