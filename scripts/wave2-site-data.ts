@@ -253,7 +253,7 @@ function worktreePhaseAOf(id: ProviderId, raw: unknown): WorktreePhaseA {
     }
     const reason =
       id === "upstash"
-        ? "Upstash Box lost /workspace on snapshot restore, so the repo directory was missing after boot"
+        ? "Upstash Box /status reported ready after create-from-snapshot before restored files were in place (confirmed by Upstash, fix pending)"
         : "no snapshot restore completed";
     return { kind: "failed", completed, attempts, reason };
   }
@@ -288,7 +288,7 @@ function worktreePhaseBOf(id: ProviderId, raw: unknown): WorktreePhaseB {
   const note = optStr(o.note) ?? "";
   let reason = "setup failed before the warm edit check";
   if (note.includes("missing-tool=curl")) reason = "sandbox image does not include curl, so workspace setup could not download the repo fixture";
-  else if (note.includes("/workspace/wt-typecheck/repo")) reason = "Upstash Box lost /workspace on restore, so the baseline repo directory was missing";
+  else if (note.includes("/workspace/wt-typecheck/repo")) reason = "Upstash Box /status reported ready after create-from-snapshot before restored files were in place (confirmed by Upstash, fix pending)";
   return { kind: "failed", completed: 0, attempts: 0, reason };
 }
 
@@ -359,7 +359,7 @@ function fullstackRowOf(raw: unknown, extraMeta?: { dataFsType?: string | null; 
   if (completed === 0) {
     let reason = "both attempts failed";
     if (id === "baseten") reason = "native Postgres and Redis package installation failed during boot (apt exit 100)";
-    else if (id === "upstash" || id === "upstash-ephemeral") reason = "file upload returned HTTP 500 during setup (transient Upstash API outage)";
+    else if (id === "upstash" || id === "upstash-ephemeral") reason = "file upload to /var/tmp returned HTTP 500 during setup (Upstash tmpfs write bug, confirmed by Upstash)";
     return { provider: id, status: "failed", completed: 0, attempts, reason };
   }
   const notes: string[] = [];
