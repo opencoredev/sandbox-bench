@@ -2855,6 +2855,39 @@
         ],
         "reason": "rerun with the published run's versions of these three tests, which our newer harness times differently"
       }
+    ],
+    "daytona": [
+      {
+        "id": "expanded-2026-12-10T18-21-18-698Z-dab16380",
+        "startedAt": "2026-12-10T18:21:18.698Z",
+        "sdkCommit": "954fa1b",
+        "metrics": [
+          "agent-debug-log-triage",
+          "agent-fix-bug-node",
+          "agent-fix-bug-python",
+          "agent-refactor-codemod",
+          "build-git-workflow",
+          "build-http-server-load",
+          "build-python-bytecode",
+          "build-ts-strip-bundle",
+          "cpu-gzip-compress",
+          "cpu-json-parse",
+          "cpu-prime-sieve",
+          "cpu-sha256-hash",
+          "fs-sdk-transfer-batch",
+          "fs-small-files-500",
+          "fs-sqlite-oltp",
+          "fs-tar-extract-pack",
+          "loop-grep-find-repo",
+          "loop-parallel-exec-16",
+          "loop-patch-test-cycle",
+          "loop-rapid-exec-50",
+          "runtime-env-isolation",
+          "runtime-fork-spawn-100",
+          "runtime-mem-alloc-128m",
+          "runtime-stdout-stream"
+        ]
+      }
     ]
   }
 }

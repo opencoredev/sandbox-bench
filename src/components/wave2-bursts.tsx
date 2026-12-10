@@ -103,7 +103,7 @@ export function Burst100Chart({ data, showAllTiers = false }: { data: Wave2Data;
             : []),
           { lead: "Work", text: "100 creates fired at once with zero stagger. Each sandbox runs uname to confirm readiness, stays live for 5 s after the wave settles, and runs a second check to confirm survival before teardown. Wave wall time measures until the wave settles, before the 5 s hold and survival check. Sorted by survived count, then fastest wave wall time." },
           { lead: "Default machines", text: "Ran on each provider's default sandbox size so high-concurrency waves stay inside self-serve account limits. Quota caps reflect our self-serve accounts, not necessarily platform ceilings." },
-          { lead: "Run", text: `One wave per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Vercel ran on 2e3ad4cc for OIDC token lookup; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Hover or focus any bar for p50, p95, p99 ready time and wave wall time.` },
+          { lead: "Run", text: `One wave per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Vercel ran on 2e3ad4cc for OIDC token lookup; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits; Daytona ran on Dec 10, 2026 on v2, SDK commit d3e3233 / harness 954fa1b). Hover or focus any bar for p50, p95, p99 ready time and wave wall time.` },
         ]}
       />
     </>
@@ -131,7 +131,7 @@ export function Burst1000Chart({ data }: { data: Wave2Data }) {
           { lead: "Work", text: "Up to 1,000 slots queued with up to 200 creates in flight at once (zero stagger), stopping early if the circuit breaker trips. Each ready sandbox runs uname and stays live until the wave settles, then holds for 3 s before a survival check and teardown. Wave wall time measures until the wave settles, before the 3 s hold and survival check. Sorted by survived count, then fastest wave wall time." },
           { lead: "Eligibility", text: "Only providers that reached at least 90 of 100 ready with zero quota refusals in 100 at once advanced to the 1,000-sandbox wave. Microsandbox Shared qualified (100 of 100) while Microsandbox Standard did not (75 of 100), so Microsandbox Shared is shown directly here." },
           { lead: "Circuit breaker", text: "After 30 consecutive quota refusals the runner stops dispatching remaining slots so we don't hammer rate-limited APIs; skipped slots appear in the hover card." },
-          { lead: "Run", text: `One wave per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}). Every created sandbox was confirmed destroyed after the wave.` },
+          { lead: "Run", text: `One wave per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Daytona ran on Dec 10, 2026 on v2, SDK commit d3e3233 / harness 954fa1b). Every created sandbox was confirmed destroyed after the wave.` },
         ]}
       />
     </>

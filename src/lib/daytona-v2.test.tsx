@@ -2,9 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 
+import { renderToStaticMarkup } from "react-dom/server";
+
+import expandedFile from "@/data/expanded.json";
+import { Burst1000Chart, Burst100Chart } from "@/components/wave2-bursts";
 import { agentData } from "@/lib/agent-data";
+import { wholeMachine } from "@/lib/cost";
 import { tracks } from "@/lib/data";
 import type { TrackId } from "@/lib/data";
+import { parseExpanded } from "@/lib/expanded";
 import { fairness } from "@/lib/fairness-data";
 import { hardware, locationLabel } from "@/lib/hardware";
 import { realistic } from "@/lib/realistic-data";
@@ -117,5 +123,25 @@ describe("Daytona v2 rerun", () => {
     assert.ok(hardware.daytona);
     assert.equal(locationLabel(hardware.daytona, "Runs in"), "API in Virginia");
     assert.equal(plainReason("layer sha256:0123456789abcdef0123456789abcdef failed"), "layer <digest> failed");
+
+    // Whole machine price on 4 vCPU, 8 GiB includes the 5 billable GiB of its 10 GiB disk ($0.3312 + $0.00054).
+    const sameProvider = tracks["same-spec"].providers.find((p) => p.id === "daytona");
+    assert.ok(sameProvider);
+    const wm = wholeMachine(sameProvider);
+    assert.ok(wm.kind === "hourly");
+    assert.equal(wm.diskGiB, 10);
+    assert.ok(Math.abs(wm.usdPerHour - 0.33174) < 1e-9);
+
+    // Expanded and Wave-2 provenance point to the Dec 10 v2 rerun, and burst-1000 note matches infraFailed.
+    const expRuns = parseExpanded(expandedFile).providerRuns.daytona ?? [];
+    assert.equal(expRuns.length, 1);
+    assert.equal(expRuns[0]?.sdkCommit, "954fa1b");
+    assert.equal(expRuns[0]?.metrics.length, 24);
+    const b1000 = wave2.burst1000.find((r) => r.provider === "daytona");
+    assert.ok(b1000?.status === "ran" && b1000.infraFailed === 2 && b1000.timedOut === 0);
+    assert.match(b1000.note ?? "", /2 infra failures/);
+    for (const html of [renderToStaticMarkup(<Burst100Chart data={wave2} />), renderToStaticMarkup(<Burst1000Chart data={wave2} />)]) {
+      assert.match(html, /Daytona ran on Dec 10, 2026 on v2/);
+    }
   });
 });
