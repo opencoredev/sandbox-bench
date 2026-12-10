@@ -109,3 +109,11 @@ export function costCalculatorData(): CalculatorData {
     generatedAt: d.source.generatedAt,
   };
 }
+
+let priced: ReadonlySet<ProviderId> | undefined;
+
+/** Whether the calculator prices this provider on any track and workload, so a page links to it only where it has a number. */
+export function inCostCalculator(id: ProviderId): boolean {
+  priced ??= new Set(costCalculatorData().cases.flatMap((c) => c.rows.filter((r) => r.per1000Usd !== null).map((r) => r.id)));
+  return priced.has(id);
+}
