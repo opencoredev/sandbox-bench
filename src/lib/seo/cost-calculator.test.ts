@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import { agentData } from "@/lib/agent-data";
-import { costCalculatorData } from "@/lib/seo/cost-calculator";
+import { costCalculatorData, inCostCalculator } from "@/lib/seo/cost-calculator";
 
 describe("sandbox cost calculator", () => {
   const data = costCalculatorData();
@@ -34,5 +34,17 @@ describe("sandbox cost calculator", () => {
         if (r.pick) assert.notEqual(r.kind, "Estimate");
         if (r.per1000Usd !== null) assert.notEqual(r.kind, null);
       }
+  });
+
+  test("provider pages link the calculator only for providers it prices", () => {
+    const priced = new Set(
+      published.workloads.flatMap((w) =>
+        Object.values(published.tracks).flatMap((t) =>
+          (t?.workloads[w.id]?.providers ?? []).filter((p) => p.per1000CompletedUsd !== null).map((p) => p.provider),
+        ),
+      ),
+    );
+    assert.ok(priced.size > 0);
+    for (const c of data.cases) for (const r of c.rows) assert.equal(inCostCalculator(r.id), priced.has(r.id), r.id);
   });
 });

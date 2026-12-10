@@ -26,6 +26,7 @@ import { realtaskBurst } from "@/lib/realtask-burst-data";
 import type { ProviderId } from "@/lib/providers";
 import { headlineRows, noCostReason, notCountedWhy, runTrackOf } from "@/lib/realistic";
 import { realistic } from "@/lib/realistic-data";
+import { costCalculatorPath, inCostCalculator } from "@/lib/seo/cost-calculator";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
 import { caveats, disclosure } from "@/lib/seo/copy";
 import { alternativesPath, comparePath, comparisonsWith, forProvidersPath, isAlternativesPage, isProviderPage, lastModified, providerPages, providerPath, providersPath, site } from "@/lib/seo/pages";
@@ -483,6 +484,14 @@ function SpecCard({ id, t }: { id: ProviderPageId; t: ProviderTrack }) {
             <span className="text-neutral-7">{t.cost.note}</span>
           )}
         </Row>
+        {inCostCalculator(id) ? (
+          <Row term="Monthly cost">
+            <a className={link} href={costCalculatorPath}>
+              {`${name} at your task count`}
+            </a>
+            <span className="text-neutral-7">{" (cost calculator, real tasks)"}</span>
+          </Row>
+        ) : null}
         {t.pricePerHour !== null ? (
           <Row term="List price">
             <span className="tabular-nums">{t.pricePerHour}</span> per hour for this machine, compute only
