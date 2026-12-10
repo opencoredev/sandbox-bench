@@ -50,7 +50,9 @@ describe("Daytona v2 rerun", () => {
     assert.equal(value("same-spec", "create-from-snapshot").p50.toFixed(2), "2.90");
     assert.equal(value("same-spec", "burst-25").p50.toFixed(2), "1.22");
 
-    assert.ok(body.includes("cold start fell from 1.25 s to 0.74 s (98 of 100; 2 create timeouts)"));
+    assert.ok(body.includes("on SDK commit d3e3233 and benchmark harness commit 954fa1b"));
+    assert.ok(body.includes("By location and standalone SDK setup still use the earlier runs"));
+    assert.ok(body.includes("cold start fell from 1.25 s to 0.74 s (98 of 100; 2 first-command timeouts after create)"));
     assert.ok(body.includes("a shell command from 134 ms to 38 ms (1st of 20)"));
     assert.ok(body.includes("100 tool calls from 12.3 s to 4.77 s (1st of 20)"));
     assert.ok(body.includes("snapshots from 7.35 s to 4.69 s (28 of 30; 2 transient ECONNRESET failures; restore was slower at 2.90 s vs 2.38 s on v0)"));
