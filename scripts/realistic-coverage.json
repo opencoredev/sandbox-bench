@@ -43,7 +43,6 @@
     "providers": [
       "boat",
       "boxd",
-      "daytona",
       "e2b",
       "upstash",
       "upstash-ephemeral",
@@ -118,6 +117,11 @@
         "provider": "agent37-vm",
         "reason": "CPU tiers ran on the same-machine headline workloads only; the held-open test ran on Agent 37's default instance type",
         "short": "CPU tier, headline only"
+      },
+      {
+        "provider": "daytona",
+        "reason": "Daytona v2 per-sandbox spending (analytics.api.daytona.com) requires an organization API key rather than a project key, so idle runs have not been run on v2 yet",
+        "short": "no org billing key for v2 idle"
       }
     ]
   }

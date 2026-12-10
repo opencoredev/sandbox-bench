@@ -172,7 +172,7 @@
    "track": "default",
    "requested": {
     "size": null,
-    "template": null,
+    "template": "sandbox-bench-node22-py312",
     "compute": {
      "cpu": 1,
      "memoryGiB": 1
@@ -180,20 +180,23 @@
     "provisioned": {
      "cpu": 1,
      "memoryGiB": 1,
-     "diskGiB": 3
+     "diskGiB": 0.5
     }
    },
    "measured": [
     {
-     "cpu": 1,
-     "memoryGiB": 1,
-     "diskGiB": 3
+     "cpu": 32,
+     "memoryGiB": 1.9499092102050781,
+     "diskGiB": 250.92389297485352
     }
    ],
    "equalSpec": false,
    "verification": {
-    "verified": true,
-    "mismatches": []
+    "verified": false,
+    "mismatches": [
+     "Measured vCPU differs from requested allocation",
+     "Measured memory exceeds provisioned RAM or falls below it by more than max(5%, 96 MiB)"
+    ]
    }
   },
   {
@@ -1069,9 +1072,9 @@
  "generatedFrom": "m",
  "window": {
   "start": "2026-10-22T18:05:53.908Z",
-  "end": "2026-12-03T02:17:09.666Z"
+  "end": "2026-12-10T18:16:51.096Z"
  },
- "observations": 63219,
+ "observations": 66199,
  "runs": [
   {
    "id": "sbx53-default-burst-r8b2",
@@ -1597,6 +1600,26 @@
    "id": "tesser-pub3-default-burst",
    "suite": "burst",
    "samples": 426
+  },
+  {
+   "id": "dv2dec10-default-main",
+   "suite": "main",
+   "samples": 2183
+  },
+  {
+   "id": "dv2dec10-default-burst",
+   "suite": "burst",
+   "samples": 426
+  },
+  {
+   "id": "dv2dec10-default-snapshot",
+   "suite": "snapshot",
+   "samples": 321
+  },
+  {
+   "id": "dv2dec10-default-cost",
+   "suite": "cost",
+   "samples": 50
   }
  ],
  "excluded": [
@@ -2477,17 +2500,18 @@
   {
    "id": "daytona",
    "costPerTask": {
-    "usd": 0.0006357408200000001,
+    "usd": null,
     "kind": "billed",
-    "source": "https://analytics.app.daytona.io/organization/{org}/usage/sandbox",
-    "confidence": "low",
-    "n": 10,
-    "settled": false
+    "source": "billing.json: per-sandbox evidence required",
+    "confidence": "none",
+    "n": 0,
+    "settled": false,
+    "bound": null
    },
    "track": "default",
    "requestedAllocation": {
     "size": null,
-    "template": null,
+    "template": "sandbox-bench-node22-py312",
     "compute": {
      "cpu": 1,
      "memoryGiB": 1
@@ -2495,32 +2519,36 @@
     "provisioned": {
      "cpu": 1,
      "memoryGiB": 1,
-     "diskGiB": 3
+     "diskGiB": 0.5
     }
    },
    "measuredAllocations": [
     {
-     "cpu": 1,
-     "memoryGiB": 1,
-     "diskGiB": 3
+     "cpu": 32,
+     "memoryGiB": 1.9499092102050781,
+     "diskGiB": 250.92389297485352
     }
    ],
    "equalSpec": false,
    "currency": "USD",
-   "hourly": 0.06659999999999999,
+   "hourly": null,
+   "pricingBound": null,
+   "pricingRegion": null,
+   "regionMultiplier": 1,
    "commonHourly": 0.3312,
-   "perVcpuHour": 0.06659999999999999,
-   "pricingAllocation": {
-    "cpu": 1,
-    "memoryGiB": 1
-   },
+   "perVcpuHour": null,
+   "pricingAllocation": null,
    "allocationVerification": {
-    "verified": true,
-    "mismatches": []
+    "verified": false,
+    "mismatches": [
+     "Measured vCPU differs from requested allocation",
+     "Measured memory exceeds provisioned RAM or falls below it by more than max(5%, 96 MiB)"
+    ]
    },
    "rates": {
     "vcpuHour": 0.0504,
     "memoryGiBHour": 0.0162,
+    "diskGiBHour": 0.000108,
     "fixed": null,
     "fixedHour": null,
     "tiers": null,
@@ -2529,55 +2557,102 @@
    "pricingSource": "https://www.daytona.io/pricing",
    "pricingNotes": "Hourly published rates converted to seconds. Assumed one-second increment; minimum and creation fee not stated. Snapshot storage excluded.",
    "reliability": {
-    "successes": 2576,
-    "failures": 0,
-    "raw": 1.0,
-    "adjusted": 1.0,
+    "successes": 2956,
+    "failures": 18,
+    "raw": 0.9939475453934096,
+    "adjusted": 0.9939475453934096,
     "accountLimit": 0,
     "clientNetwork": 0,
-    "provider": 0
+    "provider": 18
    },
    "hardware": {
     "fingerprints": 130,
-    "vcpu": 1,
+    "vcpu": 32,
     "visibleCpus": [
-     64,
-     48,
-     2
+     32
     ],
-    "cpuQuota": 1,
-    "memoryGiB": 1,
-    "diskGiB": 3,
+    "cpuQuota": null,
+    "memoryGiB": 1.9499092102050781,
+    "diskGiB": 250.92389297485352,
     "cpuModels": [
      {
-      "value": "AMD EPYC 9354P 32-Core Processor",
-      "count": 58
-     },
-     {
-      "value": "AMD EPYC 9254 24-Core Processor",
-      "count": 42
-     },
-     {
-      "value": "AMD EPYC 9354 32-Core Processor",
-      "count": 16
-     },
-     {
-      "value": "AMD EPYC 9275F 24-Core Processor",
-      "count": 14
+      "value": "AMD EPYC",
+      "count": 130
      }
     ],
     "vendor": "AMD",
     "arch": "x86_64",
-    "isolation": "docker",
-    "hypervisor": false,
-    "host": "AS -2115GT-HNTR",
-    "kernel": "6.8.0-101-generic",
-    "location": [],
-    "network": []
+    "isolation": "VM",
+    "hypervisor": true,
+    "host": null,
+    "kernel": "6.18.57",
+    "location": [
+     {
+      "value": "Ashburn, US",
+      "count": 130
+     }
+    ],
+    "network": [
+     {
+      "value": "AS398465 Rackdog, LLC",
+      "count": 130
+     }
+    ]
    },
-   "failureReasons": [],
+   "failureReasons": [
+    {
+     "kind": "provider-operation",
+     "reason": "ECONNRESET: The socket connection was closed unexpectedly. (ECONNRESET)",
+     "count": 3,
+     "runs": 3,
+     "tests": [
+      "Take snapshot"
+     ]
+    },
+    {
+     "kind": "provider-operation",
+     "reason": "Daytona POST /processes failed (HTTP 5[REDACTED]2 BAD_GATEWAY). (unavailable, HTTP 502, operation=exec)",
+     "count": 9,
+     "runs": 1,
+     "tests": [
+      "perf",
+      "CPU, one core",
+      "CPU, all cores",
+      "Memory bandwidth",
+      "Disk write",
+      "Disk read",
+      "4K random write",
+      "4K random read",
+      "TCP connect"
+     ]
+    },
+    {
+     "kind": "provider-operation",
+     "reason": "Daytona POST /files/upload failed (HTTP 5[REDACTED]4). (outcome_unknown, HTTP 504, operation=files)",
+     "count": 2,
+     "runs": 1,
+     "tests": [
+      "tool-replay-prepare",
+      "npm-install-prepare"
+     ]
+    },
+    {
+     "kind": "provider-operation",
+     "reason": "Daytona POST /processes failed: no response before the deadline, so it may or may not have taken effect. (outcome_unknown)",
+     "count": 1,
+     "runs": 1,
+     "tests": [
+      "git clone"
+     ]
+    }
+   ],
    "ourFailures": [],
-   "pauseSplit": null
+   "pauseSplit": {
+    "pause": 4.036010366000002,
+    "resume": 2.631054822999984,
+    "n": 100
+   },
+   "standbyResume": null
   },
   {
    "id": "upstash-ephemeral",
@@ -5022,11 +5097,11 @@
     {
      "provider": "daytona",
      "n": 100,
-     "p50": 1.467070342999883,
-     "p95": 2.757885069999844,
-     "min": 0.76859039700008,
-     "ciLow": 1.3617813780000434,
-     "ciHigh": 1.5811981709999965,
+     "p50": 0.8116573589999462,
+     "p95": 0.8564221350001171,
+     "min": 0.7639335410000058,
+     "ciLow": 0.8062709420002065,
+     "ciHigh": 0.8173726800000295,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -5294,11 +5369,11 @@
     {
      "provider": "daytona",
      "n": 100,
-     "p50": 0.13817888100002892,
-     "p95": 0.31425603500008586,
-     "min": 0.09601728300000832,
-     "ciLow": 0.13261694900016302,
-     "ciHigh": 0.17319484000001104,
+     "p50": 0.04041080499999225,
+     "p95": 0.04808735499996692,
+     "min": 0.036999038999987535,
+     "ciLow": 0.040142846999922766,
+     "ciHigh": 0.04161145999992732,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -5566,11 +5641,11 @@
     {
      "provider": "daytona",
      "n": 100,
-     "p50": 0.17710944500006737,
-     "p95": 0.5316379949999973,
-     "min": 0.12130624399986119,
-     "ciLow": 0.1710215030000545,
-     "ciHigh": 0.18464671400003135,
+     "p50": 0.07261577400006354,
+     "p95": 0.08304295499995351,
+     "min": 0.06614125599999898,
+     "ciLow": 0.07147839599999134,
+     "ciHigh": 0.07342511499999091,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -5838,11 +5913,11 @@
     {
      "provider": "daytona",
      "n": 100,
-     "p50": 1.1841479379999802,
-     "p95": 2.541077052999986,
-     "min": 0.7881879589999444,
-     "ciLow": 1.151835518999993,
-     "ciHigh": 1.2748157510000164,
+     "p50": 0.7551533109999727,
+     "p95": 0.9115041480001528,
+     "min": 0.6222935019999859,
+     "ciLow": 0.7465123000000604,
+     "ciHigh": 0.763675589999999,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -6110,11 +6185,11 @@
     {
      "provider": "daytona",
      "n": 100,
-     "p50": 0.31284343999996783,
-     "p95": 0.7698959089999553,
-     "min": 0.23655781499994918,
-     "ciLow": 0.2864186029999983,
-     "ciHigh": 0.3437683610001113,
+     "p50": 0.11611993900011294,
+     "p95": 0.12739999800012447,
+     "min": 0.10804457600001478,
+     "ciLow": 0.11369570800010115,
+     "ciHigh": 0.11802044899994507,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -6316,13 +6391,13 @@
     },
     {
      "provider": "daytona",
-     "n": 0,
-     "p50": null,
-     "p95": null,
-     "min": null,
-     "ciLow": null,
-     "ciHigh": null,
-     "successes": 0,
+     "n": 100,
+     "p50": 6.701715251000133,
+     "p95": 7.56075714599999,
+     "min": 6.30123534299992,
+     "ciLow": 6.660380796999903,
+     "ciHigh": 6.828411751999986,
+     "successes": 100,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -6602,11 +6677,11 @@
     {
      "provider": "daytona",
      "n": 100,
-     "p50": 0.9580007439998445,
-     "p95": 3.242398875999992,
-     "min": 0.5421163790000137,
-     "ciLow": 0.8992599740000442,
-     "ciHigh": 1.0538649949999817,
+     "p50": 2.5722697829999963,
+     "p95": 2.6064810040000013,
+     "min": 2.396023107000161,
+     "ciLow": 2.5364903890000026,
+     "ciHigh": 2.5911977049999404,
      "successes": 100,
      "failures": 0,
      "ourFailures": 0,
@@ -6882,14 +6957,14 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 10.140999410999939,
-     "p95": 336.145918109,
-     "min": 6.387867466999683,
-     "ciLow": 7.513966333999997,
-     "ciHigh": 15.48599002800003,
-     "successes": 30,
-     "failures": 0,
+     "n": 27,
+     "p50": 3.5643944260000135,
+     "p95": 3.581327387999976,
+     "min": 2.4291677119999657,
+     "ciLow": 3.5618584580000023,
+     "ciHigh": 3.568296532999986,
+     "successes": 27,
+     "failures": 3,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -7102,13 +7177,13 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 2.6154444129997865,
-     "p95": 6.827086640999653,
-     "min": 2.093643065000186,
-     "ciLow": 2.340896930999821,
-     "ciHigh": 3.1838336909995415,
-     "successes": 30,
+     "n": 27,
+     "p50": 3.0655681859999895,
+     "p95": 3.4047784140000585,
+     "min": 2.467211034999986,
+     "ciLow": 2.8904408499999845,
+     "ciHigh": 3.309841263999988,
+     "successes": 27,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -7322,14 +7397,14 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 0.6157864249999402,
-     "p95": 0.9737628559999867,
-     "min": 0.3615797930001281,
-     "ciLow": 0.4714323979999972,
-     "ciHigh": 0.8707030890000751,
-     "successes": 30,
-     "failures": 0,
+     "n": 29,
+     "p50": 0.34389665499998956,
+     "p95": 0.39130782599991654,
+     "min": 0.28721884699999645,
+     "ciLow": 0.3322976679999847,
+     "ciHigh": 0.35374599500000475,
+     "successes": 29,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -7594,13 +7669,13 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 1.204096531999996,
-     "p95": 1.435293808999937,
-     "min": 0.7858830830000079,
-     "ciLow": 1.1672768320000033,
-     "ciHigh": 1.3095907809999772,
-     "successes": 30,
+     "n": 29,
+     "p50": 0.6126298339999631,
+     "p95": 0.6860746440000075,
+     "min": 0.5522950370000035,
+     "ciLow": 0.5992148440000019,
+     "ciHigh": 0.636741353999998,
+     "successes": 29,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -7867,11 +7942,11 @@
     {
      "provider": "daytona",
      "n": 30,
-     "p50": 4.5884318940000375,
-     "p95": 6.195132245000001,
-     "min": 3.2532763730000007,
-     "ciLow": 4.260183646999998,
-     "ciHigh": 4.669786424999998,
+     "p50": 2.412285304000019,
+     "p95": 2.8085669459999774,
+     "min": 2.2781705300000032,
+     "ciLow": 2.374757792999968,
+     "ciHigh": 2.4547705129999957,
      "successes": 30,
      "failures": 0,
      "ourFailures": 0,
@@ -8138,13 +8213,13 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 2.764427705000009,
-     "p95": 6.80082173299999,
-     "min": 2.4147606589999997,
-     "ciLow": 2.601906653999991,
-     "ciHigh": 3.642931181999971,
-     "successes": 30,
+     "n": 29,
+     "p50": 0.6001305200000061,
+     "p95": 0.6227371950000524,
+     "min": 0.5642736689999874,
+     "ciLow": 0.5859646959999809,
+     "ciHigh": 0.6041969420000096,
+     "successes": 29,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -8410,13 +8485,13 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 0.2802923230000306,
-     "p95": 0.4572747920001857,
-     "min": 0.23353256999999578,
-     "ciLow": 0.2575602809999837,
-     "ciHigh": 0.30872801299998537,
-     "successes": 30,
+     "n": 29,
+     "p50": 0.14186650200001896,
+     "p95": 0.18073313199999394,
+     "min": 0.1271690079999389,
+     "ciLow": 0.138497183999978,
+     "ciHigh": 0.14878908799999044,
+     "successes": 29,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -8682,13 +8757,13 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 0.3441691189999983,
-     "p95": 0.9623779050000012,
-     "min": 0.29151595999998975,
-     "ciLow": 0.325092564999999,
-     "ciHigh": 0.449169726000051,
-     "successes": 30,
+     "n": 29,
+     "p50": 0.1528898179999669,
+     "p95": 0.16270722999999998,
+     "min": 0.1480163870000397,
+     "ciLow": 0.15131466599999113,
+     "ciHigh": 0.1554088960000081,
+     "successes": 29,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -8941,13 +9016,13 @@
     },
     {
      "provider": "daytona",
-     "n": 30,
-     "p50": 14.688678530999926,
-     "p95": 33.5787877189999,
-     "min": 11.097953854000195,
-     "ciLow": 12.801552904999932,
-     "ciHigh": 17.71676471700007,
-     "successes": 30,
+     "n": 29,
+     "p50": 5.121928941000021,
+     "p95": 5.40617857400002,
+     "min": 4.959045187000004,
+     "ciLow": 5.085121524999966,
+     "ciHigh": 5.134417945000001,
+     "successes": 29,
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
@@ -9201,11 +9276,11 @@
     {
      "provider": "daytona",
      "n": 3,
-     "p50": 1.9952571080000003,
-     "p95": 2.839231536,
-     "min": 1.6579787650000002,
-     "ciLow": 1.6579787650000002,
-     "ciHigh": 2.839231536,
+     "p50": 0.9847583629999991,
+     "p95": 1.1351240009999999,
+     "min": 0.9550863400000017,
+     "ciLow": 0.9550863400000017,
+     "ciHigh": 1.1351240009999999,
      "successes": 3,
      "failures": 0,
      "ourFailures": 0,
@@ -9651,6 +9726,19 @@
      "failures": 0,
      "ourFailures": 0,
      "limitFailures": 0
+    },
+    {
+     "provider": "daytona",
+     "n": 3,
+     "p50": 1.501406740999999,
+     "p95": 1.5050670009999996,
+     "min": 1.2575039110000008,
+     "ciLow": 1.2575039110000008,
+     "ciHigh": 1.5050670009999996,
+     "successes": 3,
+     "failures": 0,
+     "ourFailures": 0,
+     "limitFailures": 0
     }
    ]
   },
@@ -9744,14 +9832,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 9085949.894001195,
-     "p95": 13686739.871875588,
-     "min": 5872314.639455525,
-     "ciLow": 8915114.313766522,
-     "ciHigh": 9253975.060172789,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 24223251.758868475,
+     "p95": 24710988.31177662,
+     "min": 21911162.593579426,
+     "ciLow": 24045335.26747546,
+     "ciHigh": 24315612.171918903,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -10016,14 +10104,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 6939456.4827652,
-     "p95": 10295672.72385082,
-     "min": 5584982.273761955,
-     "ciLow": 6776784.701535822,
-     "ciHigh": 7034213.495766914,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 248349783.59614745,
+     "p95": 339062823.9970434,
+     "min": 213427887.57893896,
+     "ciLow": 246073050.9068858,
+     "ciHigh": 253193988.76010156,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -10288,14 +10376,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 31039.441816217277,
-     "p95": 57030.22296164642,
-     "min": 12108.368990236177,
-     "ciLow": 30299.621494560204,
-     "ciHigh": 31851.515601262232,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 42118.50800771606,
+     "p95": 49163.525702040206,
+     "min": 24436.783306929603,
+     "ciLow": 41272.61156701312,
+     "ciHigh": 45089.1760042038,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -10560,14 +10648,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 1215.4084330019732,
-     "p95": 2867.013633766604,
-     "min": 178.3476188323453,
-     "ciLow": 1084.228372856302,
-     "ciHigh": 1338.6095687944558,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 954.768923869568,
+     "p95": 1070.0167788678057,
+     "min": 213.560450681979,
+     "ciLow": 935.206002989811,
+     "ciHigh": 965.6324986262441,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -10832,14 +10920,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 16184.480042838406,
-     "p95": 28838.01031012419,
-     "min": 2025.3205265077695,
-     "ciLow": 15912.732341804345,
-     "ciHigh": 16598.343988768203,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 27171.923732705338,
+     "p95": 30700.091035935704,
+     "min": 16805.14194462541,
+     "ciLow": 26432.67608296604,
+     "ciHigh": 28017.89902697784,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -11104,14 +11192,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 20227.98357258581,
-     "p95": 29622.51342646765,
-     "min": 166.1914128888809,
-     "ciLow": 18553.92190705638,
-     "ciHigh": 20916.74503992079,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 969.4603002011826,
+     "p95": 1090.37806440107,
+     "min": 764.2175115403699,
+     "ciLow": 956.0465193862318,
+     "ciHigh": 984.3154409855432,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -11376,14 +11464,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 342378.51616246166,
-     "p95": 774722.9683208946,
-     "min": 27986.614527020898,
-     "ciLow": 323914.7065372632,
-     "ciHigh": 348596.2263315137,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 957542.706031547,
+     "p95": 1075820.102709036,
+     "min": 415399.6436650119,
+     "ciLow": 898728.0891142294,
+     "ciHigh": 987467.6469307926,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -11659,14 +11747,14 @@
     },
     {
      "provider": "daytona",
-     "n": 100,
-     "p50": 0.4505336284637451,
-     "p95": 0.6858100000000533,
-     "min": 0.29736198484897614,
-     "ciLow": 0.43033212423324585,
-     "ciHigh": 0.4636781755834818,
-     "successes": 100,
-     "failures": 0,
+     "n": 99,
+     "p50": 1.0308372000000787,
+     "p95": 1.136327000000037,
+     "min": 0.838233199999916,
+     "ciLow": 1.0142744000006587,
+     "ciHigh": 1.0426779999998637,
+     "successes": 99,
+     "failures": 1,
      "ourFailures": 0,
      "limitFailures": 0
     },
@@ -12430,106 +12518,106 @@
    25.343
   ],
   "daytona": [
-   0.769,
+   0.764,
+   0.771,
+   0.777,
+   0.778,
+   0.778,
+   0.78,
+   0.781,
+   0.784,
+   0.787,
+   0.787,
+   0.79,
+   0.79,
+   0.791,
+   0.791,
+   0.792,
+   0.793,
+   0.793,
+   0.794,
+   0.794,
+   0.795,
+   0.796,
+   0.797,
+   0.798,
+   0.798,
+   0.799,
+   0.8,
+   0.8,
+   0.801,
+   0.801,
+   0.802,
+   0.802,
+   0.803,
+   0.803,
+   0.803,
+   0.803,
+   0.804,
+   0.804,
+   0.805,
+   0.806,
+   0.806,
+   0.806,
+   0.807,
+   0.808,
+   0.809,
+   0.809,
+   0.81,
+   0.811,
+   0.811,
+   0.812,
+   0.812,
+   0.813,
+   0.814,
+   0.814,
+   0.814,
+   0.814,
    0.815,
+   0.816,
+   0.817,
+   0.817,
+   0.817,
+   0.819,
+   0.819,
+   0.82,
+   0.821,
+   0.821,
+   0.822,
+   0.822,
+   0.823,
+   0.823,
+   0.823,
+   0.825,
+   0.826,
+   0.826,
+   0.827,
+   0.829,
    0.83,
+   0.832,
+   0.833,
+   0.834,
+   0.835,
+   0.835,
+   0.836,
+   0.836,
+   0.837,
+   0.837,
+   0.843,
+   0.844,
+   0.844,
+   0.847,
+   0.849,
+   0.85,
+   0.85,
    0.851,
-   0.862,
-   0.923,
-   0.927,
-   0.954,
-   0.977,
-   0.99,
-   0.992,
-   1.017,
-   1.017,
-   1.019,
-   1.02,
-   1.042,
-   1.044,
-   1.046,
-   1.065,
-   1.11,
-   1.112,
-   1.158,
-   1.16,
-   1.19,
-   1.196,
-   1.213,
-   1.225,
-   1.227,
-   1.278,
-   1.284,
-   1.289,
-   1.295,
-   1.297,
-   1.302,
-   1.312,
-   1.316,
-   1.347,
-   1.351,
-   1.353,
-   1.362,
-   1.38,
-   1.381,
-   1.384,
-   1.386,
-   1.39,
-   1.393,
-   1.401,
-   1.432,
-   1.438,
-   1.467,
-   1.474,
-   1.484,
-   1.488,
-   1.489,
-   1.498,
-   1.501,
-   1.528,
-   1.534,
-   1.567,
-   1.581,
-   1.619,
-   1.625,
-   1.627,
-   1.628,
-   1.649,
-   1.658,
-   1.671,
-   1.685,
-   1.695,
-   1.709,
-   1.709,
-   1.731,
-   1.732,
-   1.736,
-   1.738,
-   1.756,
-   1.778,
-   1.784,
-   1.79,
-   1.812,
-   1.876,
-   1.895,
-   1.925,
-   1.947,
-   2.005,
-   2.091,
-   2.152,
-   2.354,
-   2.361,
-   2.494,
-   2.521,
-   2.547,
-   2.661,
-   2.745,
-   2.758,
-   2.874,
-   2.964,
-   3.111,
-   3.252,
-   4.383
+   0.853,
+   0.856,
+   0.857,
+   0.858,
+   0.866,
+   0.936,
+   1.001
   ],
   "upstash-ephemeral": [
    0.649,
@@ -13854,13 +13942,9 @@
    6.306
   ]
  },
- "missing": {
-  "burst-25": {
-   "daytona": "stopped-early: in one of its three bursts of 25, one create timed out on Daytona's side (24 of 25 ready), so only 2 of 3 bursts finished and the size is not published; coming in the next update"
-  }
- },
+ "missing": {},
  "sourceNotes": {
-  "pause-resume": "Pause and resume are from the previous run (Oct 22, SDK a2316c3): the provider's own API, which the SDK update does not touch. boxd's is from its Nov 19 re-run in New York. Vercel's is from its Nov 9 run (SBX-103). Baseten's is from its own pause runs (Nov 17), timed from its first command after standby. Instabox's is from its own runs (Nov 18). Maritime's is from its own runs (Nov 24). Buddy's is from its own runs (Nov 25). Archil's is from its own runs (Nov 26). Agent 37's is from its own runs (Nov 28). Tenki's is from its own runs (Nov 30). Tesser's is from its own runs (Dec 3).",
+  "pause-resume": "Pause and resume are from the previous run (Oct 22, SDK a2316c3): the provider's own API, which the SDK update does not touch. boxd's is from its Nov 19 re-run in New York. Vercel's is from its Nov 9 run (SBX-103). Baseten's is from its own pause runs (Nov 17), timed from its first command after standby. Instabox's is from its own runs (Nov 18). Maritime's is from its own runs (Nov 24). Buddy's is from its own runs (Nov 25). Archil's is from its own runs (Nov 26). Agent 37's is from its own runs (Nov 28). Tenki's is from its own runs (Nov 30). Tesser's is from its own runs (Dec 3). Daytona's is from its Dec 10 Daytona v2 rerun.",
   "burst-10": "Maritime's bursts of 10 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts are from a second run on Nov 25 (02:01 UTC) on the same SDK code. Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. Its first burst run started at 01:32 UTC, in the hour that also held this machine's snapshot and cost tests and the end of its main tests, and Buddy answered a burst of 10 with HTTP 429; that run is replaced and its failures aren't counted.",
   "burst-25": "Maritime's bursts of 25 are from a rerun on Nov 24 on the same SDK commit (619307b), each burst started a minute apart to stay inside Maritime's create rate (30 a minute per API key). Its first bursts ran back to back, and Maritime refused the creates past that rate with HTTP 429; that run is replaced and its failures aren't counted, among them one create whose first command found Maritime's service unreachable. Buddy's bursts are from a second run on Nov 25 (02:01 UTC) on the same SDK code. Buddy allows 5,000 API requests an hour per route, resetting on the UTC hour, and our SDK checks a new sandbox's status with GET /sandboxes/{id} every 200 ms. Its first burst run started at 01:32 UTC, in the hour that also held this machine's snapshot and cost tests and the end of its main tests, and Buddy answered a burst of 10 with HTTP 429; that run is replaced and its failures aren't counted."
  },
@@ -13924,21 +14008,6 @@
    },
    {
     "id": "stress261121-boxd-sustained",
-    "suite": "cpu-sustained",
-    "samples": 21
-   },
-   {
-    "id": "stress261121-daytona-cpuburst",
-    "suite": "cpu-burst",
-    "samples": 72
-   },
-   {
-    "id": "stress261121-daytona-survival",
-    "suite": "survival",
-    "samples": 26
-   },
-   {
-    "id": "stress261121-daytona-sustained",
     "suite": "cpu-sustained",
     "samples": 21
    },
@@ -14104,6 +14173,21 @@
    },
    {
     "id": "tes-stress-survival",
+    "suite": "survival",
+    "samples": 26
+   },
+   {
+    "id": "dv2dec10-stress-sustained",
+    "suite": "cpu-sustained",
+    "samples": 21
+   },
+   {
+    "id": "dv2dec10-stress-cpuburst",
+    "suite": "cpu-burst",
+    "samples": 72
+   },
+   {
+    "id": "dv2dec10-stress-survival",
     "suite": "survival",
     "samples": 26
    }
@@ -14405,62 +14489,63 @@
    {
     "provider": "daytona",
     "requestedSize": null,
-    "template": null,
+    "template": "sandbox-bench-node22-py312",
+    "product": "v2-persistent",
     "single": {
      "n": 3,
-     "p50": 8858553.45522498,
-     "p95": 9645067.452794986,
-     "min": 8774344.85093736,
-     "max": 9645067.452794986,
-     "ciLow": 8774344.85093736,
-     "ciHigh": 9645067.452794986
+     "p50": 25751310.607288066,
+     "p95": 26565396.057990126,
+     "min": 24918687.267791167,
+     "max": 26565396.057990126,
+     "ciLow": 24918687.267791167,
+     "ciHigh": 26565396.057990126
     },
     "all": {
      "n": 3,
-     "p50": 8943532.74515301,
-     "p95": 9550244.267570386,
-     "min": 8863709.342784043,
-     "max": 9550244.267570386,
-     "ciLow": 8863709.342784043,
-     "ciHigh": 9550244.267570386
+     "p50": 740397671.4810678,
+     "p95": 760804603.9395422,
+     "min": 693964617.3083626,
+     "max": 760804603.9395422,
+     "ciLow": 693964617.3083626,
+     "ciHigh": 760804603.9395422
     },
     "singleSeconds": {
-     "p50": 22.577,
-     "max": 22.794
+     "p50": 7.767,
+     "max": 8.026
     },
     "allSeconds": {
-     "p50": 22.363,
-     "max": 22.564
+     "p50": 8.644,
+     "max": 9.222
     },
     "consistency": {
      "single": {
-      "p50": 0.943,
-      "min": 0.93
+      "p50": 0.987,
+      "min": 0.945
      },
      "all": {
-      "p50": 0.953,
-      "min": 0.932
+      "p50": 0.865,
+      "min": 0.859
      }
     },
     "trend": {
      "single": {
-      "p50": 1,
-      "min": 0.981
+      "p50": 0.997,
+      "min": 0.982
      },
      "all": {
-      "p50": 1,
-      "min": 0.988
+      "p50": 1.052,
+      "min": 1.03
      }
     },
     "guestVcpus": [
      {
-      "value": 1,
+      "value": 32,
       "count": 3
      }
     ],
     "workers": [
      {
-      "value": 1,
+      "value": 32,
       "count": 3
      }
     ],
@@ -15545,7 +15630,8 @@
      {
       "provider": "daytona",
       "requestedSize": null,
-      "template": null,
+      "template": "sandbox-bench-node22-py312",
+      "product": "v2-persistent",
       "work": {
        "segments": 4,
        "steps": 10000000
@@ -15553,7 +15639,7 @@
       "cohorts": 2,
       "completeCohorts": 2,
       "excluded": {
-       "lowOverlap": 1,
+       "lowOverlap": 0,
        "invalidEvidence": 0
       },
       "incomplete": {
@@ -15571,40 +15657,40 @@
        "provider": 0
       },
       "perSandbox": {
-       "cohorts": 1,
+       "cohorts": 2,
        "single": {
-        "n": 5,
-        "p50": 9123609.224563215,
-        "p95": 9305081.804947255,
-        "min": 8563566.616793033,
-        "max": 9305081.804947255,
-        "mean": 9054909.549059495,
-        "maxOverMin": 1.08658952762744,
-        "cv": 0.028175036065207368
+        "n": 10,
+        "p50": 25935220.93861026,
+        "p95": 26983248.693301953,
+        "min": 24107141.84388955,
+        "max": 26983248.693301953,
+        "mean": 25790431.307524092,
+        "maxOverMin": 1.1193051780272083,
+        "cv": 0.03221727458783412
        },
        "all": {
-        "n": 5,
-        "p50": 8979106.877049513,
-        "p95": 9317329.599981314,
-        "min": 8743141.699182756,
-        "max": 9317329.599981314,
-        "mean": 9033263.214616712,
-        "maxOverMin": 1.0656729492159813,
-        "cv": 0.02165369454950568
+        "n": 10,
+        "p50": 627907212.232207,
+        "p95": 706890842.0095084,
+        "min": 491913912.950004,
+        "max": 706890842.0095084,
+        "mean": 607493946.9248304,
+        "maxOverMin": 1.4370214450131922,
+        "cv": 0.10392762104133002
        }
       },
       "withinCohortMaxOverMin": {
-       "p50": 1.087,
-       "max": 1.087
+       "p50": 1.1,
+       "max": 1.102
       },
       "dispatchSkewMs": {
-       "p50": 1,
+       "p50": 0,
        "max": 1
       },
       "allCompleteS": {
        "n": 2,
-       "p50": 9.575,
-       "max": 9.886
+       "p50": 4.066,
+       "max": 4.35
       }
      },
      {
@@ -16432,7 +16518,8 @@
      {
       "provider": "daytona",
       "requestedSize": null,
-      "template": null,
+      "template": "sandbox-bench-node22-py312",
+      "product": "v2-persistent",
       "windowS": 60,
       "heartbeatS": 10,
       "cohorts": 1,

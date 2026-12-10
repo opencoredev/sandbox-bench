@@ -1,6 +1,6 @@
 {
   "schema": "realistic-site/1",
-  "generatedAt": "2026-11-30T17:42:35.720Z",
+  "generatedAt": "2026-12-10T19:26:58.148Z",
   "coverage": {
     "headline": {
       "attempts": 5,
@@ -46,7 +46,6 @@
       "providers": [
         "boat",
         "boxd",
-        "daytona",
         "e2b",
         "upstash",
         "upstash-ephemeral",
@@ -121,6 +120,11 @@
           "provider": "agent37-vm",
           "reason": "CPU tiers ran on the same-machine headline workloads only; the held-open test ran on Agent 37's default instance type",
           "short": "CPU tier, headline only"
+        },
+        {
+          "provider": "daytona",
+          "reason": "Daytona v2 per-sandbox spending (analytics.api.daytona.com) requires an organization API key rather than a project key, so idle runs have not been run on v2 yet",
+          "short": "no org billing key for v2 idle"
         }
       ]
     }
@@ -260,6 +264,13 @@
       "generatedAt": "2026-11-30T23:53:11.766Z",
       "providers": [
         "agent37-vm"
+      ]
+    },
+    {
+      "name": "results/dv2dec10-realistic-summary",
+      "generatedAt": "2026-12-10T19:26:58.148Z",
+      "providers": [
+        "daytona"
       ]
     }
   ],
@@ -970,18 +981,20 @@
       "notRun": 0,
       "reasons": [],
       "prepare": null,
-      "medianWallS": 138.062,
-      "medianCpuS": 256.669,
+      "medianWallS": 106.646,
+      "medianCpuS": 214.113,
       "cost": {
-        "kind": "billed",
-        "usdPerCompleted": 0.0112404,
-        "wholeMachineUsdPerCompleted": 0.0120901,
+        "kind": "estimate",
+        "usdPerCompleted": 0.00982319,
+        "wholeMachineUsdPerCompleted": 0.00982319,
         "wholeMachineBound": "exact"
       },
       "costNote": null,
       "estimatedPart": null,
-      "eligible": true,
-      "flags": []
+      "eligible": false,
+      "flags": [
+        "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation"
+      ]
     },
     {
       "provider": "e2b",
@@ -1187,7 +1200,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000671296,
+        "usd": 6.71296e-05,
         "labels": [
           "disk at list price"
         ]
@@ -1216,7 +1229,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000659722,
+        "usd": 6.59722e-05,
         "labels": [
           "disk at list price"
         ]
@@ -1646,7 +1659,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000525463,
+        "usd": 5.25463e-05,
         "labels": [
           "disk at list price"
         ]
@@ -1675,7 +1688,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000516975,
+        "usd": 5.16975e-05,
         "labels": [
           "disk at list price"
         ]
@@ -1898,28 +1911,25 @@
       "track": "same-machine",
       "variant": "headline",
       "attempts": 5,
-      "completed": 4,
-      "incomplete": 1,
+      "completed": 5,
+      "incomplete": 0,
       "notRun": 0,
-      "reasons": [
-        {
-          "reason": "check-failed",
-          "runs": 1
-        }
-      ],
+      "reasons": [],
       "prepare": null,
-      "medianWallS": 92.8005,
-      "medianCpuS": 218.127,
+      "medianWallS": 63.414,
+      "medianCpuS": 158.036,
       "cost": {
-        "kind": "billed",
-        "usdPerCompleted": 0.0104858,
-        "wholeMachineUsdPerCompleted": 0.0109428,
+        "kind": "estimate",
+        "usdPerCompleted": 0.00587917,
+        "wholeMachineUsdPerCompleted": 0.00587917,
         "wholeMachineBound": "exact"
       },
       "costNote": null,
       "estimatedPart": null,
-      "eligible": true,
-      "flags": []
+      "eligible": false,
+      "flags": [
+        "unverified estimate: missing rules-confirmed-in-writing and isolated-window-reconciliation"
+      ]
     },
     {
       "provider": "e2b",
@@ -2120,7 +2130,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000364198,
+        "usd": 3.64198e-05,
         "labels": [
           "disk at list price"
         ]
@@ -2149,7 +2159,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000347222,
+        "usd": 3.47222e-05,
         "labels": [
           "disk at list price"
         ]
@@ -2224,35 +2234,6 @@
         "kind": "metered",
         "usdPerCompleted": 0.0113017,
         "wholeMachineUsdPerCompleted": 0.0761128,
-        "wholeMachineBound": "exact"
-      },
-      "costNote": null,
-      "estimatedPart": null,
-      "eligible": false,
-      "flags": []
-    },
-    {
-      "provider": "daytona",
-      "profile": "fix-and-test",
-      "track": "same-machine",
-      "variant": "held-10",
-      "attempts": 3,
-      "completed": 2,
-      "incomplete": 1,
-      "notRun": 0,
-      "reasons": [
-        {
-          "reason": "check-failed",
-          "runs": 1
-        }
-      ],
-      "prepare": null,
-      "medianWallS": 712.598,
-      "medianCpuS": 339.257,
-      "cost": {
-        "kind": "billed",
-        "usdPerCompleted": 0.0983415,
-        "wholeMachineUsdPerCompleted": 0.0986926,
         "wholeMachineBound": "exact"
       },
       "costNote": null,
@@ -2468,30 +2449,6 @@
       "flags": []
     },
     {
-      "provider": "daytona",
-      "profile": "fix-and-test",
-      "track": "same-machine",
-      "variant": "held-60",
-      "attempts": 3,
-      "completed": 0,
-      "incomplete": 3,
-      "notRun": 0,
-      "reasons": [
-        {
-          "reason": "check-failed",
-          "runs": 3
-        }
-      ],
-      "prepare": null,
-      "medianWallS": null,
-      "medianCpuS": null,
-      "cost": null,
-      "costNote": null,
-      "estimatedPart": null,
-      "eligible": false,
-      "flags": []
-    },
-    {
       "provider": "e2b",
       "profile": "fix-and-test",
       "track": "same-machine",
@@ -2694,30 +2651,6 @@
       "flags": []
     },
     {
-      "provider": "daytona",
-      "profile": "fix-and-test",
-      "track": "same-machine",
-      "variant": "zero-wait",
-      "attempts": 3,
-      "completed": 3,
-      "incomplete": 0,
-      "notRun": 0,
-      "reasons": [],
-      "prepare": null,
-      "medianWallS": 112.2,
-      "medianCpuS": 329.794,
-      "cost": {
-        "kind": "billed",
-        "usdPerCompleted": 0.0100129,
-        "wholeMachineUsdPerCompleted": 0.0103822,
-        "wholeMachineBound": "exact"
-      },
-      "costNote": null,
-      "estimatedPart": null,
-      "eligible": false,
-      "flags": []
-    },
-    {
       "provider": "e2b",
       "profile": "fix-and-test",
       "track": "same-machine",
@@ -2810,7 +2743,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000455247,
+        "usd": 4.55247e-05,
         "labels": [
           "disk at list price"
         ]
@@ -2839,7 +2772,7 @@
       },
       "costNote": null,
       "estimatedPart": {
-        "usd": 0.0000439815,
+        "usd": 4.39815e-05,
         "labels": [
           "disk at list price"
         ]
@@ -3853,50 +3786,6 @@
       "transitions": []
     },
     {
-      "provider": "daytona",
-      "idle": "zero-wait",
-      "runs": 3,
-      "completed": 3,
-      "costKind": "billed",
-      "medianCostUsd": 0.0100504,
-      "changeVsZeroWait": null,
-      "status": "settled",
-      "statuses": [],
-      "estimatedPart": null,
-      "medianWakeMs": 129,
-      "transitions": []
-    },
-    {
-      "provider": "daytona",
-      "idle": "held-10",
-      "runs": 3,
-      "completed": 2,
-      "costKind": "billed",
-      "medianCostUsd": 0.0655776,
-      "changeVsZeroWait": 5.5249,
-      "status": "settled",
-      "statuses": [],
-      "estimatedPart": null,
-      "medianWakeMs": 253,
-      "transitions": []
-    },
-    {
-      "provider": "daytona",
-      "idle": "held-60",
-      "runs": 3,
-      "completed": 0,
-      "costKind": "billed",
-      "medianCostUsd": 0.0904276,
-      "changeVsZeroWait": 7.99745,
-      "status": "settled",
-      "statuses": [],
-      "estimatedPart": null,
-      "medianWakeMs": 1839,
-      "transitions": [
-        "running -> stopped"
-      ]
-    },
-    {
       "provider": "e2b",
       "idle": "zero-wait",
       "runs": 3,
@@ -4047,7 +3936,7 @@
       "status": "settled",
       "statuses": [],
       "estimatedPart": {
-        "usd": 0.0000432099,
+        "usd": 4.32099e-05,
         "labels": [
           "disk at list price"
         ]
@@ -4104,7 +3993,7 @@
       "status": "settled",
       "statuses": [],
       "estimatedPart": {
-        "usd": 0.0000455247,
+        "usd": 4.55247e-05,
         "labels": [
           "disk at list price"
         ]

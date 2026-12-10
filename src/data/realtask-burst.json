@@ -1295,23 +1295,121 @@
     },
     {
       "provider": "daytona",
-      "tasks": [],
-      "medianWallS": null,
-      "medianUploadS": null,
-      "completed": 0,
-      "attempts": 0,
-      "roundAllDoneS": [],
+      "tasks": [
+        {
+          "round": 1,
+          "wallS": 67.135,
+          "uploadS": 6.357,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 65.19,
+          "uploadS": 4.752,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 68.05,
+          "uploadS": 6.595,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 67.827,
+          "uploadS": 6.822,
+          "completed": true
+        },
+        {
+          "round": 1,
+          "wallS": 65.73,
+          "uploadS": 4.869,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 66.082,
+          "uploadS": 4.655,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 67.997,
+          "uploadS": 6.498,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 64.85,
+          "uploadS": 3.538,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 67.483,
+          "uploadS": 6.657,
+          "completed": true
+        },
+        {
+          "round": 2,
+          "wallS": 67.388,
+          "uploadS": 6.033,
+          "completed": true
+        }
+      ],
+      "medianWallS": 67.262,
+      "medianUploadS": 6.195,
+      "completed": 10,
+      "attempts": 10,
+      "roundAllDoneS": [
+        68.051,
+        67.997
+      ],
+      "burstRounds": [
+        {
+          "round": 1,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 68.051
+        },
+        {
+          "round": 2,
+          "size": 5,
+          "admitted": 5,
+          "allDoneS": 67.997
+        }
+      ],
+      "skippedBurstRounds": [],
+      "harnessFailures": [],
       "solo": {
-        "tasks": [],
-        "completed": 0,
-        "attempts": 0
+        "tasks": [
+          {
+            "round": 1,
+            "wallS": 62.747,
+            "uploadS": 1.858,
+            "completed": true
+          },
+          {
+            "round": 2,
+            "wallS": 64.297,
+            "uploadS": 2.115,
+            "completed": true
+          }
+        ],
+        "completed": 2,
+        "attempts": 2
       },
-      "soloMedianWallS": null,
-      "soloMedianUploadS": null,
-      "slowdown": null,
-      "slowdownWithoutUpload": null,
-      "status": "not-run",
-      "reason": "Daytona's account allows 10 vCPU in total; 5 tasks x 4 vCPU = 20 vCPU does not fit"
+      "soloMedianWallS": 63.522,
+      "soloMedianUploadS": 1.987,
+      "slowdown": 1.059,
+      "slowdownWithoutUpload": 0.994,
+      "slowdownWithheld": null,
+      "status": "ran",
+      "run": {
+        "id": "dv2dec10-rtb",
+        "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+        "startedAt": "2026-12-10T18:37:20.704Z"
+      }
     },
     {
       "provider": "maritime",

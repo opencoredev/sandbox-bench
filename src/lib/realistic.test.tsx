@@ -476,10 +476,10 @@ describe("statuses and billing", () => {
     assert.match(costCovers, /through confirmed deletion/);
     assert.match(line, /through confirmed deletion/);
     // Upstash bills storage on its own line, apart from the compute charge both products report
-    // (harness billing rules), and Daytona's analytics price itemizes disk, so no storage is unknown.
+    // (harness billing rules), and Daytona v2 is priced as a list-price estimate with disk included.
     assert.match(line, /Upstash Box and Upstash Ephemeral Box's billing leaves disk out, so disk is added at list price/);
     assert.doesNotMatch(line, /isn't known whether the billing source includes disk/);
-    assert.doesNotMatch(line, /Daytona/);
+    assert.match(line, /Daytona.*priced at the machine's list price, disk included/);
     assert.match(line, /Data transfer is counted only in Vercel Sandbox's headline costs, because it bills it; its held-open costs leave it out and are understated/);
     assert.match(line, /Retained snapshots after deletion, and data transfer for every other provider, are outside the task cost; this pilot doesn't measure them/);
   });
@@ -818,7 +818,7 @@ describe("final review", () => {
   test("the idle chart's not-tested note is one sentence, grouped by short reason", () => {
     const html = renderToStaticMarkup(<IdleChart />);
     const text = html.replace(/<[^>]+>/g, "");
-    assert.match(text, /Not in this test: Freestyle, Luxor, Baseten, Beam and Buddy \(no billing data we can read\), Superserve and Tesser \(account totals only\), Maritime \(paused disk not in its usage API\) and Microsandbox \(stopped disk not in its usage API\)\./);
+    assert.match(text, /Not in this test: Freestyle, Luxor, Baseten, Beam and Buddy \(no billing data we can read\), Superserve and Tesser \(account totals only\), Maritime \(paused disk not in its usage API\), Microsandbox \(stopped disk not in its usage API\) and Daytona \(no org billing key for v2 idle\)\./);
     const task = renderToStaticMarkup(<TaskCost track={tracks.default} />).replace(/<[^>]+>/g, "");
     assert.doesNotMatch(task, /Completed ?not run/, "a provider that wasn't run never reads as completed");
   });
@@ -1032,7 +1032,7 @@ describe("page", () => {
         assert.match(html, />15-min steady · 4 vCPU<\/span>/);
       }
       const text = html.replace(/<[^>]+>/g, "");
-      assert.match(text, /104M ops\/s/);
+      assert.match(text, /105M ops\/s/);
     }
   });
 
@@ -1056,17 +1056,17 @@ describe("page", () => {
     });
     assert.deepEqual(steady, { provider: "archil", tied: ["tenki"], value: "104M" });
     assert.equal(sustainedLeader({ providers: [] }), null);
-    // On the published data Superserve and Instabox both print 82s for fix and test on Same machine,
-    // behind Tesser's 63s and Archil's 67s: the tile crowns Tesser alone, and the two behind them still tie.
+    // On the published data Tesser (63.3s) and Daytona v2 (63.4s) both print 63s for fix and test on Same machine,
+    // ahead of Archil's 67s and Superserve/Instabox's 82s tie.
     const timed = taskTimes(tracks["same-spec"], "fix-and-test").timed.map((t) => ({ provider: t.provider, seconds: t.medianWallS }));
-    assert.deepEqual(leaders(timed), { provider: "tesser", tied: [], value: "63s" });
-    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser")), { provider: "archil", tied: [], value: "67s" });
-    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser" && t.provider !== "archil")), { provider: "superserve", tied: ["instabox"], value: "82s" });
+    assert.deepEqual(leaders(timed), { provider: "tesser", tied: ["daytona"], value: "63s" });
+    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser" && t.provider !== "daytona")), { provider: "archil", tied: [], value: "67s" });
+    assert.deepEqual(leaders(timed.filter((t) => t.provider !== "tesser" && t.provider !== "daytona" && t.provider !== "archil")), { provider: "superserve", tied: ["instabox"], value: "82s" });
     const html = renderToStaticMarkup(<StatStrip track={tracks["same-spec"]} />);
     const fix = html.slice(html.indexOf("Real coding task"), html.indexOf("Cheapest task"));
     assert.match(fix, /63s/);
     assert.match(fix, />Tesser</);
-    assert.doesNotMatch(fix, /Tied with/);
+    assert.match(fix.replace(/<[^>]+>/g, ""), /Tied with Daytona/);
     // Tesser and boxd have no 4 vCPU, 8 GiB size, so their leads on Same machine name the machines they measured.
     assert.match(fix, /Machine differs: 4 vCPU, 15 GiB/);
     const pause = html.slice(html.indexOf("Pause + resume"), html.indexOf("Save snapshot"));

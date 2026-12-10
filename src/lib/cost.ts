@@ -120,6 +120,10 @@ const estimateSources: Partial<Record<ProviderId, { tag: string; why: string }>>
     tag: "estimate from list price",
     why: "Buddy's list price per started minute on our measured sandbox lifetime; Buddy has no public usage or billing API to check it against",
   },
+  daytona: {
+    tag: "estimate from list price",
+    why: "Daytona's published rates ($0.0504/vCPU-h, $0.0162/GiB-h and $0.000108/GiB-h above 5 GiB free disk) on our measured sandbox lifetime; Daytona v2's per-sandbox spending API (analytics.api.daytona.com) requires an organization API key rather than a project key",
+  },
   tesser: {
     tag: "estimate from list price",
     why: "Tesser's list price per second awake on our measured sandbox lifetime; Tesser's usage API reports only an organization total, not each sandbox's",
@@ -284,7 +288,12 @@ export const billingBases: Record<ProviderId, BillingBasis> = {
   "upstash-ephemeral": upstashBasis,
   e2b: { kind: "machine", label: existsLabel, evidence: "Its usage events price the sandbox's vCPU count and memory over its running time." },
   boat: { kind: "machine", label: existsLabel, evidence: "A flat rate per machine size, billed per second." },
-  daytona: { kind: "unconfirmed", evidence: "Published hourly rates; our data doesn't say whether they apply to the allocation or to use." },
+  daytona: {
+    kind: "machine",
+    label: "bills reserved vCPU, RAM and disk while running, and disk alone while paused",
+    evidence:
+      "daytona.io/docs/en/billing (checked Dec 10, 2026): pay-as-you-go billing on reserved vCPU ($0.0504/vCPU-h), RAM ($0.0162/GiB-h) and disk ($0.000108/GiB-h above 5 GiB free) while a VM sandbox runs, and reserved disk alone while paused. Per-sandbox spending on analytics.api.daytona.com requires an organization API key rather than a project key, so v2 costs here are list-price estimates on our measured sandbox lifetimes.",
+  },
   superserve: { kind: "unconfirmed", evidence: "Published vCPU and GiB-hour rates; our data doesn't say whether they apply to the allocation or to use." },
   freestyle: { kind: "unconfirmed", evidence: "Published overage rates and no billing API; our data doesn't say whether they apply to the allocation or to use." },
   tenki: { kind: "unconfirmed", evidence: "Per-second pricing and no billing API; our data doesn't say whether it applies to the allocation or to use." },

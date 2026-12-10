@@ -17,11 +17,12 @@ import type { EstimatedPart } from "@/lib/realistic";
 import { providerNotes } from "@/lib/seo/provider";
 
 // Archil's quick-task cost is the usage cost its per-sandbox usage API reports, unsettled. Every
-// label and export says so for Archil only; Daytona (also billed and unsettled) and Upstash Box
-// (billed and settled) are pinned to read exactly as before. Run with `bun test`.
+// label and export says so for Archil only; Superserve and Upstash Box (both billed and settled)
+// are pinned to read exactly as before (Daytona v2 moved to list-price estimates on same-spec and
+// unpriced on default). Run with `bun test`.
 
 const usageTag = "usage cost, unsettled";
-const others = ["daytona", "upstash"] as const satisfies readonly ProviderId[];
+const others = ["superserve", "upstash"] as const satisfies readonly ProviderId[];
 
 /** A provider's per-1,000 amount on a track, as the site prints it in tight cells. */
 function tight(track: TrackId, id: ProviderId) {
@@ -57,9 +58,9 @@ describe("item 1: the home page's cost bars and tables tag Archil's usage cost",
       assert.ok(li.includes(amounts[id]) && li.includes(usageTag), "phone row");
     });
 
-    test(`${id}: Daytona's and Upstash Box's cells are the bare amount, as before`, () => {
+    test(`${id}: Superserve's and Upstash Box's cells are the bare amount, as before`, () => {
       const html = renderToStaticMarkup(<CostTable track={tracks[id]} />);
-      for (const [o, name] of [["daytona", "Daytona"], ["upstash", "Upstash Box"]] as const) {
+      for (const [o, name] of [["superserve", "Superserve"], ["upstash", "Upstash Box"]] as const) {
         const { tr, li } = rowsFor(html, name);
         assert.ok(tr.includes(`<td class="py-s pr-5 font-mono text-xs whitespace-nowrap tabular-nums">${tight(id, o)}</td>`), `${o} desktop`);
         assert.ok(li.includes(`<span class="font-mono text-xs tabular-nums">${tight(id, o)}</span>`), `${o} phone`);
@@ -92,7 +93,7 @@ describe("item 2: results.json and results.md tell Archil's usage cost apart", (
         assert.ok(!("origin" in c), `${o} has no origin`);
         assert.deepEqual(Object.keys(c), ["kind", "perTaskUsd", "per1000TasksUsd", "confidence", "tasks", "source", "basis", "settled", "billingStatus", "billingVerified", "statusNote", "tag"]);
       }
-      for (const o of ["daytona", "upstash"] as const) {
+      for (const o of others) {
         const c = providerOf(id, o).costPerTask;
         assert.ok("tag" in c && c.tag === "billed", `${o}'s tag`);
       }
@@ -105,7 +106,7 @@ describe("item 2: results.json and results.md tell Archil's usage cost apart", (
     assert.ok(llmsTxt().includes('`origin: "usage-api"` marks a usage cost (Archil)'));
   });
 
-  test("results.md's Cost kind column says usage cost for Archil and billed for Daytona and Upstash Box", () => {
+  test("results.md's Cost kind column says usage cost for Archil, billed for Superserve and Upstash Box, and estimate/none for Daytona v2", () => {
     // The "Machines and cost" table of each track: the lines after its header, up to the blank line.
     const tables = agentMarkdown()
       .split("| Provider | Asked for |")
@@ -115,8 +116,9 @@ describe("item 2: results.json and results.md tell Archil's usage cost apart", (
     assert.ok(tables.every((t) => t[0]?.includes(" Cost kind |")));
     const kindOf = (name: string) => tables.flatMap((t) => t.filter((l) => l.startsWith(`| ${name} |`)).map((l) => l.split("|")[8]?.trim()));
     assert.deepEqual(kindOf("Archil"), ["usage cost", "usage cost"]);
-    assert.deepEqual(kindOf("Daytona"), ["billed", "billed"]);
+    assert.deepEqual(kindOf("Superserve"), ["billed", "billed"]);
     assert.deepEqual(kindOf("Upstash Box"), ["billed", "billed"]);
+    assert.deepEqual(kindOf("Daytona"), ["estimate", "none"]);
   });
 });
 

@@ -98,7 +98,7 @@ describe("published wave2 data integrity", () => {
 
   test("key live benchmark figures match the generated dataset", () => {
     const b1000 = rankBursts(wave2.burst1000).ran;
-    assert.equal(b1000.length, 10);
+    assert.equal(b1000.length, 11);
     assert.equal(b1000[0]?.provider, "superserve");
     assert.equal(b1000[0]?.survived, 1000);
     assert.equal(b1000[1]?.provider, "upstash-ephemeral");
@@ -111,7 +111,8 @@ describe("published wave2 data integrity", () => {
     const wtA = rankWorktreePhaseA(wave2.worktreeTypecheck);
     assert.equal(wtA.measured[0]?.provider, "tenki");
     const wtB = rankWorktreePhaseB(wave2.worktreeTypecheck);
-    assert.equal(wtB.measured[0]?.provider, "tesser");
+    assert.equal(wtB.measured[0]?.provider, "daytona");
+    assert.equal(wtB.measured[1]?.provider, "tesser");
 
     const bpw = rankBrowser(wave2.browserPlaywright);
     assert.equal(bpw.completed[0]?.provider, "archil");
@@ -147,7 +148,8 @@ describe("wave2 chart rendering", () => {
 
     assert.match(text100, /6 local Tesser adapter commits/);
     assert.match(text100, /suspected account cap/);
-    assert.match(text100, /HTTP 400 from POST \/sandbox/);
+    assert.match(text100, /All 100 became ready in 2\.9 s/);
+    assert.match(text1000, /HTTP 429 LIMIT_EXCEEDED/);
   });
 
   test("Real tasks keeps Fix and test first and includes all three Wave-2 tabs with exact subtitles", () => {
@@ -174,7 +176,6 @@ describe("wave2 chart rendering", () => {
     const chromeText = textOf(renderToStaticMarkup(<BrowserPlaywrightChart data={wave2} />));
     assert.match(chromeText, /Open real Chrome, click through an app, take screenshots &amp; PDF · Median seconds · Lower is better/);
     assert.match(chromeText, /zombie Chromium/);
-    assert.match(chromeText, /suspected concurrent limit/);
     assert.match(chromeText, /No result for/);
 
     const dbText = textOf(renderToStaticMarkup(<FullstackDbChart data={wave2} />));

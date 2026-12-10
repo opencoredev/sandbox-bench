@@ -41,6 +41,20 @@ export interface Update {
 
 export const updates = [
   {
+    slug: "daytona-v2",
+    date: "2026-12-10",
+    title: "Daytona v2 rerun",
+    text: "Daytona moved Linux sandboxes from Docker containers to persistent Linux 6.18 microVMs on v2. On 4 vCPU and 8 GiB, Fix and test dropped from 93 s to 63 s (tying for fastest), 100 tool calls dropped from 12.3 s to 4.77 s (1st of 20), 15-minute sustained CPU jumped from 36.5M to 105M ops/s (1st of 17), real memory pause/resume works, and warm TypeScript checks led the field at 1.69 s.",
+    body: [
+      "Daytona launched its v2 platform (api.daytona.com), moving Linux sandboxes from Docker containers to persistent Linux 6.18.57 microVMs on 5th Gen AMD EPYC (Zen 5) hosts with Ashburn, Virginia egress, higher concurrency limits (100 concurrent sandboxes on our account), outbound internet enabled, and signed preview URLs.",
+      "We reran Daytona across every suite on Dec 10 (UTC) on sandbox-sdk commit 954fa1be in persistent mode with our Node 22 + Python 3.12 image (v2's stock image omits Node). On 4 vCPU and 8 GiB, cold start fell from 1.25 s to 0.74 s (98 of 100; 2 create timeouts), a shell command from 134 ms to 38 ms (1st of 20), 100 tool calls from 12.3 s to 4.77 s (1st of 20), snapshots from 7.35 s to 4.69 s (28 of 30; 2 transient ECONNRESET failures; restore was slower at 2.90 s vs 2.38 s on v0), and bursts of 25 from 5.26 s to 1.22 s. Preview tests sped up across the board (dev server 0.55 s down from 2.56 s, preview first byte 0.14 s down from 0.25 s, edit loop 0.14 s down from 0.31 s), and real memory pause and resume keep running processes alive (8.04 s total: 5.27 s pause, 2.56 s resume).",
+      "On the real coding tasks at 4 vCPU and 8 GiB, Fix and test finished 5 of 5 in 63 s (down from 93 s and 4 of 5 on v0, tying Tesser's 16 GiB run for fastest) and Build finished 5 of 5 in 107 s (down from 138 s). With the old 10 vCPU cap lifted, Daytona ran Real tasks, 5 at once for the first time, finishing 10 of 10 with a 67 s per-task median against 64 s alone (1.06x; 0.99x without upload). On the Wave-2 suites, 100 at once reached 100 of 100 ready in 2.86 s (99 survived; 1 survival exec timed out) and qualified for the 1,000-sandbox wave, where the account's 100-sandbox limit capped the wave at 100 ready and 100 survived. Push code and typecheck finished in 13.1 s from a snapshot and 1.69 s on warm edits (fastest of 20), headless Chrome ran in 1.73 s (2 of 2, up from failed on v0), and Postgres + Redis integration tests finished in 10.6 s at 3,156 tx/s (up from 15.2 s and 2,286 tx/s).",
+      "On the like-for-like checks, Daytona v2 ran as a real microVM with honest 4 vCPU and 7.77 GiB visibility (no leaked host CPUs), completed 10 parallel 4-vCPU sandboxes at 99.9% of solo speed (up from failed 1 of 10 on v0), confirmed in-RAM suspend/resume, and topped 15-minute sustained CPU at 105M ops/s with 101% retention (1st of 17, up from 36.5M on v0). Because Daytona v2's per-sandbox spending API (analytics.api.daytona.com) requires an organization API key rather than a project key, v2 costs on 4 vCPU and 8 GiB are list-price estimates on our measured sandbox lifetimes ($0.76 per 1,000 quick tasks, $5.88 for Fix and test, and $9.82 for Build), and held-open idle billing has not been run on v2 yet. Default-track sandboxes reserve 0.5 physical cores (1 vCPU), 1 GiB RAM and 0.5 GiB disk while bursting up to 32 vCPUs and a 250.9 GiB sparse overlay.",
+    ],
+    charts: { kind: "provider", provider: "daytona" },
+    home: { section: "startup", tab: "cold", label: "Start-up" },
+  },
+  {
     slug: "agent37-vm",
     date: "2026-12-06",
     title: "Agent 37 VM added as a CPU tier",

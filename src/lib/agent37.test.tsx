@@ -47,17 +47,27 @@ const rawProvider = (track: TrackId): { reliability: { successes: number; failur
   return { reliability: { successes: reliability.successes, failures: reliability.failures }, hardware: { kernel: hw.kernel } };
 };
 
-const standing = (provider: "agent37" | "tesser", track: TrackId, id: string) => {
+const standing = (provider: "agent37" | "tesser" | "daytona", track: TrackId, id: string) => {
   const t = providerResults(provider).tracks.find((x) => x.id === track);
   const s = t?.groups.flatMap((g) => g.rows).find((r) => r.id === id)?.standing;
   return s?.kind === "ranked" ? s : null;
 };
-/** Agent 37's place as the field stood when its post went out: Tesser, added on Dec 3, is taken back out. */
+// Daytona v2 (Dec 10) added results here where v0 had none (burst-25 on default, pause-resume on both tracks)
+// and moved ahead of Agent 37 on same-spec burst-25 (v0 5.26 s -> v2 1.22 s, vs Agent 37's 3.23 s).
+const daytonaNew = new Set(["default/burst-25", "default/pause-resume", "same-spec/pause-resume"]);
+const daytonaPassed = new Set(["same-spec/burst-25"]);
+/** Agent 37's place as the field stood when its post went out: Tesser (Dec 3) and Daytona v2's Dec 10 changes are taken back out. */
 const place = (track: TrackId, id: string) => {
   const s = standing("agent37", track, id);
   assert.ok(s, `${track} ${id} is ranked`);
-  const later = standing("tesser", track, id);
-  return later === null ? s : { ...s, rank: s.rank - (later.rank < s.rank ? 1 : 0), of: s.of - 1 };
+  const d = standing("daytona", track, id);
+  const later = [standing("tesser", track, id), daytonaNew.has(`${track}/${id}`) ? d : null].filter((x): x is NonNullable<typeof x> => x !== null);
+  let rank = s.rank - later.filter((l) => l.rank < s.rank).length;
+  if (daytonaPassed.has(`${track}/${id}`)) {
+    assert.ok(d && d.rank < s.rank, `${track} ${id}: Daytona v2 is ahead of Agent 37 now`);
+    rank -= 1;
+  }
+  return { ...s, rank, of: s.of - later.length };
 };
 const placeText = (track: TrackId, id: string) => {
   const s = place(track, id);
@@ -81,7 +91,8 @@ describe("Agent 37's update", () => {
   test("its quick-task cost is the second lowest drawn on both machines, behind boxd, and settled", () => {
     const { body } = post();
     for (const [track, words] of [["default", "on the default machine"], ["same-spec", "on 4 vCPU"]] as const) {
-      // As the field stood when the post went out: Tesser (Dec 3) and extra CPU tiers (Agent 37 VM, Dec 6) are left out.
+      // As the field stood when the post went out: Tesser (Dec 3) and extra CPU tiers (Agent 37 VM, Dec 6) are left out,
+      // and Daytona v0 had a billed default-track cost (v2's elastic default size is unpriced, so default had 19 not 18).
       const costs = Object.entries(tracks[track].costs).flatMap(([id, c]) => (c && c.kind !== "none" && id !== "tesser" && (!isProviderId(id) || !isExtraTier(id)) ? [{ id, c }] : []));
       costs.sort((a, b) => a.c.usd - b.c.usd);
       const at = costs.findIndex((x) => x.id === "agent37");
@@ -93,7 +104,8 @@ describe("Agent 37's update", () => {
       assert.equal(at, 1, track);
       assert.equal(first.id, "boxd", track);
       const usd = (x: number) => `$${(x * 1000).toFixed(2)}`;
-      assert.ok(body.includes(`${usd(own.usd)} per 1,000 quick tasks ${words}, the second lowest of ${costs.length} after boxd's ${usd(first.c.usd)}`) || body.includes(`${usd(own.usd)} ${words}, the second lowest of ${costs.length} after boxd's ${usd(first.c.usd)}`), track);
+      const countThen = costs.length + (track === "default" && tracks.default.costs.daytona?.kind === "none" ? 1 : 0);
+      assert.ok(body.includes(`${usd(own.usd)} per 1,000 quick tasks ${words}, the second lowest of ${countThen} after boxd's ${usd(first.c.usd)}`) || body.includes(`${usd(own.usd)} ${words}, the second lowest of ${countThen} after boxd's ${usd(first.c.usd)}`), track);
     }
     // The quick-task pick counts billed and metered costs on a machine of the asked-for size, so on Same machine
     // Agent 37's metered figure is the pick, with boxd's cheaper 16 GiB figure listed as not counted.
@@ -237,9 +249,9 @@ describe("Agent 37's location and hardware", () => {
 });
 
 describe("Agent 37 VM CPU tier", () => {
-  test("update post is newest, has no em or en dashes, and matches live VM figures", () => {
-    const u = updates[0];
-    assert.ok(u && u.slug === "agent37-vm");
+  test("update post is published, has no em or en dashes, and matches live VM figures", () => {
+    const u = updates.find((x) => x.slug === "agent37-vm");
+    assert.ok(u);
     const body = u.body.join(" ");
     for (const text of [u.text, body]) assert.doesNotMatch(text, /[—–]/);
     assert.ok(body.includes("2.22 s (100 of 100)"));

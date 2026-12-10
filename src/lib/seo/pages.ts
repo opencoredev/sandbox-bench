@@ -60,10 +60,10 @@ export type SitePath = "/" | typeof providersPath | typeof forProvidersPath | Pr
  * picked up on their own: see lastModified.
  */
 const contentDates = {
-  "/": "2026-12-08",
+  "/": "2026-12-10",
   "/providers/e2b/": "2026-11-30",
-  "/providers/": "2026-12-08",
-  "/providers/daytona/": "2026-11-30",
+  "/providers/": "2026-12-10",
+  "/providers/daytona/": "2026-12-10",
   "/providers/superserve/": "2026-11-30",
   "/providers/upstash/": "2026-11-30",
   "/providers/upstash-ephemeral/": "2026-11-30",
@@ -80,12 +80,12 @@ const contentDates = {
   "/providers/archil/": "2026-11-30",
   "/providers/agent37/": "2026-12-06",
   "/providers/tesser/": "2026-12-05",
-  "/compare/e2b-vs-daytona/": "2026-12-07",
+  "/compare/e2b-vs-daytona/": "2026-12-10",
   "/compare/upstash-box-vs-e2b/": "2026-12-07",
-  "/compare/upstash-box-vs-daytona/": "2026-12-07",
+  "/compare/upstash-box-vs-daytona/": "2026-12-10",
   "/alternatives/e2b/": "2026-11-30",
   "/for-providers/": "2026-11-19",
-  "/updates/": "2026-12-06",
+  "/updates/": "2026-12-10",
   "/updates/every-provider-on-real-tasks/": "2026-11-19",
   "/updates/beam-added/": "2026-11-19",
   "/updates/real-tasks-timed/": "2026-11-19",
@@ -104,6 +104,7 @@ const contentDates = {
   "/updates/agent37-vm-instance-type/": "2026-12-06",
   "/updates/wave-2-scale-and-real-workflows/": "2026-12-06",
   "/updates/agent37-vm/": "2026-12-06",
+  "/updates/daytona-v2/": "2026-12-10",
 } as const satisfies Record<SitePath, string>;
 
 /** Every published run window: both tracks' and the By location runs'. */
