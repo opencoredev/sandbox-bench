@@ -122,7 +122,7 @@ export function WorktreeTypecheckChart({ data, showAllTiers = false }: { data: W
           ...phaseB.failed.map((f) => ({ about: showAllTiers ? undefined : f.provider, text: <><Who id={f.provider} />: no result ({f.reason}).</> })),
           ...phaseA.unsupported.map((u) => ({ about: showAllTiers ? undefined : u.provider, text: <><Who id={u.provider} />: From snapshot not run ({u.reason}).</> })),
           { lead: "Work", text: "A 746-file TypeScript monorepo. Warm edit sends an incremental edit to a live sandbox and runs incremental tsc. From snapshot boots a fresh sandbox from a saved repo snapshot, syncs a dirty worktree diff, and runs a full tsc check. Every run verifies a per-attempt type-check witness." },
-          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Few runs, so read small gaps as noise.` },
+          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits; Daytona ran on Dec 10, 2026 on v2, SDK commit d3e3233 / harness 954fa1b). Few runs, so read small gaps as noise.` },
         ]}
       />
     </>
@@ -166,7 +166,7 @@ export function BrowserPlaywrightChart({ data, showAllTiers = false }: { data: W
           { lead: "Work", text: "A self-contained fixture app served on 127.0.0.1 inside the sandbox (500 rows, filter, pagination, modal, 3-step form, canvas chart, per-attempt watermark). Headless Chromium runs 20 Playwright actions including 3 full-page PNG screenshots and 1 PDF export, all verified on the host. No external network during the timed span." },
           { lead: "Setup", text: "None of the providers shipped a preinstalled Playwright with working Chromium, so each sandbox installed playwright-core 1.65.1 and Chromium before the timer started; setup time appears in the hover card." },
           { lead: "/dev/shm", text: "Each run started without --disable-dev-shm-usage so Chromium used /dev/shm. Zero /dev/shm crashes occurred across completed runs, including Upstash at 256 MB." },
-          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Fresh sandbox per attempt; all created sandboxes were confirmed deleted.` },
+          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits; Daytona ran on Dec 10, 2026 on v2, SDK commit d3e3233 / harness 954fa1b). Fresh sandbox per attempt; all created sandboxes were confirmed deleted.` },
         ]}
       />
     </>
@@ -210,7 +210,7 @@ export function FullstackDbChart({ data, showAllTiers = false }: { data: Wave2Da
           ...failed.map((f) => ({ text: <><Who id={f.provider} />: no result ({f.reason}).</> })),
           { lead: "Work", text: "Starts native Postgres (fsync on, non-tmpfs data directory) and Redis inside the sandbox, seeds 100,000 rows, and runs 50 parallel integration tests (2,250 commits, 2,800 assertions). The bar is total work time (boot + seed + tests); hover or focus any bar for the phase breakdown and transaction throughput (tx/s)." },
           { lead: "Throughput", text: "Transaction throughput (tx/s) during the 50 parallel tests ranged from 1,020 tx/s (Buddy) to 4,491 tx/s (Tesser, 16 GiB) and 4,216 tx/s (Archil, 8 GiB)." },
-          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits). Few runs, so read small gaps as noise.` },
+          { lead: "Runs", text: `2 attempts per provider on ${runDay(data.runDate)} (sandbox-sdk commit ${data.sdkCommit}; Tesser ran on ${data.sdkCommit} plus 6 local Tesser adapter commits; Daytona ran on Dec 10, 2026 on v2, SDK commit d3e3233 / harness 954fa1b). Few runs, so read small gaps as noise.` },
         ]}
       />
     </>

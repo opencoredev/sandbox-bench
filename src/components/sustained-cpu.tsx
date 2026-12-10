@@ -72,7 +72,7 @@ function sharedNotes(data: SustainedCpuData): Note[] {
   return [
     {
       lead: "Work",
-      text: `${data.segmentsTarget} back-to-back ${data.segmentDurationS}-second segments of 32-bit LCG arithmetic with 4 workers per sandbox, ${minutesText(data.targetDurationS)} of work in all, with each segment's checksum verified. Same-machine track: asked for 4 vCPU and 8 GB (boxd and Tesser ran their nearest size, 4 vCPU and 16 GiB; Daytona and both Upstash products expose 48–64 host CPUs inside the container while capped to 4 workers).`,
+      text: `${data.segmentsTarget} back-to-back ${data.segmentDurationS}-second segments of 32-bit LCG arithmetic with 4 workers per sandbox, ${minutesText(data.targetDurationS)} of work in all, with each segment's checksum verified. Same-machine track: asked for 4 vCPU and 8 GB (boxd and Tesser ran their nearest size, 4 vCPU and 16 GiB; both Upstash products expose 48–64 host CPUs inside the container while capped to 4 workers).`,
     },
     {
       lead: "Why 15 minutes",

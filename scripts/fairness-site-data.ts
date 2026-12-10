@@ -147,6 +147,7 @@ export function scrub(text: string): string {
     .replace(/\bsbx-[A-Za-z0-9_.-]+/g, "<name>")
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "<id>")
     .replace(/\b(?:sb|vm|bx|m|sdk|sandbox)[-_][A-Za-z0-9_-]{6,}\b/g, "<id>")
+    .replace(/\bsha256:[0-9a-f]{12,}\b/gi, "<digest>")
     .replace(/\b[0-9a-f]{12,}\b/gi, "<id>")
     .replace(/\b[A-Za-z0-9]{20,}\b/g, "<id>")
     .replace(/\b\d{7,}\b/g, "<n>");

@@ -696,7 +696,7 @@ describe("Docker and services", () => {
     assert.deepEqual([...new Set(beam.compose.failures.map((f) => `${f.stage}: ${f.detail}`))], [`image-pull: ${unshare}`]);
     assert.equal(beam.native.green, 3);
     assert.deepEqual(servicesRanked(real, "compose").slice(0, 2).map((e) => e.provider), ["tesser", "instabox"]);
-    assert.deepEqual(servicesRanked(real, "native").slice(0, 2).map((e) => e.provider), ["tesser", "vercel"]);
+    assert.deepEqual(servicesRanked(real, "native").slice(0, 2).map((e) => e.provider), ["tesser", "daytona"]);
     assert.ok(!servicesRanked(real, "compose").some((e) => e.provider === "beam"));
     assert.ok(servicesRanked(real, "native").some((e) => e.provider === "beam"));
     assert.doesNotMatch(JSON.stringify(real), /\/home|\/var\/|attemptId|runId|evo-|bx_|controlPlane|sha256/);

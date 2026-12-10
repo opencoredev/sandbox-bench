@@ -82,11 +82,11 @@ describe("item 1: Archil's headline and ranked fix and test cost carries its sta
     );
     assert.equal(
       providerSummary("daytona"),
-      "Daytona sandbox on the same 4 vCPU, 8 GiB machine: 1.2 s cold start (13th of 20), 12 s agent tool replay, fix and test task in 93 s for $10.49 per 1,000. Medians, p95s and 95% intervals.",
+      "Daytona sandbox on the same 4 vCPU, 8 GiB machine: 0.74 s cold start (10th of 20), 4.8 s agent tool replay, fix and test task in 63 s for $5.88 per 1,000. Medians, p95s and 95% intervals.",
     );
     assert.equal(
       providerSummary("e2b"),
-      "E2B sandbox on the same 4 vCPU, 8 GiB machine: 0.79 s cold start (10th of 20), 15 s agent tool replay, fix and test task in 112 s for $10.07 per 1,000. Medians, p95s and 95% intervals.",
+      "E2B sandbox on the same 4 vCPU, 8 GiB machine: 0.79 s cold start (11th of 20), 15 s agent tool replay, fix and test task in 112 s for $10.07 per 1,000. Medians, p95s and 95% intervals.",
     );
   });
 });

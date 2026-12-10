@@ -59,22 +59,29 @@ describe("Buddy's update ranks", () => {
     const present = later.filter((l): l is Place => l !== null);
     return { rank: buddy.rank - present.filter((l) => l.rank < buddy.rank).length, of: buddy.of - present.length };
   };
-  const standing = (provider: "buddy" | "microsandbox" | "archil" | "agent37" | "tenki" | "tesser", track: TrackId, id: string) => {
+  const standing = (provider: "buddy" | "microsandbox" | "archil" | "agent37" | "tenki" | "tesser" | "daytona", track: TrackId, id: string) => {
     const t = providerResults(provider).tracks.find((x) => x.id === track);
     const s = t?.groups.flatMap((g) => g.rows).find((r) => r.id === id)?.standing;
     return s?.kind === "ranked" ? s : null;
   };
-  // Luxor's Nov 30 rerun moved it ahead of Buddy here; on Nov 25 it was behind, so Buddy gets that place back.
+  // Luxor's Nov 30 rerun and Daytona's Dec 10 v2 rerun moved ahead of Buddy here; on Nov 25 they were behind, so Buddy gets those places back.
   const luxorPassed = ["default/burst-10", "default/fix-and-test"];
+  const daytonaPassed = ["default/cold", "default/burst-10"];
   const beforeLuxorRerun = (track: TrackId, id: string, buddy: Place, luxor: Place | null): Place => {
     if (!luxorPassed.includes(`${track}/${id}`)) return buddy;
     assert.ok(luxor && luxor.rank < buddy.rank, `${track} ${id}: Luxor is ahead of Buddy now`);
     return { rank: buddy.rank - 1, of: buddy.of };
   };
+  const beforeDaytonaV2 = (track: TrackId, id: string, buddy: Place, liveBuddy: Place, daytona: Place | null): Place => {
+    if (!daytonaPassed.includes(`${track}/${id}`)) return buddy;
+    assert.ok(daytona && daytona.rank < liveBuddy.rank, `${track} ${id}: Daytona v2 is ahead of Buddy now`);
+    return { rank: buddy.rank - 1, of: buddy.of };
+  };
   const metric = (track: TrackId, id: string) => {
     const s = standing("buddy", track, id);
     assert.ok(s, `${track} ${id} is ranked`);
-    return beforeLuxorRerun(track, id, withoutLater(s, standing("microsandbox", track, id), standing("archil", track, id), standing("agent37", track, id), standing("tesser", track, id)), standing("tenki", track, id));
+    const before = beforeLuxorRerun(track, id, withoutLater(s, standing("microsandbox", track, id), standing("archil", track, id), standing("agent37", track, id), standing("tesser", track, id)), standing("tenki", track, id));
+    return beforeDaytonaV2(track, id, before, s, standing("daytona", track, id));
   };
   const placeOf = (later: { kind: string; rank?: number; of?: number }) => (later.kind === "ranked" && later.rank !== undefined && later.of !== undefined ? { rank: later.rank, of: later.of } : null);
   const placedThen = (p: Place, ...later: { kind: string; rank?: number; of?: number }[]) => withoutLater(p, ...later.map(placeOf));

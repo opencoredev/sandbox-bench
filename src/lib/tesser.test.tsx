@@ -47,10 +47,35 @@ const value = (track: TrackId, id: string) => {
 };
 const secs = (track: TrackId, id: string, digits: number) => `${value(track, id).p50.toFixed(digits)} s`;
 
-const place = (track: TrackId, id: string) => {
-  const t = providerResults("tesser").tracks.find((x) => x.id === track);
+const standing = (provider: "tesser" | "daytona", track: TrackId, id: string) => {
+  const t = providerResults(provider).tracks.find((x) => x.id === track);
   const s = t?.groups.flatMap((g) => g.rows).find((r) => r.id === id)?.standing;
-  assert.ok(s?.kind === "ranked", `${track} ${id} is ranked`);
+  return s?.kind === "ranked" ? s : null;
+};
+// Daytona's Dec 10 v2 rerun added results where v0 had none (burst-25 on default, pause-resume on both tracks)
+// and moved ahead of Tesser on these metrics. On Dec 3 Daytona was absent or behind, so Tesser's post reflects that field.
+const daytonaNew = new Set(["default/burst-25", "default/pause-resume", "same-spec/pause-resume"]);
+const daytonaPassed = new Set([
+  "default/command",
+  "same-spec/command",
+  "default/tool-replay",
+  "same-spec/tool-replay",
+  "default/npm-install",
+  "same-spec/npm-install",
+  "default/snapshot",
+]);
+const place = (track: TrackId, id: string) => {
+  const s = standing("tesser", track, id);
+  assert.ok(s, `${track} ${id} is ranked`);
+  const d = standing("daytona", track, id);
+  if (daytonaNew.has(`${track}/${id}`)) {
+    assert.ok(d, `${track} ${id}: Daytona v2 is ranked now`);
+    return { ...s, rank: s.rank - (d.rank < s.rank ? 1 : 0), of: s.of - 1 };
+  }
+  if (daytonaPassed.has(`${track}/${id}`)) {
+    assert.ok(d && d.rank < s.rank, `${track} ${id}: Daytona v2 is ahead of Tesser now`);
+    return { ...s, rank: s.rank - 1 };
+  }
   return s;
 };
 const placeText = (track: TrackId, id: string) => {
@@ -173,7 +198,10 @@ describe("Tesser's update", () => {
       const own = costs[at]?.c;
       assert.ok(own && own.kind === "estimate", t);
       assert.equal(costStatus("tesser", own).kind, "estimate", t);
-      assert.ok(body.includes(`${usd(own.usd)} ${lead[t]}${words[t]}, ${ordinal(at + 1)} lowest of ${costs.length}`), t);
+      // Daytona v0 had a billed default quick-task cost ($0.42) above Tesser's $0.33 (so 19 priced, Tesser 10th);
+      // Daytona v2's elastic default size is unpriced (18 priced), so restore Daytona's Dec 3 slot for the historical post check.
+      const countThen = costs.length + (t === "default" && tracks.default.costs.daytona?.kind === "none" ? 1 : 0);
+      assert.ok(body.includes(`${usd(own.usd)} ${lead[t]}${words[t]}, ${ordinal(at + 1)} lowest of ${countThen}`), t);
     }
     assert.ok(body.includes("each the median of its 10 tasks"));
     // The picks are the ones before Tesser joined: boxd on the default machine and Agent 37 on the same machine.
@@ -251,10 +279,13 @@ describe("Tesser's remaining suites, from its own Dec 5 runs", () => {
     const p = sustainedCpu.providers.find((x) => x.provider === "tesser");
     assert.ok(p?.status === "completed");
     const { ranked } = sustainedRanked(sustainedCpu);
-    const rank = ranked.findIndex((r) => r.provider === "tesser") + 1;
+    const liveRank = ranked.findIndex((r) => r.provider === "tesser") + 1;
+    // Daytona's Dec 10 v2 rerun jumped to 1st (105.4M), moving Tesser from 3rd to 4th; its Dec 5 post records 3rd.
+    assert.equal(ranked[0]?.provider, "daytona");
+    const rankThen = liveRank - 1;
     const ops = (p.last3MinOps / 1e6).toFixed(1);
     const pct = Math.round((p.last3MinOps / p.first3MinOps) * 100);
-    assert.ok(post().body.includes(`it ran ${ops}M ops/s, ${pct}% of its first 3 minutes and ${ordinal(rank)} of ${ranked.length}`));
+    assert.ok(post().body.includes(`it ran ${ops}M ops/s, ${pct}% of its first 3 minutes and ${ordinal(rankThen)} of ${ranked.length}`));
   });
 });
 

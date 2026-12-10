@@ -79,6 +79,7 @@ export function allocationNotes(t: Track): Notes {
 /** Notes for the default track's machine sizes. */
 export const defaultMachineNotes: Notes = {
   e2b: "ran E2B's default base template, 2 vCPU and 512 MB. E2B's pricing page says its default sandbox has 4 GB.",
+  daytona: "Daytona v2's default sandbox reserves 0.5 physical cores (1 vCPU), 1 GiB RAM and 0.5 GiB disk, and bursts up to 16 cores (32 vCPUs) with about 1.95 GiB visible RAM and a 250.9 GiB sparse overlay. Ran our Node 22 + Python 3.12 image because v2's stock image omits Node.",
 };
 
 /** Machine notes that apply in a given track. */
@@ -102,7 +103,6 @@ export const execNotes: Notes = {};
  * supported rather than timing them.
  */
 export const noRealPause: Notes = {
-  daytona: "Daytona's container sandboxes have no pause: stop and start restarts the sandbox and ends every running process.",
   boat: "Boat has no pause: stop and start restarts the machine and ends every running process.",
   vercel: "Vercel Sandbox's pause keeps files but not processes: pause stops the session, and resume starts a new one from the saved file system, ending every running process.",
 };

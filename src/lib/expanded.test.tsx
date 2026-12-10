@@ -201,13 +201,14 @@ describe("provider runs", () => {
     assert.equal(ownRun(e, "archil", "runtime-stdout-stream")?.sdkCommit, "de32eb5");
     const results = agentData().expandedBenchmarks;
     assert.ok(results, "results.json has expanded benchmarks");
-    assert.deepEqual(Object.keys(results.providerRuns ?? {}), ["archil", "agent37", "tesser"]);
+    assert.deepEqual(Object.keys(results.providerRuns ?? {}), ["archil", "agent37", "tesser", "daytona"]);
     const tests = results.categories.flatMap((c) => c.tests);
     const stream = tests.find((t) => t.id === "runtime-stdout-stream")?.values ?? [];
     assert.equal(stream.find((v) => v.provider === "archil")?.run?.sdkCommit, "de32eb5");
     assert.equal(stream.find((v) => v.provider === "agent37")?.run?.sdkCommit, "82affc0");
     assert.equal(stream.find((v) => v.provider === "tesser")?.run?.sdkCommit, "f699bac");
-    assert.ok(stream.filter((v) => !["archil", "agent37", "tesser"].includes(v.provider)).every((v) => v.run === undefined), "other providers carry no run field");
+    assert.equal(stream.find((v) => v.provider === "daytona")?.run?.sdkCommit, "954fa1b");
+    assert.ok(stream.filter((v) => !["archil", "agent37", "tesser", "daytona"].includes(v.provider)).every((v) => v.run === undefined), "other providers carry no run field");
     assert.match(agentMarkdown(), /Archil: from its own runs, not expanded-cloud-2026-11-21: stdout streaming from run expanded-2026-11-24T00-12-06-287Z \(rerun on SDK 1\.3\.1 after we fixed a bug in our Archil adapter\) on Nov 24 \(UTC\), commit de32eb5/);
   });
 });

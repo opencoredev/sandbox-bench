@@ -120,6 +120,10 @@ const estimateSources: Partial<Record<ProviderId, { tag: string; why: string }>>
     tag: "estimate from list price",
     why: "Buddy's list price per started minute on our measured sandbox lifetime; Buddy has no public usage or billing API to check it against",
   },
+  daytona: {
+    tag: "estimate from list price",
+    why: "Daytona's published rates ($0.0504/vCPU-h, $0.0162/GiB-h and $0.000108/GiB-h above 5 GiB free disk) on our measured sandbox lifetime; Daytona v2's per-sandbox spending API (analytics.api.daytona.com) requires an organization API key rather than a project key",
+  },
   tesser: {
     tag: "estimate from list price",
     why: "Tesser's list price per second awake on our measured sandbox lifetime; Tesser's usage API reports only an organization total, not each sandbox's",
@@ -284,7 +288,12 @@ export const billingBases: Record<ProviderId, BillingBasis> = {
   "upstash-ephemeral": upstashBasis,
   e2b: { kind: "machine", label: existsLabel, evidence: "Its usage events price the sandbox's vCPU count and memory over its running time." },
   boat: { kind: "machine", label: existsLabel, evidence: "A flat rate per machine size, billed per second." },
-  daytona: { kind: "unconfirmed", evidence: "Published hourly rates; our data doesn't say whether they apply to the allocation or to use." },
+  daytona: {
+    kind: "machine",
+    label: "bills reserved vCPU, RAM and disk while running, and disk alone while paused",
+    evidence:
+      "daytona.io/docs/en/billing (checked Dec 10, 2026): pay-as-you-go billing on reserved vCPU ($0.0504/vCPU-h), RAM ($0.0162/GiB-h) and disk ($0.000108/GiB-h above 5 GiB free) while a VM sandbox runs, and reserved disk alone while paused. Per-sandbox spending on analytics.api.daytona.com requires an organization API key rather than a project key, so v2 costs here are list-price estimates on our measured sandbox lifetimes.",
+  },
   superserve: { kind: "unconfirmed", evidence: "Published vCPU and GiB-hour rates; our data doesn't say whether they apply to the allocation or to use." },
   freestyle: { kind: "unconfirmed", evidence: "Published overage rates and no billing API; our data doesn't say whether they apply to the allocation or to use." },
   tenki: { kind: "unconfirmed", evidence: "Per-second pricing and no billing API; our data doesn't say whether it applies to the allocation or to use." },
@@ -431,11 +440,14 @@ export const perTaskLifetimeNote =
   "Shown per hour for the allocation: a per-task figure needs each task's sandbox lifetime, which the harness doesn't export yet.";
 
 /**
- * Providers outside the CPU tiers table that bill a running sandbox's disk, at a fixed disk per size. Agent 37
- * (agent37.com/docs/agents-api/billing): $0.09 per GB-month of disk over 730 hours, a 4 GB disk on its 2x4 size
- * and 6 GB on 4x8; its GB read as GiB inside (a 2x4 instance shows exactly 4 GiB of memory).
+ * Providers outside the CPU tiers table that bill a running sandbox's disk, at a fixed disk per size.
+ * Agent 37 (agent37.com/docs/agents-api/billing): $0.09 per GB-month of disk over 730 hours, a 4 GB disk on
+ * its 2x4 size and 6 GB on 4x8; its GB read as GiB inside. Daytona v2 (daytona.io/pricing): $0.000108 per
+ * GiB-hour above the first 5 GiB included free, so the 10 GiB disk on 4 vCPU, 8 GiB bills 5 GiB.
  */
-const sizedDisks: Partial<Record<ProviderId, { rateGiBHour: number; sizes: readonly { cpu: number; memoryGiB: number; diskGiB: number }[] }>> = {
+const sizedDisks: Partial<
+  Record<ProviderId, { rateGiBHour: number; freeGiB?: number; sizes: readonly { cpu: number; memoryGiB: number; diskGiB: number }[] }>
+> = {
   agent37: {
     rateGiBHour: 0.09 / 730,
     sizes: [
@@ -450,17 +462,24 @@ const sizedDisks: Partial<Record<ProviderId, { rateGiBHour: number; sizes: reado
       { cpu: 4, memoryGiB: 8, diskGiB: 6 },
     ],
   },
+  daytona: {
+    rateGiBHour: 0.000108,
+    freeGiB: 5,
+    sizes: [{ cpu: 4, memoryGiB: 8, diskGiB: 10 }],
+  },
 };
 
 /** The disk a machine's list price must add, its size and rate, or null where the harness's compute price is the whole of it. */
-function billedDisk(p: Provider, allocation: { cpu: number; memoryGiB: number }): { diskGiB: number; rateGiBHour: number } | null {
+function billedDisk(p: Provider, allocation: { cpu: number; memoryGiB: number }): { diskGiB: number; billedGiB: number; rateGiBHour: number } | null {
   // A tier that bills its root disk adds the disk the run asked for.
   const tierRate = tierOf(p.id)?.rates.diskGiBHour;
   const size = p.requestedAllocation.size;
-  if (tierRate !== undefined && typeof size === "object" && size !== null && size.diskGb !== undefined) return { diskGiB: size.diskGb, rateGiBHour: tierRate };
+  if (tierRate !== undefined && typeof size === "object" && size !== null && size.diskGb !== undefined) {
+    return { diskGiB: size.diskGb, billedGiB: size.diskGb, rateGiBHour: tierRate };
+  }
   const sized = sizedDisks[p.id];
   const match = sized?.sizes.find((s) => s.cpu === allocation.cpu && s.memoryGiB === allocation.memoryGiB);
-  return sized && match ? { diskGiB: match.diskGiB, rateGiBHour: sized.rateGiBHour } : null;
+  return sized && match ? { diskGiB: match.diskGiB, billedGiB: Math.max(0, match.diskGiB - (sized.freeGiB ?? 0)), rateGiBHour: sized.rateGiBHour } : null;
 }
 
 export function wholeMachine(p: Provider): WholeMachine {
@@ -470,7 +489,7 @@ export function wholeMachine(p: Provider): WholeMachine {
   const disk = billedDisk(p, p.pricingAllocation);
   return {
     kind: "hourly",
-    usdPerHour: price.usd + (disk === null ? 0 : disk.rateGiBHour * disk.diskGiB),
+    usdPerHour: price.usd + (disk === null ? 0 : disk.rateGiBHour * disk.billedGiB),
     diskGiB: disk?.diskGiB ?? null,
     converted: price.converted,
     cpu: p.pricingAllocation.cpu,

@@ -1,6 +1,6 @@
 {
   "schema": "fairness-site.v2",
-  "generatedAt": "2026-11-27T00:44:13.237Z",
+  "generatedAt": "2026-12-10T19:26:58.190Z",
   "track": "same-machine",
   "arch": {
     "e2b": "x86_64",
@@ -72,34 +72,50 @@
           "status": "completed",
           "reason": null,
           "result": {
-            "isolation": "container",
+            "isolation": "microvm",
             "evidence": [
-              "dockerenv present",
-              "systemd-detect-virt -c: docker"
+              "virtio-mmio devices on the kernel command line and no DMI table: a microVM layout, as Firecracker's and QEMU's microvm machine use"
             ],
-            "insideVm": false,
-            "kernel": "Linux 6.8.0-149-generic x86_64",
+            "insideVm": null,
+            "kernel": "Linux 6.18.57 x86_64",
             "cpu": {
               "vendor": "AuthenticAMD",
-              "family": 25,
-              "model": 17,
-              "modelName": "AMD EPYC 9354 32-Core Processor",
-              "mhz": 3799.136
+              "family": 26,
+              "model": 2,
+              "modelName": "AMD EPYC",
+              "mhz": 2596.098
             },
             "weakeningFlags": [],
             "notableFlags": [],
             "vulnerable": [
               {
-                "name": "tsa",
-                "status": "Vulnerable: Clear CPU buffers attempted, no microcode"
+                "name": "spec_rstack_overflow",
+                "status": "Vulnerable"
+              },
+              {
+                "name": "spec_store_bypass",
+                "status": "Vulnerable"
+              },
+              {
+                "name": "spectre_v1",
+                "status": "Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers"
+              },
+              {
+                "name": "spectre_v2",
+                "status": "Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Not affected"
               }
             ],
-            "vulnerabilityFiles": 17,
-            "uid": 1001,
-            "passwordlessSudo": true,
-            "createS": 0.269,
-            "uptimeS": 1531.55,
-            "bootedBeforeCreateS": 1531
+            "vulnerabilityFiles": 19,
+            "uid": 0,
+            "passwordlessSudo": false,
+            "createS": 0.825,
+            "uptimeS": 0.48,
+            "bootedBeforeCreateS": -0.5
+          },
+          "run": {
+            "id": "dv2dec10-fair-security-probe",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T18:41:47.469Z"
           }
         },
         {
@@ -694,22 +710,27 @@
           "status": "completed",
           "reason": null,
           "result": {
-            "visibleCpus": 64,
+            "visibleCpus": 4,
             "usableCpus": 4,
-            "quotaCpus": 4,
-            "cpusOverReported": true,
-            "memTotalGiB": 755.22,
-            "memLimitGiB": 8,
+            "quotaCpus": null,
+            "cpusOverReported": false,
+            "memTotalGiB": 7.77,
+            "memLimitGiB": null,
             "swapTotalGiB": 0,
             "memoryMiB": 6144,
             "fileMiB": 2048,
             "outcome": {
               "kind": "completed",
-              "fillGiBps": 1.39,
-              "verifyGiBps": 2.91,
-              "fileMiBps": 376.4,
+              "fillGiBps": 1.56,
+              "verifyGiBps": 4.86,
+              "fileMiBps": 1705.8,
               "swapUsedMiB": 0
             }
+          },
+          "run": {
+            "id": "dv2dec10-fair-memory-honesty",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T18:41:51.131Z"
           }
         },
         {
@@ -1199,20 +1220,25 @@
             "memoryBacked": false,
             "comparable": true,
             "notComparableWhy": null,
-            "directory": "~",
+            "directory": "/root",
             "sizeMiB": 2048,
-            "seqWriteMiBps": 1366.8,
-            "seqReadMiBps": 1700.9,
-            "randWriteIops": 32457,
-            "randWriteP99Us": 48.7,
-            "randReadIops": 12423,
-            "randReadP99Us": 122.3,
+            "seqWriteMiBps": 2806,
+            "seqReadMiBps": 8348.1,
+            "randWriteIops": 1468,
+            "randWriteP99Us": 1466.8,
+            "randReadIops": 25800,
+            "randReadP99Us": 44.9,
             "direct": {
               "seqWrite": true,
               "seqRead": true,
               "randWrite": true,
               "randRead": true
             }
+          },
+          "run": {
+            "id": "dv2dec10-fair-disk-real",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T18:42:01.759Z"
           }
         },
         {
@@ -1838,136 +1864,141 @@
           "status": "completed",
           "reason": null,
           "result": {
-            "cpuModel": "AMD EPYC 9354P 32-Core Processor",
-            "guestVcpus": 64,
-            "singleOps": 943638620,
-            "allCoreOps": 3746610164,
-            "scaling": 0.9926,
-            "first3MinOps": 3749146699,
-            "last3MinOps": 3750266318,
-            "retention": 1.0003,
+            "cpuModel": "AMD EPYC",
+            "guestVcpus": 4,
+            "singleOps": 1127536182,
+            "allCoreOps": 4505977757,
+            "scaling": 0.9991,
+            "first3MinOps": 4506674664,
+            "last3MinOps": 4506709754,
+            "retention": 1,
             "sustained": [
               {
                 "minute": 0.5,
-                "opsPerS": 3751936394
+                "opsPerS": 4507269053
               },
               {
                 "minute": 1,
-                "opsPerS": 3751805141
+                "opsPerS": 4507818669
               },
               {
                 "minute": 1.5,
-                "opsPerS": 3748308569
+                "opsPerS": 4504403378
               },
               {
                 "minute": 2,
-                "opsPerS": 3746352473
+                "opsPerS": 4503983577
               },
               {
                 "minute": 2.5,
-                "opsPerS": 3744954993
+                "opsPerS": 4506080274
               },
               {
                 "minute": 3,
-                "opsPerS": 3749984828
+                "opsPerS": 4509016734
               },
               {
                 "minute": 3.5,
-                "opsPerS": 3750408614
+                "opsPerS": 4509156429
               },
               {
                 "minute": 4,
-                "opsPerS": 3749286869
+                "opsPerS": 4501886613
               },
               {
                 "minute": 4.5,
-                "opsPerS": 3744115187
+                "opsPerS": 4506779558
               },
               {
                 "minute": 5,
-                "opsPerS": 3754044101
+                "opsPerS": 4511532853
               },
               {
                 "minute": 5.5,
-                "opsPerS": 3751385634
+                "opsPerS": 4507199514
               },
               {
                 "minute": 6,
-                "opsPerS": 3749147678
+                "opsPerS": 4508955782
               },
               {
                 "minute": 6.5,
-                "opsPerS": 3752087033
+                "opsPerS": 4508098700
               },
               {
                 "minute": 7,
-                "opsPerS": 3753759868
+                "opsPerS": 4510135129
               },
               {
                 "minute": 7.5,
-                "opsPerS": 3753064297
+                "opsPerS": 4509855278
               },
               {
                 "minute": 8,
-                "opsPerS": 3756417260
+                "opsPerS": 4510414867
               },
               {
                 "minute": 8.5,
-                "opsPerS": 3753901688
+                "opsPerS": 4509714934
               },
               {
                 "minute": 9,
-                "opsPerS": 3754181914
+                "opsPerS": 4505661282
               },
               {
                 "minute": 9.5,
-                "opsPerS": 3751104857
+                "opsPerS": 4510834712
               },
               {
                 "minute": 10,
-                "opsPerS": 3750967293
+                "opsPerS": 4508037964
               },
               {
                 "minute": 10.5,
-                "opsPerS": 3753482604
+                "opsPerS": 4504542429
               },
               {
                 "minute": 11,
-                "opsPerS": 3751385575
+                "opsPerS": 4508317692
               },
               {
                 "minute": 11.5,
-                "opsPerS": 3754601863
+                "opsPerS": 4506298691
               },
               {
                 "minute": 12,
-                "opsPerS": 3745652938
+                "opsPerS": 4507400339
               },
               {
                 "minute": 12.5,
-                "opsPerS": 3752084743
+                "opsPerS": 4507059440
               },
               {
                 "minute": 13,
-                "opsPerS": 3750685805
+                "opsPerS": 4508317569
               },
               {
                 "minute": 13.5,
-                "opsPerS": 3746912797
+                "opsPerS": 4506639672
               },
               {
                 "minute": 14,
-                "opsPerS": 3747749464
+                "opsPerS": 4506779836
               },
               {
                 "minute": 14.5,
-                "opsPerS": 3749846831
+                "opsPerS": 4505521338
               },
               {
                 "minute": 15,
-                "opsPerS": 3754182656
+                "opsPerS": 4503983269
               }
             ]
+          },
+          "run": {
+            "id": "dv2dec10-fair-cpu-native",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T18:42:27.761Z"
           }
         },
         {
@@ -3909,9 +3940,27 @@
             "memoryGiB": 8,
             "sameSize": true
           },
-          "status": "failed",
-          "reason": "Created 1 of 10 sandboxes, fewer than the 2 this check needs: Daytona POST /sandbox failed (HTTP 400).",
-          "result": null
+          "status": "completed",
+          "reason": null,
+          "result": {
+            "requested": 10,
+            "created": 10,
+            "createErrors": [],
+            "soloOps": 4506819172,
+            "medianOps": 4503977013,
+            "relativeToSolo": 0.9994,
+            "spread": 1.0215,
+            "verified": 10,
+            "guaranteedOverlapS": 119.915,
+            "comparable": true,
+            "notComparableWhy": null,
+            "distinctBootIds": 10
+          },
+          "run": {
+            "id": "dv2dec10-fair-cpu-burst-10",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T18:58:34.493Z"
+          }
         },
         {
           "provider": "upstash",
@@ -4353,20 +4402,35 @@
           "reason": null,
           "result": {
             "restart": {
-              "medianMs": 99.3,
+              "medianMs": 66.5,
               "samplesMs": [
-                102.5,
-                97.8,
-                97.7,
-                101.4,
-                99.3
+                79,
+                63.8,
+                62.9,
+                68.7,
+                66.5
               ],
               "failures": 0,
               "startsOnly": 0
             },
             "suspend": {
-              "kind": "unsupported"
+              "kind": "measured",
+              "verdict": "in-ram",
+              "reason": null,
+              "holdMs": 60000,
+              "pauseMs": 5794,
+              "resumeMs": 2234,
+              "firstCommandMs": 53,
+              "servingMs": 165,
+              "serverRestarted": false,
+              "coldServeMs": null,
+              "bootSame": true
             }
+          },
+          "run": {
+            "id": "dv2dec10-fair-state-survival",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T19:02:38.726Z"
           }
         },
         {
@@ -4937,8 +5001,8 @@
             "targetMiB": 12288,
             "reached": {
               "evidence": "log",
-              "mib": 8064,
-              "fraction": 0.984
+              "mib": 7744,
+              "fraction": 0.945
             },
             "outcome": {
               "kind": "process-killed"
@@ -4946,6 +5010,11 @@
             "scope": "process",
             "usableAfter": true,
             "swapTotalGiB": 0
+          },
+          "run": {
+            "id": "dv2dec10-fair-memory-pressure",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T19:03:54.246Z"
           }
         },
         {
@@ -5566,40 +5635,60 @@
           "reason": null,
           "result": {
             "runtime": null,
-            "isolation": "container",
+            "isolation": "vm",
             "docker": {
               "method": "static-rootful",
-              "config": "vfs",
+              "config": "no-iptables",
               "started": 3
             },
             "compose": {
               "attempts": 3,
-              "green": 3,
-              "upS": [
-                45.839,
-                37.446,
-                49.118
-              ],
-              "medianUpS": 45.839,
-              "medianToGreenS": 52.03,
-              "medianDaemonS": 17.137,
-              "medianPullS": 23.984,
-              "failures": []
+              "green": 0,
+              "upS": [],
+              "medianUpS": null,
+              "medianToGreenS": null,
+              "medianDaemonS": null,
+              "medianPullS": null,
+              "failures": [
+                {
+                  "attempt": 1,
+                  "stage": "image-pull",
+                  "reason": "image-pull exited 1",
+                  "detail": "failed to extract layer (application/vnd.oci.image.layer.v1.tar+gzip <digest>) to overlayfs as \"extract-<n>-f9Qe <digest>\": failed to convert whiteout file \"etc/alternatives/.wh.pager.1.gz\": operation not permitted"
+                },
+                {
+                  "attempt": 2,
+                  "stage": "image-pull",
+                  "reason": "image-pull exited 1",
+                  "detail": "failed to extract layer (application/vnd.oci.image.layer.v1.tar+gzip <digest>) to overlayfs as \"extract-<n>-djt- <digest>\": failed to convert whiteout file \"etc/alternatives/.wh.pager.1.gz\": operation not permitted"
+                },
+                {
+                  "attempt": 3,
+                  "stage": "image-pull",
+                  "reason": "image-pull exited 1",
+                  "detail": "failed to extract layer (application/vnd.oci.image.layer.v1.tar+gzip <digest>) to overlayfs as \"extract-<n>-wbBr <digest>\": failed to convert whiteout file \"etc/alternatives/.wh.pager.1.gz\": operation not permitted"
+                }
+              ]
             },
             "native": {
               "attempts": 3,
               "green": 3,
               "upS": [
-                4.484,
-                2.873,
-                3.545
+                2.448,
+                2.345,
+                2.467
               ],
-              "medianUpS": 3.545,
-              "medianToGreenS": 8.379,
+              "medianUpS": 2.448,
+              "medianToGreenS": 4.961,
               "medianDaemonS": null,
               "medianPullS": null,
               "failures": []
             }
+          },
+          "run": {
+            "id": "dv2dec10-services",
+            "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+            "startedAt": "2026-12-10T19:04:26.905Z"
           }
         },
         {

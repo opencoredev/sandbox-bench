@@ -1,6 +1,6 @@
 {
   "schema": "sustained-cpu.v1",
-  "generatedAt": "2026-11-26T18:59:23.288Z",
+  "generatedAt": "2026-12-10T19:26:58.177Z",
   "track": "same-machine",
   "targetDurationS": 900,
   "segmentDurationS": 30,
@@ -237,223 +237,228 @@
       "provider": "daytona",
       "status": "completed",
       "stopReason": null,
-      "guestVcpus": 64,
-      "durationS": 906.324,
+      "guestVcpus": 4,
+      "durationS": 903.363,
       "segments": [
         {
           "index": 0,
           "startS": 0.157,
-          "durationS": 30.052,
-          "opsPerS": 35641991,
+          "durationS": 30.019,
+          "opsPerS": 100634496,
           "checksumVerified": true
         },
         {
           "index": 1,
-          "startS": 30.364,
-          "durationS": 30.044,
-          "opsPerS": 36545518,
+          "startS": 30.278,
+          "durationS": 30.019,
+          "opsPerS": 104505816,
           "checksumVerified": true
         },
         {
           "index": 2,
-          "startS": 60.564,
-          "durationS": 30.054,
-          "opsPerS": 36557220,
+          "startS": 60.39,
+          "durationS": 30.019,
+          "opsPerS": 106542380,
           "checksumVerified": true
         },
         {
           "index": 3,
-          "startS": 90.774,
-          "durationS": 30.055,
-          "opsPerS": 35324009,
+          "startS": 90.51,
+          "durationS": 30.015,
+          "opsPerS": 104782747,
           "checksumVerified": true
         },
         {
           "index": 4,
-          "startS": 121.012,
-          "durationS": 30.051,
-          "opsPerS": 37493402,
+          "startS": 120.621,
+          "durationS": 30.016,
+          "opsPerS": 104192515,
           "checksumVerified": true
         },
         {
           "index": 5,
-          "startS": 151.217,
-          "durationS": 30.051,
-          "opsPerS": 37346378,
+          "startS": 150.732,
+          "durationS": 30.006,
+          "opsPerS": 104715858,
           "checksumVerified": true
         },
         {
           "index": 6,
-          "startS": 181.424,
-          "durationS": 30.037,
-          "opsPerS": 35811329,
+          "startS": 180.833,
+          "durationS": 30.02,
+          "opsPerS": 103049338,
           "checksumVerified": true
         },
         {
           "index": 7,
-          "startS": 211.618,
-          "durationS": 30.038,
-          "opsPerS": 34013419,
+          "startS": 210.944,
+          "durationS": 30.017,
+          "opsPerS": 105120797,
           "checksumVerified": true
         },
         {
           "index": 8,
-          "startS": 241.838,
-          "durationS": 30.05,
-          "opsPerS": 37179344,
+          "startS": 241.061,
+          "durationS": 30.007,
+          "opsPerS": 106600006,
           "checksumVerified": true
         },
         {
           "index": 9,
-          "startS": 272.045,
-          "durationS": 30.044,
-          "opsPerS": 36910156,
+          "startS": 271.161,
+          "durationS": 30.015,
+          "opsPerS": 108018332,
           "checksumVerified": true
         },
         {
           "index": 10,
-          "startS": 302.247,
-          "durationS": 30.058,
-          "opsPerS": 33200711,
+          "startS": 301.268,
+          "durationS": 30.012,
+          "opsPerS": 106159652,
           "checksumVerified": true
         },
         {
           "index": 11,
-          "startS": 332.464,
-          "durationS": 30.037,
-          "opsPerS": 32528804,
+          "startS": 331.376,
+          "durationS": 30.01,
+          "opsPerS": 107319322,
           "checksumVerified": true
         },
         {
           "index": 12,
-          "startS": 362.679,
-          "durationS": 30.054,
-          "opsPerS": 36895282,
+          "startS": 361.478,
+          "durationS": 30.019,
+          "opsPerS": 106653490,
           "checksumVerified": true
         },
         {
           "index": 13,
-          "startS": 392.894,
-          "durationS": 30.051,
-          "opsPerS": 36416678,
+          "startS": 391.595,
+          "durationS": 30.013,
+          "opsPerS": 105516044,
           "checksumVerified": true
         },
         {
           "index": 14,
-          "startS": 423.102,
-          "durationS": 30.02,
-          "opsPerS": 37168249,
+          "startS": 421.697,
+          "durationS": 30.017,
+          "opsPerS": 106569722,
           "checksumVerified": true
         },
         {
           "index": 15,
-          "startS": 453.281,
-          "durationS": 30.031,
-          "opsPerS": 37594069,
+          "startS": 451.812,
+          "durationS": 30.013,
+          "opsPerS": 105936976,
           "checksumVerified": true
         },
         {
           "index": 16,
-          "startS": 483.491,
-          "durationS": 30.052,
-          "opsPerS": 36428350,
+          "startS": 481.914,
+          "durationS": 30.012,
+          "opsPerS": 106455590,
           "checksumVerified": true
         },
         {
           "index": 17,
-          "startS": 513.705,
-          "durationS": 30.05,
-          "opsPerS": 37193218,
+          "startS": 512.024,
+          "durationS": 30.021,
+          "opsPerS": 106916364,
           "checksumVerified": true
         },
         {
           "index": 18,
-          "startS": 543.912,
-          "durationS": 30.03,
-          "opsPerS": 36507413,
+          "startS": 542.144,
+          "durationS": 30.012,
+          "opsPerS": 105789014,
           "checksumVerified": true
         },
         {
           "index": 19,
-          "startS": 574.101,
-          "durationS": 30.032,
-          "opsPerS": 35921140,
+          "startS": 572.249,
+          "durationS": 30.015,
+          "opsPerS": 105924829,
           "checksumVerified": true
         },
         {
           "index": 20,
-          "startS": 604.321,
-          "durationS": 30.04,
-          "opsPerS": 36830801,
+          "startS": 602.355,
+          "durationS": 30.017,
+          "opsPerS": 106531496,
           "checksumVerified": true
         },
         {
           "index": 21,
-          "startS": 634.528,
-          "durationS": 30.053,
-          "opsPerS": 35909328,
+          "startS": 632.471,
+          "durationS": 30.019,
+          "opsPerS": 106320286,
           "checksumVerified": true
         },
         {
           "index": 22,
-          "startS": 664.741,
-          "durationS": 30.052,
-          "opsPerS": 36836683,
+          "startS": 662.586,
+          "durationS": 30.018,
+          "opsPerS": 106084491,
           "checksumVerified": true
         },
         {
           "index": 23,
-          "startS": 694.95,
-          "durationS": 30.051,
-          "opsPerS": 35675070,
+          "startS": 692.694,
+          "durationS": 30.017,
+          "opsPerS": 106624548,
           "checksumVerified": true
         },
         {
           "index": 24,
-          "startS": 725.181,
-          "durationS": 30.055,
-          "opsPerS": 36326179,
+          "startS": 722.802,
+          "durationS": 30.013,
+          "opsPerS": 106753883,
           "checksumVerified": true
         },
         {
           "index": 25,
-          "startS": 755.395,
-          "durationS": 30.052,
-          "opsPerS": 36703715,
+          "startS": 752.91,
+          "durationS": 30.015,
+          "opsPerS": 103843497,
           "checksumVerified": true
         },
         {
           "index": 26,
-          "startS": 785.608,
-          "durationS": 30.051,
-          "opsPerS": 36935124,
+          "startS": 783.022,
+          "durationS": 30.018,
+          "opsPerS": 105526036,
           "checksumVerified": true
         },
         {
           "index": 27,
-          "startS": 815.823,
-          "durationS": 30.054,
-          "opsPerS": 35615892,
+          "startS": 813.137,
+          "durationS": 30.013,
+          "opsPerS": 105150436,
           "checksumVerified": true
         },
         {
           "index": 28,
-          "startS": 846.059,
-          "durationS": 30.052,
-          "opsPerS": 37167894,
+          "startS": 843.241,
+          "durationS": 30.018,
+          "opsPerS": 104289532,
           "checksumVerified": true
         },
         {
           "index": 29,
-          "startS": 876.269,
-          "durationS": 30.055,
-          "opsPerS": 36261779,
+          "startS": 873.351,
+          "durationS": 30.012,
+          "opsPerS": 106626039,
           "checksumVerified": true
         }
       ],
-      "first3MinOps": 36484753,
-      "last3MinOps": 36501764,
-      "retention": 1.0005
+      "first3MinOps": 104228969,
+      "last3MinOps": 105364904,
+      "retention": 1.0109,
+      "run": {
+        "id": "dv2dec10-sustained15m",
+        "sdkCommit": "954fa1becceff3acf1e088dd2d2db8c2abf12824",
+        "startedAt": "2026-12-10T19:05:28.295Z"
+      }
     },
     {
       "provider": "upstash",

@@ -296,8 +296,8 @@ describe("reliability", () => {
     assert.deepEqual(cell("upstash-ephemeral"), [90, "18/20"]);
     // Luxor's Nov 30 rerun on SDK 1.7.0 finished every run, 5 at once included.
     assert.deepEqual(cell("tenki"), [100, "20/20"]);
-    // Daytona's quota couldn't fit the burst, so only its 10 started runs count, not 10 more failures.
-    assert.deepEqual(cell("daytona"), [90, "9/10"]);
+    // Daytona's Dec 10 v2 rerun lifted the old 10 vCPU cap and finished every run, 5 at once included.
+    assert.deepEqual(cell("daytona"), [100, "20/20"]);
   });
 
   test("Default machines count only runs that started; a machine too small for both tasks is not measured", () => {
