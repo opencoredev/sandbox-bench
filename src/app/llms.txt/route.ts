@@ -3,6 +3,7 @@ import { providerName } from "@/lib/providers";
 import { useCasesMarkdown } from "@/lib/use-cases";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { methodologyPath } from "@/lib/seo/methodology";
+import { holdSeconds, pauseResumePath } from "@/lib/seo/pause-resume";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { alternativesPages, alternativesPath, comparePages, comparePath, forProvidersPath, providerPages, providerPath, providersPath, updatePath, updatesPath } from "@/lib/seo/pages";
 import { updateDate, updates } from "@/lib/updates";
@@ -32,6 +33,7 @@ ${alternativesPages.map((id) => `- [${providerName(id)} alternatives](${alternat
 ## Method
 
 - [How we benchmark cloud sandboxes](${methodologyPath}): how cold start is timed (create() until a first command runs), how many runs each test gets, the two machine tracks, the tie rule, how failures count, how to benchmark cold start yourself, and the cold start table for both tracks.
+- [Which cloud sandboxes can pause and resume](${pauseResumePath}): pause, resume and pause + resume times on both tracks with ties, the fastest resume (the Best for pick), which sandboxes kept memory and running processes through a ${holdSeconds}-second pause, and which have no pause.
 
 ## Updates
 
