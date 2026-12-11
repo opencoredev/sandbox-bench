@@ -11,6 +11,7 @@ import { isExtraTier, providerBrand, providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { methodologyPath } from "@/lib/seo/methodology";
+import { pauseResumePath } from "@/lib/seo/pause-resume";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
 import { caveats, disclosure, untested } from "@/lib/seo/copy";
@@ -283,6 +284,11 @@ export default function ProvidersPage() {
               <li>
                 <a className={link} href={methodologyPath}>
                   How we benchmark: cold start method, runs and ties
+                </a>
+              </li>
+              <li>
+                <a className={link} href={pauseResumePath}>
+                  Which sandboxes can pause and resume, and what survives a pause
                 </a>
               </li>
               <RawData />

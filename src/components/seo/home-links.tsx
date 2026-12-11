@@ -1,6 +1,7 @@
 import { providerName } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { methodologyPath } from "@/lib/seo/methodology";
+import { pauseResumePath } from "@/lib/seo/pause-resume";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { alternativesPages, alternativesPath, comparePages, comparePath, providerPages, providerPath, providersPath } from "@/lib/seo/pages";
 
@@ -49,6 +50,12 @@ export function HomeLinks() {
       </span>
       <a className={link} href={methodologyPath}>
         How we benchmark
+      </a>
+      <span aria-hidden className="hidden sm:inline">
+        ·
+      </span>
+      <a className={link} href={pauseResumePath}>
+        Pause and resume
       </a>
     </>
   );
