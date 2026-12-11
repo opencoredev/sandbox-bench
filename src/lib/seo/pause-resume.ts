@@ -1,6 +1,6 @@
 import { agentData } from "@/lib/agent-data";
 import { tracks } from "@/lib/data";
-import { completed, notCompleted, servingText, suspendText, verdictNote } from "@/lib/fairness";
+import { completed, HOLD_MS, notCompleted, servingText, suspendText, verdictNote } from "@/lib/fairness";
 import type { Completed, StateResult } from "@/lib/fairness";
 import { fairness } from "@/lib/fairness-data";
 import { formatValue } from "@/lib/format";
@@ -82,6 +82,9 @@ export interface PauseTable {
   notTimed: NotTimed[];
 }
 
+/** Drops a status note's aside about a product the bench didn't test, such as Beam's persistent VMs. */
+const withoutUntested = (why: string) => why.replace(/\s*\([^()]*\bweren't tested\)/, "");
+
 /**
  * Pause + resume on one track, lowest median first, printed from the track's
  * unrounded figures like the provider pages. A CPU tier past a provider's
@@ -115,7 +118,7 @@ export function pauseTable(trackId: TrackId): PauseTable {
   });
   const notTimed = m.results
     .filter((r) => !isRanked(r) && !isExtraTier(r.provider))
-    .map((r) => ({ id: r.provider, name: providerName(r.provider), why: blankWhy(r.status) }));
+    .map((r) => ({ id: r.provider, name: providerName(r.provider), why: withoutUntested(blankWhy(r.status)) }));
   return { trackId, label: trackInfo[trackId].label, phrase: trackPhrase[trackId], rows, notTimed };
 }
 
@@ -142,7 +145,10 @@ export function totalLeaderText(t: PauseTable): string {
   if (!leader) return `No product has a timed pause and resume on ${t.phrase} yet.`;
   const machine = leader.machineDiffers ? " on its nearest size (machine differs)" : "";
   const after = leader.tiedWith.length ? `, tied with ${andList(leader.tiedWith)} inside the 95% intervals` : next ? `, ahead of ${next.name} at ${next.median}` : "";
-  return `Pause and resume together, ${leader.name} has the lowest median on ${t.phrase}, ${leader.median}${machine}${after}, of ${t.rows.length} timed products.`;
+  const products = t.rows.filter((r) => !isExtraTier(r.id)).length;
+  const tiers = t.rows.filter((r) => isExtraTier(r.id)).map((r) => r.name);
+  const tierText = tiers.length ? ` and ${andList(tiers)}, ${tiers.length === 1 ? "an extra CPU tier" : "extra CPU tiers"}` : "";
+  return `Pause and resume together, ${leader.name} has the lowest median on ${t.phrase}, ${leader.median}${machine}${after}, of ${products} timed products${tierText}.`;
 }
 
 /** What survives a pause, in groups: the check's own verdict words decide the group. */
@@ -209,7 +215,12 @@ export function survivalRows(): { rows: SurvivalRow[]; notRun: { name: string; w
       };
     }),
   );
-  const notRun = byName(notCompleted(fairness.stateSurvival).map((e) => ({ name: providerName(e.provider), why: `${e.status === "not-run" ? "not run" : e.status}: ${e.why}` })));
+  const inCheck = new Set((fairness.stateSurvival?.entries ?? []).map((e) => e.provider));
+  const timedOutside = [...new Set(trackIds.flatMap((t) => pauseTable(t).rows.filter((r) => !isExtraTier(r.id) && !inCheck.has(r.id)).map((r) => r.id)))];
+  const notRun = byName([
+    ...notCompleted(fairness.stateSurvival).map((e) => ({ name: providerName(e.provider), why: `${e.status === "not-run" ? "not run" : e.status}: ${e.why}` })),
+    ...timedOutside.map((id) => ({ name: providerName(id), why: "no result in this check" })),
+  ]);
   return { rows, notRun };
 }
 
@@ -218,24 +229,35 @@ const namesIn = (rows: readonly SurvivalRow[], group: SurvivalGroup) => rows.fil
 /** Products with no pause on either track, and why, from the same-machine track's statuses (the reasons don't differ by track). */
 export const noPause = () => pauseTable("same-spec").notTimed;
 
+/** The state check's hold, from the check itself: "60-second". */
+export const holdSeconds = HOLD_MS / 1000;
+
 /** The answer to "which sandbox can pause and resume an agent's environment?", built from the data. */
 export function answerText(): string {
   const timed = new Set(trackIds.flatMap((t) => pauseTable(t).rows.filter((r) => !isExtraTier(r.id)).map((r) => r.name)));
   const { rows } = survivalRows();
   const intact = namesIn(rows, "intact");
   const filesOnly = namesIn(rows, "files-only");
+  const nearest = rows.filter((r) => r.group === "intact" && r.machine !== null).map((r) => r.name);
   const none = noPause();
+  const filesOnlyUntimed = none.filter((n) => filesOnly.includes(n.name)).map((n) => n.name);
   const standby = none.filter((n) => /standby/i.test(n.why)).map((n) => n.name);
   // The site's own short reasons, from the Revival pick's not-counted list; the tables carry each provider's full note.
   const notCounted = useCasesData().tracks["same-spec"].useCases.find((u) => u.id === "revival")?.notCounted ?? [];
   const without = none
-    .filter((n) => !/standby/i.test(n.why))
+    .filter((n) => !/standby/i.test(n.why) && !filesOnly.includes(n.name))
     .map((n) => ({ name: n.name, why: notCounted.find((c) => c.provider === n.id)?.why ?? n.why.charAt(0).toLowerCase() + n.why.slice(1) }));
+  const one = (names: readonly string[], singular: string, plural: string) => (names.length === 1 ? singular : plural);
   return [
     `${timed.size} of the sandbox products we test have a pause call we time: ${andList([...timed].sort((a, b) => a.localeCompare(b)))}.`,
-    intact.length ? `In our 60-second pause check on the same machine, ${intact.length} kept their memory and running processes: ${andList(intact)}.` : "",
+    intact.length
+      ? `In our ${holdSeconds}-second pause check on the same-machine track, ${intact.length} kept their memory and running processes: ${andList(intact)}${nearest.length ? ` (${andList(nearest)} on ${one(nearest, "its", "their")} nearest size)` : ""}.`
+      : "",
     filesOnly.length ? `${andList(filesOnly)} kept files but not running processes, so an agent's server or worker has to be started again.` : "",
-    standby.length ? `${andList(standby)} ${standby.length === 1 ? "has" : "have"} no pause call and ${standby.length === 1 ? "goes" : "go"} on standby by itself when idle.` : "",
+    filesOnlyUntimed.length
+      ? `${andList(filesOnlyUntimed)} ${one(filesOnlyUntimed, "has a pause that keeps", "have pauses that keep")} files but not processes, so ${one(filesOnlyUntimed, "it isn't", "they aren't")} timed or ranked as a pause.`
+      : "",
+    standby.length ? `${andList(standby)} ${one(standby, "has", "have")} no pause call and ${one(standby, "goes", "go")} on standby by itself when idle.` : "",
     without.length ? `No pause we count: ${without.map((n) => `${n.name} (${n.why.replace(/\.$/, "")})`).join("; ")}.` : "",
   ]
     .filter(Boolean)
@@ -246,8 +268,15 @@ export function answerText(): string {
 export { caveats, disclosure };
 
 /** What the state check does, in the words the results page's Like-for-like section uses. */
-export const checkMethod =
-  "In a fresh directory the check starts an HTTP server holding a random token and 32 MiB of random bytes, and a shell worker counting a heartbeat every second, both detached as an agent's dev server would be. Then it calls the provider's pause, waits 60 seconds, and resumes. Afterwards it compares a file's hash and the boot ID with the start, checks the server's process ID, start time, token and memory digest, and checks the worker's process ID, start time and heartbeat.";
+export const checkMethod = `The check runs once per provider on the same-machine track. In a fresh directory it starts an HTTP server holding a random token and random bytes in memory, and a shell worker counting a heartbeat every second, both detached as an agent's dev server would be. Then it calls the provider's pause, waits ${holdSeconds} seconds, and resumes. Afterwards it compares a file's hash and the boot ID with the start, checks the server's process ID, start time, token and memory digest, and checks the worker's process ID, start time and heartbeat.`;
+
+/** What the "Serving again" column means, as the results page defines it. */
+export const servingDefinition =
+  "Serving again runs from the resume returning until the original server answered. Where the server was gone and had to be started again, it is the first command plus that restart.";
+
+/** Why the table's pause + resume median can differ from the chart on the full results. */
+export const pairedNote =
+  "“Both” is the median of each attempt's pause and resume added together, the figure results.md and results.json rank. The chart on the full results stacks the two parts' own medians, so its bar can differ from this median and, where products are close, order them differently.";
 
 export function pauseResumeFaqs(): Faq[] {
   const tables = trackIds.map(pauseTable);

@@ -10,12 +10,15 @@ import {
   caveats,
   checkMethod,
   disclosure,
+  holdSeconds,
+  pairedNote,
   pauseResumeFaqs,
   pauseResumeLastModified,
   pauseResumePath,
   pauseTable,
   revivalPick,
   revivalText,
+  servingDefinition,
   survivalRows,
   totalLeaderText,
 } from "@/lib/seo/pause-resume";
@@ -34,7 +37,7 @@ const tables = trackIds.map(pauseTable);
 const survival = survivalRows();
 // Products, not CPU tiers, as the intro counts them.
 const timedCount = new Set(tables.flatMap((t) => t.rows.filter((r) => !isExtraTier(r.id)).map((r) => r.id))).size;
-const description = `Pause and resume times for ${timedCount} cloud sandbox products on two machine tracks, the fastest resume, and which kept memory and running processes through a 60-second pause.`;
+const description = `Pause and resume times for ${timedCount} cloud sandbox products on two machine tracks, the fastest resume, and which kept memory and running processes through a ${holdSeconds}-second pause.`;
 
 export const metadata: Metadata = {
   title,
@@ -94,7 +97,8 @@ function PauseTableView({ t }: { t: PauseTable }) {
           ))}
         </tbody>
       </table>
-      {t.notTimed.length ? <p className="mt-s text-xs text-neutral-7">{`Not timed: ${t.notTimed.map((n) => `${n.name} (${n.why.replace(/\.$/, "")})`).join("; ")}.`}</p> : null}
+      <p className="mt-s text-xs text-neutral-7">{pairedNote}</p>
+      {t.notTimed.length ? <p className="mt-xxs text-xs text-neutral-7">{`Not timed: ${t.notTimed.map((n) => `${n.name} (${n.why.replace(/\.$/, "")})`).join("; ")}.`}</p> : null}
     </div>
   );
 }
@@ -142,15 +146,15 @@ export default function PauseResumePage() {
             <li>{`Two medians inside each other's 95% intervals count as tied, so a close rank can be noise.`}</li>
           </ul>
           <p className="max-w-[72ch] text-s text-pretty text-neutral-7">
-            {`The times come from the `}
-            <a className={link} href={revivalPick("same-spec").chart}>
-              pause and resume charts on the full results
-            </a>
-            {` and `}
+            {`The times come from `}
             <a className={link} href="/results.md">
               results.md
             </a>
-            {`. ${disclosure}`}
+            {`, and the `}
+            <a className={link} href={revivalPick("same-spec").chart}>
+              pause and resume charts on the full results
+            </a>
+            {` show them per part. ${disclosure}`}
           </p>
         </div>
 
@@ -166,17 +170,17 @@ export default function PauseResumePage() {
         </section>
 
         <section aria-labelledby="survives" className="pt-xxl">
-          <SectionTitle id="survives">What survives a 60-second pause</SectionTitle>
+          <SectionTitle id="survives">{`What survives a ${holdSeconds}-second pause`}</SectionTitle>
           <Card className="mt-l">
-            <p className="max-w-[80ch] text-s text-pretty text-neutral-10">A fast resume only helps an agent if its running work is still there. This check pauses each sandbox on the same machine and looks at what came back.</p>
+            <p className="max-w-[80ch] text-s text-pretty text-neutral-10">A fast resume only helps an agent if its running work is still there. This check pauses the sandboxes below and looks at what came back.</p>
             <p className="mt-s max-w-[80ch] text-s text-pretty text-neutral-8">{checkMethod}</p>
             <div className="mt-s overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-s">
-                <caption className="sr-only">What survived a 60-second pause, by provider</caption>
+                <caption className="sr-only">{`What survived a ${holdSeconds}-second pause, by provider`}</caption>
                 <thead className="text-neutral-7">
                   <tr>
                     <th scope="col" className="py-xxs pr-m font-normal">Provider</th>
-                    <th scope="col" className="py-xxs pr-m font-normal">After a 60 s pause</th>
+                    <th scope="col" className="py-xxs pr-m font-normal">{`After a ${holdSeconds} s pause`}</th>
                     <th scope="col" className="py-xxs font-normal">Serving again</th>
                   </tr>
                 </thead>
@@ -194,6 +198,7 @@ export default function PauseResumePage() {
                 </tbody>
               </table>
             </div>
+            <p className="mt-s text-xs text-neutral-7">{servingDefinition}</p>
             {survival.notRun.length ? <p className="mt-s text-xs text-neutral-7">{`Not in this check: ${survival.notRun.map((n) => `${n.name} (${n.why})`).join("; ")}.`}</p> : null}
           </Card>
         </section>

@@ -3,7 +3,8 @@ import { describe, test } from "node:test";
 
 import { agentData } from "@/lib/agent-data";
 import { caveats } from "@/lib/seo/copy";
-import { answerText, pauseResumeFaqs, pauseTable, revivalPick, revivalText, survivalRows } from "@/lib/seo/pause-resume";
+import { answerText, pauseResumeFaqs, pauseTable, revivalPick, revivalText, survivalRows, totalLeaderText } from "@/lib/seo/pause-resume";
+import { isExtraTier } from "@/lib/providers";
 import { trackIds } from "@/lib/tracks";
 
 describe("pause and resume page", () => {
@@ -48,5 +49,23 @@ describe("pause and resume page", () => {
 
   test("the shared pause caveat names Daytona's v2 rerun as the source of its pause times", () => {
     assert.ok(caveats.some((c) => c.includes("Daytona's from its v2 rerun on Dec 10")));
+  });
+
+  test("no note claims anything about a product the bench didn't test", () => {
+    for (const t of trackIds) for (const n of pauseTable(t).notTimed) assert.ok(!n.why.includes("weren't tested"), n.why);
+  });
+
+  test("leader lines count products, not CPU tiers", () => {
+    for (const t of trackIds) {
+      const table = pauseTable(t);
+      const products = table.rows.filter((r) => !isExtraTier(r.id)).length;
+      assert.ok(totalLeaderText(table).includes(`of ${products} timed products`));
+    }
+  });
+
+  test("every timed product appears in the survival table or its not-in-check line", () => {
+    const { rows, notRun } = survivalRows();
+    const listed = new Set([...rows.map((r) => r.name), ...notRun.map((n) => n.name)]);
+    for (const t of trackIds) for (const r of pauseTable(t).rows.filter((x) => !isExtraTier(x.id))) assert.ok(listed.has(r.name), r.name);
   });
 });
