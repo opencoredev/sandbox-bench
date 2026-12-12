@@ -225,7 +225,7 @@ export function parallelFaqs(): Faq[] {
       ? [
           {
             question: `What about ${atOnce} sandboxes at once, or a ${wave.toLocaleString("en-US")}-sandbox wave?`,
-            answer: `The full results also start ${atOnce} sandboxes at once on each provider's default machine. Only providers that finished that cleanly advanced to a wave of up to ${wave.toLocaleString("en-US")} sandboxes, which queues the creates and keeps a capped number in flight at a time rather than sending all of them at once. Several providers stopped short at concurrency or rate limits on our self-serve accounts, which aren't necessarily the platforms' ceilings, or at create errors or setup failures. Those waves follow their own rules, so read them in the update post on them and the Bursts charts, not beside the bursts of ${bigBurst} here.`,
+            answer: `The full results also start ${atOnce} sandboxes at once on each provider's default machine. Providers that met that burst's eligibility rule, given beside its chart (enough sandboxes ready and no quota refusals), advanced to a wave of up to ${wave.toLocaleString("en-US")} sandboxes, which queues the creates and keeps a capped number in flight at a time rather than sending all of them at once. Several providers stopped short at concurrency or rate limits on our self-serve accounts, which aren't necessarily the platforms' ceilings, or at create errors or setup failures. Those waves follow their own rules, so read them in the update post on them and the Bursts charts, not beside the bursts of ${bigBurst} here.`,
           },
         ]
       : [];
