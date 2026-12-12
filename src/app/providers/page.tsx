@@ -11,6 +11,7 @@ import { isExtraTier, providerBrand, providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { methodologyPath } from "@/lib/seo/methodology";
+import { parallelPath } from "@/lib/seo/parallel-sandboxes";
 import { pauseResumePath } from "@/lib/seo/pause-resume";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
@@ -289,6 +290,11 @@ export default function ProvidersPage() {
               <li>
                 <a className={link} href={pauseResumePath}>
                   Which sandboxes can pause and resume, and what survives a pause
+                </a>
+              </li>
+              <li>
+                <a className={link} href={parallelPath}>
+                  How fast each sandbox starts 25 at once
                 </a>
               </li>
               <RawData />
