@@ -11,7 +11,7 @@ import { isExtraTier, providerBrand, providerName } from "@/lib/providers";
 import type { ProviderId } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { methodologyPath } from "@/lib/seo/methodology";
-import { parallelPath } from "@/lib/seo/parallel-sandboxes";
+import { bigBurst, parallelPath } from "@/lib/seo/parallel-sandboxes";
 import { pauseResumePath } from "@/lib/seo/pause-resume";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { openGraphImages, twitterImages } from "@/lib/seo/social";
@@ -294,7 +294,7 @@ export default function ProvidersPage() {
               </li>
               <li>
                 <a className={link} href={parallelPath}>
-                  How fast each sandbox starts 25 at once
+                  {`How fast each sandbox starts ${bigBurst} at once`}
                 </a>
               </li>
               <RawData />

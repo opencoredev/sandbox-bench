@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 
 import { agentData } from "@/lib/agent-data";
 import { isExtraTier } from "@/lib/providers";
-import { answerText, burstTable, burstyPick, burstyText, parallelFaqs, spreadText } from "@/lib/seo/parallel-sandboxes";
+import { answerText, bigBurst, burstTable, burstyPick, burstyText, notPublishedText, parallelFaqs, smallBurst, spreadText } from "@/lib/seo/parallel-sandboxes";
 import { faqJsonLd } from "@/lib/seo/provider";
 import { trackIds } from "@/lib/tracks";
 
@@ -39,6 +39,43 @@ describe("parallel sandboxes page", () => {
       const failed = published(t).filter((r) => r.status === "all-failed");
       const listed = burstTable(t).notPublished.map((n) => n.id);
       for (const r of failed) assert.ok(listed.includes(r.provider), `${r.provider} all-failed on ${t} should be listed`);
+    }
+  });
+
+  test("burst sizes come from the published metric labels", () => {
+    assert.equal(bigBurst, 25);
+    assert.equal(smallBurst, 10);
+  });
+
+  test("ranks and ties count first CPU tiers only; extra tiers are listed unranked", () => {
+    for (const t of trackIds) {
+      const rows = burstTable(t).rows;
+      const products = rows.filter((r) => !isExtraTier(r.id));
+      assert.deepEqual(
+        products.map((r) => r.rank),
+        products.map((_, i) => i + 1),
+      );
+      const tierNames = new Set(rows.filter((r) => isExtraTier(r.id)).map((r) => r.name));
+      for (const r of rows) {
+        if (isExtraTier(r.id)) {
+          assert.equal(r.rank, null);
+          assert.deepEqual(r.tiedWith, []);
+        }
+        for (const name of r.tiedWith) assert.ok(!tierNames.has(name), `${r.name} ties with extra tier ${name}`);
+      }
+    }
+  });
+
+  test("no published small-burst median is dropped", () => {
+    for (const t of trackIds) {
+      const table = burstTable(t);
+      const small = agentData().tracks[t].metrics.find((m) => m.id === "burst-10")?.results.filter((r) => r.status === "measured" && r.median !== null) ?? [];
+      for (const r of small) {
+        const row = table.rows.find((x) => x.id === r.provider);
+        const missing = table.notPublished.find((x) => x.id === r.provider);
+        assert.ok(row?.small ?? missing?.small, `${r.provider} 10-at-once median missing on ${t}`);
+        if (missing) assert.ok(notPublishedText(missing).includes(missing.small ?? "?"));
+      }
     }
   });
 

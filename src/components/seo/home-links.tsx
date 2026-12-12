@@ -1,7 +1,7 @@
 import { providerName } from "@/lib/providers";
 import { costCalculatorPath } from "@/lib/seo/cost-calculator";
 import { methodologyPath } from "@/lib/seo/methodology";
-import { parallelPath } from "@/lib/seo/parallel-sandboxes";
+import { bigBurst, parallelPath } from "@/lib/seo/parallel-sandboxes";
 import { pauseResumePath } from "@/lib/seo/pause-resume";
 import { sandboxPickerPath } from "@/lib/seo/sandbox-picker";
 import { alternativesPages, alternativesPath, comparePages, comparePath, providerPages, providerPath, providersPath } from "@/lib/seo/pages";
@@ -62,7 +62,7 @@ export function HomeLinks() {
         ·
       </span>
       <a className={link} href={parallelPath}>
-        25 at once
+        {`${bigBurst} at once`}
       </a>
     </>
   );

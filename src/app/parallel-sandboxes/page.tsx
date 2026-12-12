@@ -7,17 +7,21 @@ import { methodologyPath } from "@/lib/seo/methodology";
 import { comparePages, comparePath, providersPath, site } from "@/lib/seo/pages";
 import {
   answerText,
+  bigBurst,
   burstMethod,
   burstTable,
   burstyPick,
   burstyText,
   caveats,
   disclosure,
+  notPublishedText,
   parallelFaqs,
   parallelLastModified,
   parallelPath,
+  smallBurst,
   spacingNote,
   spreadText,
+  waveSizes,
   wavesPath,
 } from "@/lib/seo/parallel-sandboxes";
 import type { BurstTable } from "@/lib/seo/parallel-sandboxes";
@@ -30,12 +34,12 @@ import { andList } from "@/lib/regions";
 import { trackIds } from "@/lib/tracks";
 
 const url = `${site}${parallelPath}`;
-const heading = "How fast can you start 25 sandboxes in parallel?";
-const title = "Starting 25 sandboxes at once: parallel start times for agent swarms, measured";
+const heading = `How fast can you start ${bigBurst} sandboxes in parallel?`;
+const title = `Starting ${bigBurst} sandboxes at once: parallel start times for agent swarms, measured`;
 const tables = trackIds.map(burstTable);
 // Products, not CPU tiers, as the answer counts them.
 const timedCount = new Set(tables.flatMap((t) => t.rows.filter((r) => !r.extraTier).map((r) => r.id))).size;
-const description = `How long ${timedCount} cloud sandbox products took to start 10 and 25 sandboxes at once until every one ran a command, on two machine tracks, with medians, p95s, 95% intervals and ties.`;
+const description = `How long ${timedCount} cloud sandbox products took to start ${bigBurst} sandboxes at once until every one ran a command, with medians, p95s, 95% intervals and ties, plus each product's median for ${smallBurst}, on the machine tracks each ran.`;
 
 export const metadata: Metadata = {
   title,
@@ -61,40 +65,41 @@ function BurstTableView({ t }: { t: BurstTable }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[720px] text-left text-s">
-        <caption className="sr-only">{`25 sandboxes at once on ${t.label}, lowest median first`}</caption>
+        <caption className="sr-only">{`${bigBurst} sandboxes at once on ${t.label}, lowest median first`}</caption>
         <thead className="text-neutral-7">
           <tr>
             <th scope="col" className="py-xxs pr-m font-normal">Rank</th>
             <th scope="col" className="py-xxs pr-m font-normal">Provider</th>
-            <th scope="col" className="py-xxs pr-m font-normal">25 at once, median</th>
+            <th scope="col" className="py-xxs pr-m font-normal">{`${bigBurst} at once, median`}</th>
             <th scope="col" className="py-xxs pr-m font-normal">p95</th>
             <th scope="col" className="py-xxs pr-m font-normal">95% interval</th>
-            <th scope="col" className="py-xxs pr-m font-normal">10 at once, median</th>
-            <th scope="col" className="py-xxs pr-m font-normal">Bursts of 25</th>
+            <th scope="col" className="py-xxs pr-m font-normal">{`${smallBurst} at once, median`}</th>
+            <th scope="col" className="py-xxs pr-m font-normal">{`Bursts of ${bigBurst}`}</th>
             <th scope="col" className="py-xxs font-normal">Failed</th>
           </tr>
         </thead>
         <tbody>
-          {t.rows.map((r, i) => (
+          {t.rows.map((r) => (
             <tr key={r.id} className="align-top">
-              <td className="py-xxs pr-m text-neutral-7">{i + 1}</td>
+              <td className="py-xxs pr-m text-neutral-7">{r.rank ?? "–"}</td>
               <th scope="row" className="py-xxs pr-m font-normal text-neutral-10">
                 <Provider name={r.name} href={r.href} />
-                {r.extraTier ? <span className="block text-xs text-neutral-7">extra CPU tier</span> : null}
+                {r.extraTier ? <span className="block text-xs text-neutral-7">extra CPU tier, not ranked</span> : null}
+                {r.cpuNote ? <span className="block text-xs text-neutral-7">{r.cpuNote}</span> : null}
                 {r.machineDiffers ? <span className="block text-xs text-neutral-7">machine differs</span> : null}
                 {r.tiedWith.length ? <span className="block text-xs text-neutral-7">{`tied with ${andList(r.tiedWith)}`}</span> : null}
               </th>
               <td className="py-xxs pr-m text-neutral-10">{r.median}</td>
               <td className="py-xxs pr-m text-neutral-8">{r.p95}</td>
               <td className="py-xxs pr-m text-neutral-8">{r.ci}</td>
-              <td className="py-xxs pr-m text-neutral-8">{r.ten ?? "n/a"}</td>
+              <td className="py-xxs pr-m text-neutral-8">{r.small ?? "n/a"}</td>
               <td className="py-xxs pr-m text-neutral-8">{r.bursts}</td>
               <td className="py-xxs text-neutral-8">{r.failed}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      {t.notPublished.length ? <p className="mt-s text-xs text-neutral-7">{`No published burst of 25: ${t.notPublished.map((n) => `${n.name} (${n.why.replace(/\.$/, "")})`).join("; ")}.`}</p> : null}
+      {t.notPublished.length ? <p className="mt-s text-xs text-neutral-7">{`No published burst of ${bigBurst}: ${t.notPublished.map(notPublishedText).join("; ")}.`}</p> : null}
     </div>
   );
 }
@@ -155,7 +160,7 @@ export default function ParallelSandboxesPage() {
         </div>
 
         <section aria-labelledby="times" className="pt-xl">
-          <SectionTitle id="times">25 and 10 sandboxes at once, on both tracks</SectionTitle>
+          <SectionTitle id="times">{`${bigBurst} and ${smallBurst} sandboxes at once, on both tracks`}</SectionTitle>
           {tables.map((t) => (
             <Card key={t.trackId} className="mt-l">
               <h3 className="text-m font-medium text-neutral-10">{t.label}</h3>
@@ -171,7 +176,7 @@ export default function ParallelSandboxesPage() {
             <p className="max-w-[80ch] text-s text-pretty text-neutral-10">{burstMethod}</p>
             <p className="mt-s max-w-[80ch] text-s text-pretty text-neutral-8">{spacingNote}</p>
             <p className="mt-s max-w-[80ch] text-s text-pretty text-neutral-8">
-              {`Larger waves, 100 sandboxes at once and a 1,000-sandbox wave on each default machine, follow their own rules: read them in `}
+              {`Larger waves on each default machine${waveSizes.atOnce !== null && waveSizes.wave !== null ? `, ${waveSizes.atOnce} sandboxes at once and a wave of up to ${waveSizes.wave.toLocaleString("en-US")} with a capped number of creates in flight,` : ""} follow their own rules: read them in `}
               <a className={link} href={wavesPath}>
                 the update on those waves
               </a>
